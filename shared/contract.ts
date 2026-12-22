@@ -178,7 +178,7 @@ export type StoreOps = {
   openApproval: [{ requestId: string; windowSeconds: number }, { nonceHash: string; deadline: number; status: CaseStatus }];
   approvalState: [{ requestId: string }, { state: "approved" | "pending" | "closed"; status: CaseStatus; deadline: number | null }];
   convene: [{ requestId: string }, { status: CaseStatus }];
-  departmentBrief: [{ requestId: string; dept: Department }, { active: boolean; reason: string; formHash: string; recomputedHash: string; lampState: "ON" | "OFF"; lampVersion: number; expectedVersion: number; approvedAt: number | null }];
+  departmentBrief: [{ requestId: string; dept: Department }, { active: boolean; fixtures: Fixture[]; reason: string; formHash: string; recomputedHash: string; lampState: "ON" | "OFF"; lampVersion: number; expectedVersion: number; approvedAt: number | null }];
   attest: [{ requestId: string; dept: Department; attestationId: string; eventId: string; runId: string; outcome: "PASSED" | "FAILED"; evidence: string }, { inserted: boolean }];
   reconcileBatch: [{ batchId: string; entries: Array<{ attestationId: string; requestId: string }> }, BatchView];
   tally: [{ requestId: string }, { complete: boolean; missing: Department[]; unreconciled: Department[]; failed: Department[]; status: CaseStatus }];

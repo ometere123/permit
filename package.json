@@ -16,10 +16,12 @@
     "dev:store": "tsx scripts/dev-store.ts"
   },
   "dependencies": {
+    "@vercel/oidc": "^3.8.10",
     "inngest": "^4.28.1",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {

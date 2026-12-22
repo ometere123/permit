@@ -168,6 +168,7 @@ export async function departmentBrief(env: Env, a: StoreArgs<"departmentBrief">)
   const lamp = await lampOf(env, r.lamp_id);
   return {
     active: !isTerminal(r.status),
+    fixtures: JSON.parse(r.fixtures) as Fixture[],
     reason: r.reason,
     formHash: r.form_hash,
     recomputedHash: await recompute(r),
