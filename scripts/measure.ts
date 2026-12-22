@@ -29,7 +29,7 @@ function baseline() {
   return { trials: TRIALS, writes, meanMs: (performance.now() - started) / TRIALS, runs: 0, workflowSteps: 0 };
 }
 
-const nativeRuns = (observed<string[]>("success", "native runs filed") ?? []).map((line) => {
+const nativeRuns = (observed<string[]>("success", "native runs filed with step traces") ?? []).map((line) => {
   const [functionId, status, spans] = line.split(":");
   return { functionId: functionId!, status: status!, spans: Number(spans?.split(" ")[0] ?? 0) };
 });

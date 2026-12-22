@@ -26,9 +26,11 @@ function useNow(running: boolean) {
   return now;
 }
 
-/** A case is settled once it has ended and the records office has filed it, or clearly will not. */
+/** Settled once the case has ended and its receipt and traces are filed, or clearly will not be. */
 const settled = (v: CaseView) =>
-  finished(v) && ((v.receiptSealed && v.nativeRuns.length > 0) || Date.now() - (v.completedAt ?? v.updatedAt) > 90_000);
+  finished(v) &&
+  ((v.receiptSealed && v.nativeRuns.length > 0 && v.nativeRuns.every((n) => n.spans.length > 0)) ||
+    Date.now() - (v.completedAt ?? v.updatedAt) > 240_000);
 
 /**
  * The live case. With a desk it can be countersigned or withdrawn; without one

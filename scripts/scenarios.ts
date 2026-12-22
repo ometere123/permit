@@ -72,8 +72,8 @@ export const SCENARIOS: Record<string, (r: Recorder) => Promise<void>> = {
     r.check("four departments passed", done.departments.filter((d) => d.outcome === "PASSED").length === 4, done.departments.map((d) => `${d.dept}:${d.outcome}`));
     r.check("every attestation reconciled in a batch", done.departments.every((d) => d.batchId), done.batches);
     r.check("notice scored", done.notice?.verdict !== undefined, done.notice && { variant: done.notice.variant, accuracy: done.notice.verdict.accuracy });
-    const sealed = await guest.until(id, (v) => v.receiptSealed && v.nativeRuns.length > 0, "the records office", 60);
-    r.check("native runs filed", sealed.nativeRuns.length >= 6, sealed.nativeRuns.map((n) => `${n.functionId}:${n.status}:${n.spans.length} spans`));
+    const sealed = await guest.until(id, (v) => v.receiptSealed && v.nativeRuns.length >= 6 && v.nativeRuns.every((n) => n.spans.length > 0), "the records office and its traces", 240);
+    r.check("native runs filed with step traces", sealed.nativeRuns.length >= 6 && sealed.nativeRuns.every((n) => n.spans.length > 0), sealed.nativeRuns.map((n) => `${n.functionId}:${n.status}:${n.spans.length} spans`));
     const receipt = await guest.receipt(id);
     const key = await guest.expect<{ publicKey: JsonWebKey }>(200, "GET", "/api/receipt-key");
     r.check("receipt verifies", (await verifyReceipt(receipt, key.publicKey, { requestId: id })).valid, receipt.digest);
@@ -155,7 +155,7 @@ export const SCENARIOS: Record<string, (r: Recorder) => Promise<void>> = {
     await guest.until(id, (v) => v.status === "COOLDOWN", "cooling off");
     const result = await guest.withdraw(id);
     r.check("withdrawn during the sleep", result.cancelled, result);
-    const view = await guest.until(id, (v) => steps(v, "cancellation-observed").length > 0 && v.nativeRuns.length > 0, "Inngest to confirm", 60);
+    const view = await guest.until(id, (v) => steps(v, "cancellation-observed").length > 0 && v.nativeRuns.length > 0, "Inngest to confirm", 180);
     r.check("Inngest reported the run cancelled", view.nativeRuns.some((n) => n.functionId === "process-case" && /cancel/i.test(n.status)), view.nativeRuns.map((n) => `${n.functionId}:${n.status}`));
     r.check("never woke up to pull the lever", steps(view, "after-cooling-off").length === 0 && !view.effect && view.lamp.state === "ON", view.lamp);
     const again = await guest.withdraw(id);

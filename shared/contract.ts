@@ -188,7 +188,8 @@ export type StoreOps = {
   commit: [{ requestId: string; runId: string }, Verdict];
   writePreview: [{ draftId: string; revision: number; text: string; runId: string }, null];
   drillMark: [{ drillId: string; label: string; runId: string; functionId: string; sentAt: number; detail: Record<string, unknown> }, null];
-  runIndex: [{ requestId: string }, Array<{ runId: string; functionId: string }>];
+  /** `spans` counts the step traces already filed for the run. */
+  runIndex: [{ requestId: string }, Array<{ runId: string; functionId: string; spans: number }>];
   fileNativeRuns: [{ requestId: string; runs: NativeRun[] }, null];
   sealReceipt: [{ requestId: string }, { sealed: boolean; digest: string | null }];
 

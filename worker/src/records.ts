@@ -130,18 +130,30 @@ export async function publish(env: Env, args: StoreArgs<"publish">): Promise<nul
 }
 
 export async function runIndex(env: Env, a: StoreArgs<"runIndex">): Promise<StoreResult<"runIndex">> {
-  const rows = await all<{ run_id: string; function_id: string }>(
+  const rows = await all<{ run_id: string; function_id: string; spans: number }>(
     env.DB,
-    "SELECT run_id, function_id, MIN(seq) AS first FROM journal WHERE request_id = ? GROUP BY run_id, function_id ORDER BY first LIMIT 20",
+    `SELECT j.run_id, j.function_id, MIN(j.seq) AS first,
+       COALESCE((SELECT json_array_length(n.body, '$.spans') FROM native_runs n WHERE n.run_id = j.run_id), 0) AS spans
+     FROM journal j WHERE j.request_id = ? GROUP BY j.run_id, j.function_id ORDER BY first LIMIT 20`,
     a.requestId,
   );
-  return rows.map((r) => ({ runId: r.run_id, functionId: r.function_id }));
+  return rows.map((r) => ({ runId: r.run_id, functionId: r.function_id, spans: r.spans }));
 }
 
 export async function fileNativeRuns(env: Env, a: StoreArgs<"fileNativeRuns">): Promise<null> {
   const at = now();
   for (const item of a.runs.slice(0, 20)) {
-    await run(env.DB, "INSERT OR REPLACE INTO native_runs (run_id, request_id, body, captured_at) VALUES (?,?,?,?)", item.runId, a.requestId, JSON.stringify(item).slice(0, 20_000), at);
+    // A later reading never replaces a fuller one with an emptier one.
+    await run(
+      env.DB,
+      `INSERT INTO native_runs (run_id, request_id, body, captured_at) VALUES (?1,?2,?3,?4)
+       ON CONFLICT (run_id) DO UPDATE SET body = excluded.body, captured_at = excluded.captured_at
+       WHERE json_array_length(excluded.body, '$.spans') >= json_array_length(native_runs.body, '$.spans')`,
+      item.runId,
+      a.requestId,
+      JSON.stringify({ ...item, spans: item.spans.slice(0, 60) }),
+      at,
+    );
   }
   return null;
 }
@@ -150,7 +162,8 @@ async function receiptBody(env: Env, r: RequestRow): Promise<Record<string, unkn
   const view = await buildView(env, r);
   const native = new Map(view.nativeRuns.map((n) => [n.runId, n]));
   const runs = (await runIndex(env, { requestId: r.id })).map((entry) => ({
-    ...entry,
+    runId: entry.runId,
+    functionId: entry.functionId,
     nativeStatus: native.get(entry.runId)?.status ?? "not captured",
   }));
   return {
