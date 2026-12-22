@@ -16,7 +16,7 @@ from the stress desk.
 | | |
 |---|---|
 | Public site | https://permit-illumination.vercel.app |
-| Recorded walkthrough | [public/demo/permit-demo.mp4](public/demo/permit-demo.mp4), a little over two minutes, captions on screen |
+| Recorded walkthrough | [public/demo/permit-demo.mp4](public/demo/permit-demo.mp4), about two and a half minutes, captions on screen |
 | Live workflow | Runs in Inngest Cloud. [EVIDENCE.md](EVIDENCE.md) says what was observed there; [PROOF.md](evidence/cloud/PROOF.md) points at a run for each primitive |
 | Licence | [MIT](LICENSE) |
 

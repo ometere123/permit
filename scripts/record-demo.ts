@@ -121,6 +121,24 @@ await pause(1);
 await caption("Public exhibits: cancelled, expired, rejected, blocked and competing cases, with their native run IDs.");
 await pause(5);
 await still(page, "09-exhibits");
+/** Opens a published case at its technical record. Exhibits are real finished runs. */
+async function record(title: RegExp, heading: "Workflow journal" | "Ledger effect", words: string) {
+  await page.goto("/exhibits");
+  await page.getByRole("listitem").filter({ hasText: title }).getByRole("link", { name: "Case file" }).click();
+  await page.getByRole("heading", { level: 1 }).waitFor();
+  await caption(words);
+  await pause(2.5);
+  await page.locator("details.record > summary").click();
+  await scrollTo(heading);
+}
+await record(/stamp press jams once/, "Workflow journal", "A finished drill: the stamp press failed once, Inngest retried that step alone, and the case completed.");
+await page.getByRole("cell", { name: /\(failed\)/ }).first().evaluate((el) => el.scrollIntoView({ behavior: "smooth", block: "center" }));
+await pause(5);
+await still(page, "11-exhibit-retry");
+await record(/lamp: the first/, "Ledger effect", "Two applications for one lamp queue for one lever. The rival got there; this one changed nothing.");
+await pause(4);
+await still(page, "12-exhibit-rival");
+
 await page.goto("/guide");
 await caption("All twelve Inngest primitives, what each one does here, and what is and is not true.");
 await scrollTo("The twelve procedures");
@@ -136,27 +154,20 @@ const video = page.video()!;
 await context.close();
 const webm = await video.path();
 
-// Full-page stills of a finished case, and the phone layout.
-const desktop = await browser.newContext({ baseURL: base, viewport: size, deviceScaleFactor: 2 });
-const exhibits = await (await desktop.request.get("/api/exhibits")).json() as { id: string; title: string }[];
-const shown = await desktop.newPage();
-const cancelled = exhibits.find((e) => /Withdrawn/.test(e.title));
-if (cancelled) {
-  await shown.goto(`/exhibits/${cancelled.id}`);
-  await shown.getByRole("heading", { level: 1 }).waitFor();
-  await shown.waitForTimeout(1500);
-  await still(shown, "11-exhibit-cancelled", true);
-}
+// The phone layout.
+const desktop = await browser.newContext({ baseURL: base });
+const exhibits = (await (await desktop.request.get("/api/exhibits")).json()) as { id: string; title: string }[];
+const finished = exhibits.find((e) => /ordinary bedtime/.test(e.title));
 const phone = await browser.newContext({ ...devices["Pixel 7"], baseURL: base });
 const small = await phone.newPage();
 await small.goto("/");
 await small.waitForTimeout(800);
-await still(small, "12-phone-landing");
-if (cancelled) {
-  await small.goto(`/exhibits/${cancelled.id}`);
+await still(small, "13-phone-landing");
+if (finished) {
+  await small.goto(`/exhibits/${finished.id}`);
   await small.getByRole("heading", { level: 1 }).waitFor();
   await small.waitForTimeout(1200);
-  await still(small, "13-phone-case");
+  await still(small, "14-phone-case");
 }
 await browser.close();
 
