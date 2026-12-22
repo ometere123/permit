@@ -39,7 +39,7 @@ Send it before submitting; the deadline is close.
 ## The form
 
 It is on the [competition page](https://www.inngest.com/12-days-of-workflows#build-a-thon).
-The page marks no field as required or optional.
+Every field is required, and LinkedIn accepts only a linkedin.com link.
 
 | Field | What to enter |
 |---|---|
@@ -63,27 +63,21 @@ The page marks no field as required or optional.
 | Evidence, and a run for each primitive | https://github.com/ometere123/permit/blob/main/EVIDENCE.md and https://github.com/ometere123/permit/blob/main/evidence/cloud/PROOF.md |
 | One guest's application, start to finish | https://github.com/ometere123/permit/tree/main/evidence/cloud/guest-journey |
 
-The form has no field for these; the README links them.
+The form has no field for these. The pitch links the film; the README links the film and the evidence.
 
 ## Form content
 
 **Pitch — why is it weird, and why does it work?**
 
-> To switch off one light bulb, you need a permit, four departments and a
-> mandatory pause in case you have feelings about it.
->
-> You file a sealed application. A photometer confirms the bulb is, in fact,
-> glowing. You countersign. A Bureau of Spare Watts checks the bulb, a Paper
-> Inspectorate counts your words, and someone writes an official notice that is
-> then marked. Only then does a clerk walk to the lever.
->
-> It works because none of the bureaucracy is decoration. All twelve Inngest
-> primitives carry the case: the lever takes one application per lamp, the
-> photometer is throttled and lets urgent files jump the queue, the stamps
-> arrive in batches, two notice writers are graded against each other, and the
-> bulb goes dark exactly once or not at all. Jam the stamp press, lose a
-> department's file or race two applications for one lamp, watch the machinery
-> cope, and leave with a signed receipt for your darkness.
+The form allows 500 characters; this is about 460. Paste it as it is.
+
+```text
+To switch off one light bulb, you need a permit, four departments and a mandatory pause in case you have feelings about it.
+
+It works because the bureaucracy isn't decoration: all twelve primitives carry the case. Jam the stamp press, lose a department's file or race two applications for one lamp. The virtual bulb goes dark exactly once or not at all, and you get a signed receipt.
+
+Film (2:32): https://permit-illumination.vercel.app/demo/permit-demo.mp4
+```
 
 The two notice writers are deterministic templates, not a language model. Say so
 if asked.
