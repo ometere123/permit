@@ -1,0 +1,743 @@
+{
+  "summary": {
+    "target": "http://localhost:3000",
+    "ranAt": "2026-12-22T03:13:40.267Z",
+    "scenarios": 15,
+    "passed": 15,
+    "checks": 52,
+    "checksPassed": 52
+  },
+  "results": {
+    "success": {
+      "checks": [
+        {
+          "name": "lamp starts ON",
+          "passed": true,
+          "observed": {
+            "id": "lamp_57a7dd4e5471007d",
+            "state": "ON",
+            "version": 1
+          }
+        },
+        {
+          "name": "lamp still ON after countersignature",
+          "passed": true,
+          "observed": {
+            "id": "lamp_57a7dd4e5471007d",
+            "state": "ON",
+            "version": 1
+          }
+        },
+        {
+          "name": "case COMPLETED",
+          "passed": true,
+          "observed": "COMPLETED"
+        },
+        {
+          "name": "lamp OFF at version 2",
+          "passed": true,
+          "observed": {
+            "id": "lamp_57a7dd4e5471007d",
+            "state": "OFF",
+            "version": 2
+          }
+        },
+        {
+          "name": "exactly one effect",
+          "passed": true,
+          "observed": {
+            "requestId": "req_57e9ede0ef6dc4854c27f5b551ad39b5",
+            "lampId": "lamp_57a7dd4e5471007d",
+            "beforeVersion": 1,
+            "afterVersion": 2,
+            "resultingState": "OFF",
+            "committedAt": 1797908972231,
+            "runId": "01MADVKFJ2ZH1EK3Y8TFKWZY4E"
+          }
+        },
+        {
+          "name": "four departments passed",
+          "passed": true,
+          "observed": [
+            "seal:PASSED",
+            "clerk:PASSED",
+            "energy:PASSED",
+            "paper:PASSED"
+          ]
+        },
+        {
+          "name": "every attestation reconciled in a batch",
+          "passed": true,
+          "observed": [
+            {
+              "id": "01MADVJVFG49X3G4KN5N5GPDR8",
+              "eventCount": 4,
+              "newRows": 4,
+              "createdAt": 1797908950685
+            }
+          ]
+        },
+        {
+          "name": "notice scored",
+          "passed": true,
+          "observed": {
+            "variant": "gazette",
+            "accuracy": 1
+          }
+        },
+        {
+          "name": "native runs filed",
+          "passed": true,
+          "observed": [
+            "process-case:COMPLETED:23 spans",
+            "photonic-audit:COMPLETED:1 spans",
+            "department-office:COMPLETED:2 spans",
+            "department-office:COMPLETED:2 spans",
+            "department-office:COMPLETED:2 spans",
+            "department-office:COMPLETED:2 spans",
+            "stamp-ledger:COMPLETED:2 spans",
+            "pull-lever:COMPLETED:1 spans"
+          ]
+        },
+        {
+          "name": "receipt verifies",
+          "passed": true,
+          "observed": "56b43579ad025c767901d9b67671ab6590188ae403e69f0837f9a18ee1fda169"
+        },
+        {
+          "name": "tampered receipt fails",
+          "passed": true,
+          "observed": "status altered"
+        },
+        {
+          "name": "reader feedback recorded once",
+          "passed": true,
+          "observed": "second vote refused"
+        }
+      ],
+      "cases": [
+        "req_57e9ede0ef6dc4854c27f5b551ad39b5"
+      ],
+      "notes": {
+        "primitivesObservedOnThisCase": [
+          "durable-steps",
+          "invoke",
+          "wait-for-event",
+          "sleep-and-cancel",
+          "concurrency-keys",
+          "throttling",
+          "fan-out",
+          "priority",
+          "batching",
+          "agent-evals"
+        ],
+        "seconds": 28.652
+      },
+      "passed": true,
+      "ms": 41094
+    },
+    "retry": {
+      "checks": [
+        {
+          "name": "press failed once",
+          "passed": true,
+          "observed": [
+            {
+              "seq": 298,
+              "runId": "01MADVKVA907B5A49EC2D69YFV",
+              "functionId": "process-case",
+              "stepId": "press-stamp-ledger",
+              "attempt": 0,
+              "status": "failed",
+              "eventId": "case:req_92c6e212e3a0911ee892dd94665f8602",
+              "detail": {
+                "error": "RetryAfterError",
+                "message": "The stamp press jammed (requested outage drill)."
+              },
+              "observedAt": 1797908983306
+            }
+          ]
+        },
+        {
+          "name": "then succeeded on a later attempt",
+          "passed": true,
+          "observed": [
+            {
+              "seq": 299,
+              "runId": "01MADVKVA907B5A49EC2D69YFV",
+              "functionId": "process-case",
+              "stepId": "press-stamp-ledger",
+              "attempt": 1,
+              "status": "ok",
+              "eventId": "case:req_92c6e212e3a0911ee892dd94665f8602",
+              "detail": {
+                "newStamp": true,
+                "stampsOnFile": 2
+              },
+              "observedAt": 1797908985029
+            }
+          ]
+        },
+        {
+          "name": "earlier step not re-run",
+          "passed": true,
+          "observed": "one journal entry each"
+        },
+        {
+          "name": "two stamps, no duplicate",
+          "passed": true,
+          "observed": {
+            "newStamp": true,
+            "stampsOnFile": 2
+          }
+        }
+      ],
+      "cases": [
+        "req_92c6e212e3a0911ee892dd94665f8602"
+      ],
+      "notes": {},
+      "passed": true,
+      "ms": 3051
+    },
+    "invalid": {
+      "checks": [
+        {
+          "name": "case REJECTED",
+          "passed": true,
+          "observed": "The reason box is empty. Form DI-1 cannot be processed."
+        },
+        {
+          "name": "validation failed exactly once (no retries)",
+          "passed": true,
+          "observed": [
+            {
+              "seq": 300,
+              "runId": "01MADVKY8T8J184NPMBBE57F5E",
+              "functionId": "process-case",
+              "stepId": "record-application",
+              "attempt": 0,
+              "status": "failed",
+              "eventId": "case:req_320879784a6c2d38f0218cde6a5f647d",
+              "detail": {
+                "error": "NonRetriableError",
+                "message": "The reason box is empty. Form DI-1 cannot be processed."
+              },
+              "observedAt": 1797908986243
+            }
+          ]
+        },
+        {
+          "name": "no later steps",
+          "passed": true,
+          "observed": [
+            "record-application"
+          ]
+        },
+        {
+          "name": "lamp ON",
+          "passed": true,
+          "observed": {
+            "id": "lamp_d5021511edadcc24",
+            "state": "ON",
+            "version": 1
+          }
+        }
+      ],
+      "cases": [
+        "req_320879784a6c2d38f0218cde6a5f647d"
+      ],
+      "notes": {},
+      "passed": true,
+      "ms": 7203
+    },
+    "already-off": {
+      "checks": [
+        {
+          "name": "case REJECTED",
+          "passed": true,
+          "observed": "That lamp is already off. There is nothing to switch."
+        },
+        {
+          "name": "no effect",
+          "passed": true,
+          "observed": null
+        }
+      ],
+      "cases": [
+        "req_0973d7b85cd0e65f3f91e71f90ca90d8"
+      ],
+      "notes": {},
+      "passed": true,
+      "ms": 1283
+    },
+    "wrong-approval": {
+      "checks": [
+        {
+          "name": "wrong code refused",
+          "passed": true,
+          "observed": {
+            "status": 409,
+            "body": {
+              "error": "That countersignature does not match an open window on this case.",
+              "code": "conflict"
+            }
+          }
+        },
+        {
+          "name": "still waiting, lamp ON",
+          "passed": true,
+          "observed": "WAITING_APPROVAL"
+        },
+        {
+          "name": "another desk cannot read the case",
+          "passed": true,
+          "observed": 404
+        },
+        {
+          "name": "another desk cannot countersign even with the code",
+          "passed": true,
+          "observed": 404
+        },
+        {
+          "name": "another desk's token is refused",
+          "passed": true,
+          "observed": 401
+        }
+      ],
+      "cases": [
+        "req_1b432d19c9075f932fd97b487fb2c6d8"
+      ],
+      "notes": {},
+      "passed": true,
+      "ms": 5599
+    },
+    "expiry": {
+      "checks": [
+        {
+          "name": "case EXPIRED",
+          "passed": true,
+          "observed": "No countersignature arrived before the window shut."
+        },
+        {
+          "name": "lamp ON, no effect",
+          "passed": true,
+          "observed": {
+            "id": "lamp_6bbbc193827dcd63",
+            "state": "ON",
+            "version": 1
+          }
+        },
+        {
+          "name": "late countersignature refused",
+          "passed": true,
+          "observed": 409
+        }
+      ],
+      "cases": [
+        "req_b99d65315a0281275b78559d3842a2cd"
+      ],
+      "notes": {},
+      "passed": true,
+      "ms": 22790
+    },
+    "cancel": {
+      "checks": [
+        {
+          "name": "withdrawn during the sleep",
+          "passed": true,
+          "observed": {
+            "cancelled": true,
+            "status": "CANCELED",
+            "repeated": false
+          }
+        },
+        {
+          "name": "Inngest reported the run cancelled",
+          "passed": true,
+          "observed": [
+            "process-case:CANCELLED",
+            "photonic-audit:COMPLETED",
+            "department-office:COMPLETED",
+            "department-office:COMPLETED",
+            "department-office:COMPLETED",
+            "department-office:COMPLETED",
+            "stamp-ledger:COMPLETED"
+          ]
+        },
+        {
+          "name": "never woke up to pull the lever",
+          "passed": true,
+          "observed": {
+            "id": "lamp_e6e9e443483cc4dc",
+            "state": "ON",
+            "version": 1
+          }
+        },
+        {
+          "name": "withdrawing twice is harmless",
+          "passed": true,
+          "observed": {
+            "cancelled": true,
+            "status": "CANCELED",
+            "repeated": true
+          }
+        }
+      ],
+      "cases": [
+        "req_4cc21ea5173f2c510908da550db984f8"
+      ],
+      "notes": {},
+      "passed": true,
+      "ms": 16846
+    },
+    "duplicate": {
+      "checks": [
+        {
+          "name": "one case run despite two replays",
+          "passed": true,
+          "observed": [
+            "01MADVNJPRJXT9Y4B19F310N0J"
+          ]
+        },
+        {
+          "name": "one effect",
+          "passed": true,
+          "observed": {
+            "id": "lamp_421a57c012525825",
+            "state": "OFF",
+            "version": 2
+          }
+        }
+      ],
+      "cases": [
+        "req_336a80e4738f4d179d5c3f61e6b3905c"
+      ],
+      "notes": {},
+      "passed": true,
+      "ms": 33290
+    },
+    "compete": {
+      "checks": [
+        {
+          "name": "one completed, one superseded",
+          "passed": true,
+          "observed": [
+            "COMPLETED",
+            "SUPERSEDED"
+          ]
+        },
+        {
+          "name": "lamp switched exactly once",
+          "passed": true,
+          "observed": {
+            "id": "lamp_512eb606495e3763",
+            "state": "OFF",
+            "version": 2
+          }
+        },
+        {
+          "name": "lever pulls did not overlap",
+          "passed": true,
+          "observed": [
+            {
+              "committed": true,
+              "startedAt": 1797909100094,
+              "endedAt": 1797909104116
+            },
+            {
+              "committed": false,
+              "startedAt": 1797909104274,
+              "endedAt": 1797909108304
+            }
+          ]
+        }
+      ],
+      "cases": [
+        "req_8aaec77fa53d0d8e75e95eb609d186d3",
+        "req_512929a9219d0a1d30705b405be41f7d"
+      ],
+      "notes": {},
+      "passed": true,
+      "ms": 36432
+    },
+    "lost-department": {
+      "checks": [
+        {
+          "name": "missing department recalled",
+          "passed": true,
+          "observed": [
+            {
+              "seq": 390,
+              "runId": "01MADVQPT36F7QDEQ45KYES1AZ",
+              "functionId": "process-case",
+              "stepId": "recall-missing-departments",
+              "attempt": 0,
+              "status": "ok",
+              "eventId": "case:req_cf8e354b744c2ef7e01d2af6a2b041c7",
+              "detail": {
+                "recalled": [
+                  "paper"
+                ]
+              },
+              "observedAt": 1797909124258
+            }
+          ]
+        },
+        {
+          "name": "then completed",
+          "passed": true,
+          "observed": "COMPLETED"
+        }
+      ],
+      "cases": [
+        "req_cf8e354b744c2ef7e01d2af6a2b041c7"
+      ],
+      "notes": {},
+      "passed": true,
+      "ms": 40605
+    },
+    "absent-department": {
+      "checks": [
+        {
+          "name": "case BLOCKED",
+          "passed": true,
+          "observed": "A required department never filed its attestation."
+        },
+        {
+          "name": "lamp ON",
+          "passed": true,
+          "observed": {
+            "id": "lamp_f10ec897183c39e0",
+            "state": "ON",
+            "version": 1
+          }
+        },
+        {
+          "name": "energy never filed",
+          "passed": true,
+          "observed": [
+            "clerk",
+            "paper",
+            "seal"
+          ]
+        }
+      ],
+      "cases": [
+        "req_375065d902638d67cba3ae5cc3533293"
+      ],
+      "notes": {},
+      "passed": true,
+      "ms": 39988
+    },
+    "debounce": {
+      "checks": [
+        {
+          "name": "six edits, one preview run",
+          "passed": true,
+          "observed": 1
+        },
+        {
+          "name": "it read the latest revision",
+          "passed": true,
+          "observed": {
+            "revision": 6,
+            "reason": "Bedtime, please."
+          }
+        }
+      ],
+      "cases": [],
+      "notes": {},
+      "passed": true,
+      "ms": 8087
+    },
+    "priority": {
+      "checks": [
+        {
+          "name": "urgent filed last but not served last",
+          "passed": true,
+          "observed": [
+            "routine-4",
+            "urgent-6",
+            "routine-3",
+            "routine-2",
+            "routine-5",
+            "routine-1"
+          ]
+        },
+        {
+          "name": "starts were throttled (no two within 2s)",
+          "passed": true,
+          "observed": [
+            3001,
+            3008,
+            2994,
+            2996,
+            3004
+          ]
+        }
+      ],
+      "cases": [],
+      "notes": {
+        "startOrder": [
+          "routine-4",
+          "urgent-6",
+          "routine-3",
+          "routine-2",
+          "routine-5",
+          "routine-1"
+        ],
+        "gapsMs": [
+          3001,
+          3008,
+          2994,
+          2996,
+          3004
+        ]
+      },
+      "passed": true,
+      "ms": 15975
+    },
+    "batch": {
+      "checks": [
+        {
+          "name": "all twelve stamps recorded",
+          "passed": true,
+          "observed": 12
+        },
+        {
+          "name": "no batch above five",
+          "passed": true,
+          "observed": [
+            5,
+            5,
+            2
+          ]
+        },
+        {
+          "name": "fewer batch runs than events",
+          "passed": true,
+          "observed": 3
+        }
+      ],
+      "cases": [],
+      "notes": {
+        "batchSizes": [
+          5,
+          5,
+          2
+        ]
+      },
+      "passed": true,
+      "ms": 4653
+    },
+    "bench": {
+      "checks": [
+        {
+          "name": "both writers ran all six declared cases",
+          "passed": true,
+          "observed": {
+            "gazette": {
+              "cases": 6,
+              "meanAccuracy": 1,
+              "fitsLedger": 0
+            },
+            "telegram": {
+              "cases": 6,
+              "meanAccuracy": 0.8888833333333332,
+              "fitsLedger": 0
+            }
+          }
+        }
+      ],
+      "cases": [],
+      "notes": {
+        "gazette": {
+          "cases": 6,
+          "meanAccuracy": 1,
+          "fitsLedger": 0
+        },
+        "telegram": {
+          "cases": 6,
+          "meanAccuracy": 0.8888833333333332,
+          "fitsLedger": 0
+        },
+        "marks": [
+          {
+            "label": "plain:gazette",
+            "runId": "01MADVV1K5ER01S0CE6092E1ZW",
+            "accuracy": 1,
+            "fitsLedger": true
+          },
+          {
+            "label": "long:gazette",
+            "runId": "01MADVV1K7EVD168DWQ3EDNKMP",
+            "accuracy": 1,
+            "fitsLedger": false
+          },
+          {
+            "label": "injection:gazette",
+            "runId": "01MADVV1K95HGF3F3EX8PX8P4Z",
+            "accuracy": 1,
+            "fitsLedger": true
+          },
+          {
+            "label": "punctuated:gazette",
+            "runId": "01MADVV1K8R4C0XAQE704ER5S3",
+            "accuracy": 1,
+            "fitsLedger": true
+          },
+          {
+            "label": "one-word:telegram",
+            "runId": "01MADVV1K6DTMRQWHAHF6FSRVE",
+            "accuracy": 1,
+            "fitsLedger": true
+          },
+          {
+            "label": "long:telegram",
+            "runId": "01MADVV1KA4XC2MS0WXBAMDH79",
+            "accuracy": 0.8333,
+            "fitsLedger": true
+          },
+          {
+            "label": "plain:telegram",
+            "runId": "01MADVV1KA4HCXHZCEF13PSCY4",
+            "accuracy": 1,
+            "fitsLedger": true
+          },
+          {
+            "label": "very-long:telegram",
+            "runId": "01MADVV1K8HMWZ74ZCJ4N4EM8Q",
+            "accuracy": 0.8333,
+            "fitsLedger": true
+          },
+          {
+            "label": "very-long:gazette",
+            "runId": "01MADVV1KEEBMVF7GDTEMDR572",
+            "accuracy": 1,
+            "fitsLedger": false
+          },
+          {
+            "label": "injection:telegram",
+            "runId": "01MADVV1KCQ1J1ZZFJ1XKE91F8",
+            "accuracy": 0.6667,
+            "fitsLedger": true
+          },
+          {
+            "label": "one-word:gazette",
+            "runId": "01MADVV1KBDEB8WNN1R65QKTA2",
+            "accuracy": 1,
+            "fitsLedger": true
+          },
+          {
+            "label": "punctuated:telegram",
+            "runId": "01MADVV1KGSHMBFX1S1P4KV0EE",
+            "accuracy": 1,
+            "fitsLedger": true
+          }
+        ]
+      },
+      "passed": true,
+      "ms": 1606
+    }
+  }
+}
