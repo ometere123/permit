@@ -209,7 +209,7 @@ const race = levers.length === 2 ? (JSON.parse(readFileSync(`${from}/concurrency
 const gaps = (notes("priority").gapsMs ?? []) as number[];
 const order = (notes("priority").startOrder ?? []) as string[];
 const rows: [string, string, string][] = [
-  ["1 Durable steps", `The stamp press failed on attempt ${retried[0]?.attempt} and succeeded on attempt ${retried[1]?.attempt}; the case then ${where("retry:0")?.view.status}. No earlier step ran again.`, `run \`${retried[0]?.runId}\`, [event ledger](${where("retry:0")?.dir}/event-ledger.ndjson)`],
+  ["1 Durable steps", `The stamp press failed on try ${Number(retried[0]?.attempt) + 1} and succeeded on try ${Number(retried[1]?.attempt) + 1}; the case then ${where("retry:0")?.view.status}. No earlier step ran again.`, `run \`${retried[0]?.runId}\`, [event ledger](${where("retry:0")?.dir}/event-ledger.ndjson)`],
   ["2 Fail fast", `A blank form ended the run ${rejected?.status} after one attempt, with no retries.`, `run \`${rejected?.runId}\`, [trace](${where("invalid:0")?.dir}/traces.json)`],
   ["3 Invoke", "The case called the Photonic Audit and waited for its answer.", spanOf("success:0", "call-photonic-audit")],
   ["4 Wait for event", "The case stopped until this applicant countersigned.", spanOf("success:0", "await-countersignature-0")],

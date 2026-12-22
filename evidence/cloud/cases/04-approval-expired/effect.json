@@ -1,0 +1,10 @@
+{
+  "lamp": {
+    "id": "lamp_fde8ff6c90eea9ef",
+    "state": "ON",
+    "version": 1
+  },
+  "effect": null,
+  "status": "EXPIRED",
+  "statusReason": "No countersignature arrived before the window shut."
+}

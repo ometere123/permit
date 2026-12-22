@@ -11,15 +11,16 @@
   "ordinarySwitch": {
     "trials": 1000,
     "writes": 1000,
-    "meanMs": 0.0009176110000000008,
+    "meanMs": 0.001506606000000005,
     "runs": 0,
     "workflowSteps": 0
   },
   "permit": {
-    "wallClockMsIncludingCountersignature": 40118,
-    "runsFiled": 8,
-    "stepSpansFiled": 35,
-    "note": "Excludes the Records Office run that does the filing."
+    "filingToDarkSeconds": 28.004,
+    "scenarioWallClockMs": 40118,
+    "runsFiled": 0,
+    "stepSpansFiled": 0,
+    "note": "Filing to dark includes a scripted countersignature. The scenario clock also waits for traces to be filed. Run and span counts exclude the Records Office run that does the filing."
   },
   "controls": {
     "debounce": {

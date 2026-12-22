@@ -1,0 +1,82 @@
+[
+  {
+    "runId": "01MAE2Z25AEVTT6F5Z4TSP1004",
+    "functionId": "process-case",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:18:10.602Z",
+    "startedAt": "2026-12-22T05:18:10.761Z",
+    "endedAt": "2026-12-22T05:18:52.402Z",
+    "capturedAt": 1797916815807,
+    "spanCount": 24
+  },
+  {
+    "runId": "01MAE2Z34CY09PMV1664AKE5ZV",
+    "functionId": "photonic-audit",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:18:11.596Z",
+    "startedAt": "2026-12-22T05:18:11.653Z",
+    "endedAt": "2026-12-22T05:18:12.608Z",
+    "capturedAt": 1797916819692,
+    "spanCount": 1
+  },
+  {
+    "runId": "01MAE2Z5GYGFA8PE015X9T125B",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:18:14.046Z",
+    "startedAt": "2026-12-22T05:18:14.779Z",
+    "endedAt": "2026-12-22T05:18:14.998Z",
+    "capturedAt": 1797916836508,
+    "spanCount": 1
+  },
+  {
+    "runId": "01MAE2Z5GZ8ZZ9N4CRD7T3NHA5",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:18:14.047Z",
+    "startedAt": "2026-12-22T05:18:14.118Z",
+    "endedAt": "2026-12-22T05:18:14.701Z",
+    "capturedAt": 1797916832305,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2Z5GZSAQM17YA0R16HRHW",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:18:14.047Z",
+    "startedAt": "2026-12-22T05:18:14.121Z",
+    "endedAt": "2026-12-22T05:18:14.666Z",
+    "capturedAt": 1797916828135,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2Z5GZWWGP0DA3WV3SCMGT",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:18:14.047Z",
+    "startedAt": "2026-12-22T05:18:14.118Z",
+    "endedAt": "2026-12-22T05:18:14.527Z",
+    "capturedAt": 1797916823925,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2Z9AX4G2RFXF4XEJHJG0Z",
+    "functionId": "stamp-ledger",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:18:17.949Z",
+    "startedAt": "2026-12-22T05:18:18.030Z",
+    "endedAt": "2026-12-22T05:18:18.433Z",
+    "capturedAt": 1797916840756,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2ZJ81TFT2R48T27MR7X61",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:18:27.073Z",
+    "startedAt": "2026-12-22T05:18:27.210Z",
+    "endedAt": "2026-12-22T05:18:27.432Z",
+    "capturedAt": 1797916844987,
+    "spanCount": 1
+  }
+]

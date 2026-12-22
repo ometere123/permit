@@ -1,0 +1,21 @@
+{
+  "target": "https://permit-illumination.vercel.app",
+  "limit": "8 desks per address per hour",
+  "oneAddress": {
+    "ranAt": "2026-12-22T06:49:42+00:00",
+    "test": "14 simultaneous POST /api/session multiplexed over one HTTP/2 connection, without the operator key",
+    "connections": 1,
+    "accepted": 8,
+    "refused": 6,
+    "refusals": [
+      "This address has opened several desks already. Try again within the hour."
+    ]
+  },
+  "severalAddresses": {
+    "ranAt": "2026-12-22T06:49:23.954Z",
+    "test": "12 simultaneous POST /api/session over separate connections",
+    "accepted": 12,
+    "refused": 0,
+    "note": "The test machine's outbound address changes between connections, so no single address passed the limit. The limit is per address: it does not stop one client that has many addresses, which the daily allowances bound instead."
+  }
+}

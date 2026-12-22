@@ -1,0 +1,19 @@
+{
+  "id": "req_6e7ec591f208d5b54270559e1ca568af",
+  "caseNumber": "DI-A568AF",
+  "reason": "",
+  "priority": "routine",
+  "fixtures": [
+    "invalid-form"
+  ],
+  "formHash": "5ed2afb73a4cc68ec0c10ad707a9499f17358e2f959b05c550444d2f4ebd1f77",
+  "draft": {
+    "id": "drf_a3767c1050219dd6",
+    "revision": 1,
+    "preview": "skipped"
+  },
+  "lamp": {
+    "id": "lamp_cb3a52e77765546f",
+    "expectedVersion": 1
+  }
+}

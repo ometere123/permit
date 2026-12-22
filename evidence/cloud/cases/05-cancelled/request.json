@@ -1,0 +1,19 @@
+{
+  "id": "req_437e04b523cba7d5da8c63c75242b16d",
+  "caseNumber": "DI-42B16D",
+  "reason": "I would like to sleep, please.",
+  "priority": "routine",
+  "fixtures": [
+    "long-cooling"
+  ],
+  "formHash": "5847821578b5a87afd9c7439a8ac7e81635599d736a30978e9dfabc353534ce5",
+  "draft": {
+    "id": "drf_b471714426e4a528",
+    "revision": 1,
+    "preview": "skipped"
+  },
+  "lamp": {
+    "id": "lamp_3b7d519e9b2e6e86",
+    "expectedVersion": 1
+  }
+}

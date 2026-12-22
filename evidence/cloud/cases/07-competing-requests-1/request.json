@@ -1,0 +1,19 @@
+{
+  "id": "req_c907d24dc85e83398da9c57c6abdfbf2",
+  "caseNumber": "DI-BDFBF2",
+  "reason": "I would like to sleep, please.",
+  "priority": "routine",
+  "fixtures": [
+    "slow-lever"
+  ],
+  "formHash": "d74e818015f4040e08267a2a125b4a87b69ef37ea330cf1607991912086206ce",
+  "draft": {
+    "id": "drf_5b17765f3806142b",
+    "revision": 1,
+    "preview": "skipped"
+  },
+  "lamp": {
+    "id": "lamp_6933ea502caf1da0",
+    "expectedVersion": 1
+  }
+}

@@ -10,7 +10,7 @@ import { DatabaseSync } from "node:sqlite";
 const dir = process.argv[2] ?? "evidence/local";
 const run = JSON.parse(readFileSync(`${dir}/scenarios.json`, "utf8")) as {
   summary: { target: string; ranAt: string; scenarios: number; passed: number; checks: number; checksPassed: number };
-  results: Record<string, { ms: number; checks: Array<{ name: string; observed: unknown }> }>;
+  results: Record<string, { ms: number; notes?: Record<string, unknown>; checks: Array<{ name: string; observed: unknown }> }>;
 };
 
 const observed = <T>(scenario: string, check: string) =>
@@ -39,10 +39,11 @@ const measurements = {
   source: { ...run.summary, file: `${dir}/scenarios.json` },
   ordinarySwitch: baseline(),
   permit: {
-    wallClockMsIncludingCountersignature: run.results.success?.ms,
+    filingToDarkSeconds: run.results.success?.notes?.seconds,
+    scenarioWallClockMs: run.results.success?.ms,
     runsFiled: nativeRuns.length,
     stepSpansFiled: steps,
-    note: "Excludes the Records Office run that does the filing.",
+    note: "Filing to dark includes a scripted countersignature. The scenario clock also waits for traces to be filed. Run and span counts exclude the Records Office run that does the filing.",
   },
   controls: {
     debounce: { editsSent: 6, previewRuns: observed("debounce", "six edits, one preview run") },

@@ -1,0 +1,102 @@
+[
+  {
+    "runId": "01MAE2XNBCS71GWCYVB0RDVAXP",
+    "functionId": "process-case",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:17:24.716Z",
+    "startedAt": "2026-12-22T05:17:24.813Z",
+    "endedAt": "2026-12-22T05:18:08.534Z",
+    "capturedAt": 1797916773858,
+    "spanCount": 29
+  },
+  {
+    "runId": "01MAE2XPAC4JPSPDE51S360JVN",
+    "functionId": "photonic-audit",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:17:25.708Z",
+    "startedAt": "2026-12-22T05:17:25.802Z",
+    "endedAt": "2026-12-22T05:17:26.737Z",
+    "capturedAt": 1797916778039,
+    "spanCount": 1
+  },
+  {
+    "runId": "01MAE2XRR00P9KYQ03GMFGNA1R",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:17:28.192Z",
+    "startedAt": "2026-12-22T05:17:28.702Z",
+    "endedAt": "2026-12-22T05:17:29.095Z",
+    "capturedAt": 1797916794488,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2XRR02F1BJ71EXS05Y74C",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:17:28.192Z",
+    "startedAt": "2026-12-22T05:17:28.286Z",
+    "endedAt": "2026-12-22T05:17:28.809Z",
+    "capturedAt": 1797916790296,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2XRR05GGVZQACAFS90E29",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:17:28.192Z",
+    "startedAt": "2026-12-22T05:17:28.286Z",
+    "endedAt": "2026-12-22T05:17:28.591Z",
+    "capturedAt": 1797916786127,
+    "spanCount": 1
+  },
+  {
+    "runId": "01MAE2XRR0GJB1S3QRF4379F15",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:17:28.192Z",
+    "startedAt": "2026-12-22T05:17:28.286Z",
+    "endedAt": "2026-12-22T05:17:28.654Z",
+    "capturedAt": 1797916781890,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2XWHJYGESC7BMNAPK1EQY",
+    "functionId": "stamp-ledger",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:17:32.082Z",
+    "startedAt": "2026-12-22T05:17:32.149Z",
+    "endedAt": "2026-12-22T05:17:32.521Z",
+    "capturedAt": 1797916798813,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2Y592ZASGTPDCC5CTZMVS",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:17:41.026Z",
+    "startedAt": "2026-12-22T05:17:41.105Z",
+    "endedAt": "2026-12-22T05:17:41.517Z",
+    "capturedAt": 1797916803601,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2Y93GDMHB7X9JKKDH9RPE",
+    "functionId": "stamp-ledger",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:17:44.944Z",
+    "startedAt": "2026-12-22T05:17:45.059Z",
+    "endedAt": "2026-12-22T05:17:45.450Z",
+    "capturedAt": 1797916807373,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2YYGCSRPYBRYF5FR0NR4V",
+    "functionId": "pull-lever",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:18:06.860Z",
+    "startedAt": "2026-12-22T05:18:06.974Z",
+    "endedAt": "2026-12-22T05:18:08.329Z",
+    "capturedAt": 1797916811311,
+    "spanCount": 1
+  }
+]

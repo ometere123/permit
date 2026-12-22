@@ -1,0 +1,82 @@
+[
+  {
+    "runId": "01MAE2S3079G918B7CJHRKR5TE",
+    "functionId": "process-case",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:14:54.855Z",
+    "startedAt": "2026-12-22T05:14:54.990Z",
+    "endedAt": "2026-12-22T05:15:44.075Z",
+    "capturedAt": 1797916654797,
+    "spanCount": 25
+  },
+  {
+    "runId": "01MAE2S3VG538X6FQBZVGMXP50",
+    "functionId": "photonic-audit",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:14:55.728Z",
+    "startedAt": "2026-12-22T05:15:08.200Z",
+    "endedAt": "2026-12-22T05:15:09.261Z",
+    "capturedAt": 1797916658817,
+    "spanCount": 1
+  },
+  {
+    "runId": "01MAE2SK06CBM74QXYJA8SKJMK",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:15:11.238Z",
+    "startedAt": "2026-12-22T05:15:13.488Z",
+    "endedAt": "2026-12-22T05:15:13.941Z",
+    "capturedAt": 1797916663055,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2SK06T212PWZK6WJJEVXC",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:15:11.238Z",
+    "startedAt": "2026-12-22T05:15:13.467Z",
+    "endedAt": "2026-12-22T05:15:13.975Z",
+    "capturedAt": 1797916667641,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2SK076PDC97JY468EFWHK",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:15:11.239Z",
+    "startedAt": "2026-12-22T05:15:13.513Z",
+    "endedAt": "2026-12-22T05:15:13.920Z",
+    "capturedAt": 1797916671409,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2SK07CPSHHRERGNP8WH16",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:15:11.239Z",
+    "startedAt": "2026-12-22T05:15:13.525Z",
+    "endedAt": "2026-12-22T05:15:14.047Z",
+    "capturedAt": 1797916675695,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2SS0H19FK2FRHAGYSHHDY",
+    "functionId": "stamp-ledger",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:15:17.393Z",
+    "startedAt": "2026-12-22T05:15:17.561Z",
+    "endedAt": "2026-12-22T05:15:17.988Z",
+    "capturedAt": 1797916679894,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2TEJWX9ED2ZH3QVANDZY6",
+    "functionId": "pull-lever",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:15:39.484Z",
+    "startedAt": "2026-12-22T05:15:39.565Z",
+    "endedAt": "2026-12-22T05:15:43.894Z",
+    "capturedAt": 1797916684455,
+    "spanCount": 1
+  }
+]

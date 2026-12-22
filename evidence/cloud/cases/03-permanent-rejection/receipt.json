@@ -1,0 +1,148 @@
+{
+  "receipt": {
+    "approval": {
+      "approvedAt": null
+    },
+    "batches": [],
+    "cancellation": {
+      "cancelledAt": null
+    },
+    "caseNumber": "DI-A568AF",
+    "departments": [],
+    "effect": null,
+    "effectCount": 0,
+    "fixtures": [
+      "invalid-form"
+    ],
+    "form": {
+      "action": "switch-off",
+      "draftId": "drf_a3767c1050219dd6",
+      "draftRevision": 1,
+      "expectedVersion": 1,
+      "hash": "5ed2afb73a4cc68ec0c10ad707a9499f17358e2f959b05c550444d2f4ebd1f77",
+      "lampId": "lamp_cb3a52e77765546f",
+      "priority": "routine",
+      "reason": "",
+      "requestId": "req_6e7ec591f208d5b54270559e1ca568af"
+    },
+    "limits": [
+      "The lamp is virtual. Nothing physical was switched.",
+      "Notices are written by deterministic templates. No language model is used.",
+      "Priority and throttling order runs that are waiting; a lone case never has to wait.",
+      "Offline checks prove the receipt is unaltered and was signed by this Department's key. They cannot prove that the listed runs happened in Inngest Cloud; compare the run IDs there."
+    ],
+    "mode": "drill",
+    "notice": null,
+    "previewStatus": "skipped",
+    "primitives": [
+      {
+        "id": "durable-steps",
+        "note": "Not run: no stamp step was recorded.",
+        "observed": false,
+        "runIds": []
+      },
+      {
+        "id": "fail-fast",
+        "note": "The application was refused once, permanently, with no retries.",
+        "observed": true,
+        "runIds": [
+          "01MAE2N304RD9VV6KDEJ2CG2H3"
+        ]
+      },
+      {
+        "id": "invoke",
+        "note": "Not run: the audit was never reached.",
+        "observed": false,
+        "runIds": []
+      },
+      {
+        "id": "wait-for-event",
+        "note": "Not run: no countersignature was accepted.",
+        "observed": false,
+        "runIds": []
+      },
+      {
+        "id": "sleep-and-cancel",
+        "note": "Not run: the cooling-off period was never completed or cancelled.",
+        "observed": false,
+        "runIds": []
+      },
+      {
+        "id": "concurrency-keys",
+        "note": "Not run: the case never reached the lever.",
+        "observed": false,
+        "runIds": []
+      },
+      {
+        "id": "throttling",
+        "note": "Not run: the audit was never reached.",
+        "observed": false,
+        "runIds": []
+      },
+      {
+        "id": "debounce",
+        "note": "Not run: the preview was skipped.",
+        "observed": false,
+        "runIds": []
+      },
+      {
+        "id": "fan-out",
+        "note": "Not run: the departments were never convened.",
+        "observed": false,
+        "runIds": []
+      },
+      {
+        "id": "priority",
+        "note": "Not run: the audit was never reached.",
+        "observed": false,
+        "runIds": []
+      },
+      {
+        "id": "batching",
+        "note": "Not run: no stamps were batched.",
+        "observed": false,
+        "runIds": []
+      },
+      {
+        "id": "agent-evals",
+        "note": "Not run: the notice was never written.",
+        "observed": false,
+        "runIds": []
+      }
+    ],
+    "requestId": "req_6e7ec591f208d5b54270559e1ca568af",
+    "runs": [
+      {
+        "functionId": "process-case",
+        "nativeStatus": "FAILED",
+        "runId": "01MAE2N304RD9VV6KDEJ2CG2H3"
+      }
+    ],
+    "scope": {
+      "lampId": "lamp_cb3a52e77765546f",
+      "sessionRef": "9f9727b47a63c229"
+    },
+    "status": "REJECTED",
+    "statusReason": "The reason box is empty. Form DI-1 cannot be processed.",
+    "timestamps": {
+      "filedAt": 1797916363658,
+      "finishedAt": 1797916364070
+    },
+    "traceManifest": [
+      {
+        "attempt": 0,
+        "functionId": "process-case",
+        "observedAt": 1797916364155,
+        "runId": "01MAE2N304RD9VV6KDEJ2CG2H3",
+        "seq": 651,
+        "status": "failed",
+        "stepId": "record-application"
+      }
+    ],
+    "version": "permit.receipt.v1"
+  },
+  "digest": "8476a9c02768bf15640b8743f1b283970c8fc3a76b8380a13000a7c6102023d6",
+  "signature": "6390759216f3d82df683f965543bdfae7c12272a6d768730e9eca957062c827b5181750525dc062e87dcada7c6bece8f16bec59334288dd27d003822d99a0704",
+  "algorithm": "Ed25519",
+  "keyId": "42f256dcedcacbd0"
+}
