@@ -1,0 +1,149 @@
+{
+  "data": {
+    "rootSpan": {
+      "children": [
+        {
+          "durationMs": "1284",
+          "endedAt": "2026-12-22T02:15:11.449Z",
+          "id": "3a37f837b8e4a814",
+          "name": "executor.nonstep",
+          "queuedAt": "2026-12-22T02:15:09.976Z",
+          "startedAt": "2026-12-22T02:15:10.165Z",
+          "status": "COMPLETED"
+        },
+        {
+          "durationMs": "1",
+          "endedAt": "2026-12-22T02:15:10.260Z",
+          "id": "211c066c9f028d19",
+          "metadata": [
+            {
+              "kind": "inngest.experiment",
+              "scope": "step",
+              "updatedAt": "2026-12-22T02:15:10.638Z",
+              "values": {
+                "available_variants": "[\"gazette\",\"telegram\"]",
+                "name": "\"notice-style-bench\"",
+                "selection_strategy": "\"fixed\"",
+                "variant": "\"gazette\""
+              }
+            }
+          ],
+          "name": "notice-style-bench",
+          "queuedAt": "2026-12-22T02:15:10.259Z",
+          "startedAt": "2026-12-22T02:15:10.259Z",
+          "status": "COMPLETED",
+          "stepId": "ae67798a6011ace4e0b6e7a52f004bd4f9479759",
+          "stepOp": "RUN",
+          "stepType": "group.experiment"
+        },
+        {
+          "durationMs": "1",
+          "endedAt": "2026-12-22T02:15:10.692Z",
+          "id": "c235295430450817",
+          "metadata": [
+            {
+              "kind": "inngest.experiment",
+              "scope": "step",
+              "updatedAt": "2026-12-22T02:15:11.046Z",
+              "values": {
+                "name": "\"notice-style-bench\"",
+                "selection_strategy": "\"fixed\"",
+                "variant": "\"gazette\""
+              }
+            }
+          ],
+          "name": "write-gazette",
+          "queuedAt": "2026-12-22T02:15:10.691Z",
+          "startedAt": "2026-12-22T02:15:10.691Z",
+          "status": "COMPLETED",
+          "stepId": "e324d8fb3f1b4e672faee9019495f6a255d6b9a1",
+          "stepOp": "RUN",
+          "stepType": "RUN"
+        },
+        {
+          "durationMs": "1",
+          "endedAt": "2026-12-22T02:15:11.086Z",
+          "id": "ac7633c19a596661",
+          "name": "score-notice",
+          "queuedAt": "2026-12-22T02:15:11.085Z",
+          "startedAt": "2026-12-22T02:15:11.085Z",
+          "status": "COMPLETED",
+          "stepId": "c58b6d7fa7a55b1d97186ad54bbd6beaa4368c68",
+          "stepOp": "RUN",
+          "stepType": "RUN"
+        },
+        {
+          "durationMs": "1",
+          "endedAt": "2026-12-22T02:15:11.182Z",
+          "id": "dcd391b9d3a831db",
+          "name": "record-accuracy",
+          "queuedAt": "2026-12-22T02:15:11.181Z",
+          "startedAt": "2026-12-22T02:15:11.181Z",
+          "status": "COMPLETED",
+          "stepId": "5cec395b17b684bd617d2c03ead958b76ae34ebf",
+          "stepOp": "RUN",
+          "stepType": "RUN"
+        },
+        {
+          "durationMs": "1",
+          "endedAt": "2026-12-22T02:15:11.277Z",
+          "id": "001d22aecaae7ad5",
+          "name": "credit-variant",
+          "queuedAt": "2026-12-22T02:15:11.276Z",
+          "startedAt": "2026-12-22T02:15:11.276Z",
+          "status": "COMPLETED",
+          "stepId": "2bfea758c80af0d7e32ee20c446d5808ad1f5188",
+          "stepOp": "RUN",
+          "stepType": "RUN"
+        }
+      ],
+      "durationMs": "1284",
+      "endedAt": "2026-12-22T02:15:11.449Z",
+      "id": "e0e18220fd832d11",
+      "metadata": [
+        {
+          "kind": "inngest.experiment",
+          "scope": "run",
+          "updatedAt": "2026-12-22T02:15:11.341Z",
+          "values": {
+            "name": "\"notice-style-bench\"",
+            "variant": "\"gazette\""
+          }
+        },
+        {
+          "kind": "inngest.score.notice-accuracy",
+          "scope": "run",
+          "updatedAt": "2026-12-22T02:15:11.240Z",
+          "values": {
+            "value": "1"
+          }
+        },
+        {
+          "kind": "inngest.score.variant-accuracy",
+          "scope": "run",
+          "updatedAt": "2026-12-22T02:15:11.341Z",
+          "values": {
+            "value": "1"
+          }
+        },
+        {
+          "kind": "inngest.score.variant-fits-ledger",
+          "scope": "run",
+          "updatedAt": "2026-12-22T02:15:11.341Z",
+          "values": {
+            "value": "true"
+          }
+        }
+      ],
+      "name": "0737c22d3bfae812339732d14d8c7dbd6dc4e09c",
+      "queuedAt": "2026-12-22T02:15:09.939Z",
+      "startedAt": "2026-12-22T02:15:10.165Z",
+      "status": "COMPLETED",
+      "stepId": "0737c22d3bfae812339732d14d8c7dbd6dc4e09c"
+    },
+    "runId": "01MADRFYVK7BPBVM7GZ6XC1K42"
+  },
+  "metadata": {
+    "fetchedAt": "2026-12-22T02:16:03.130120155Z"
+  }
+}

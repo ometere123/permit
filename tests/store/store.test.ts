@@ -1,0 +1,224 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { verifyReceipt } from "../../shared/receipt";
+import { harness } from "./harness";
+
+let h: Awaited<ReturnType<typeof harness>>;
+beforeAll(async () => {
+  h = await harness();
+});
+afterAll(async () => {
+  await h.mf.dispose();
+});
+
+const effects = async (lampId: string) =>
+  (await h.db.prepare("SELECT COUNT(*) AS n FROM effects WHERE lamp_id = ?").bind(lampId).first<{ n: number }>())!.n;
+
+describe("sessions and ownership", () => {
+  it("creates isolated sessions with distinct session and lamp ids and a lamp that is ON", async () => {
+    const [a, b] = [await h.open(), await h.open()];
+    expect(a.sessionId).not.toBe(a.lampId);
+    expect(a.lampId).not.toBe(b.lampId);
+    const desk = await h.call("desk", { actor: a.actor });
+    expect(desk.lamp).toMatchObject({ id: a.lampId, state: "ON", version: 1 });
+  });
+
+  it("refuses a wrong token, another session's case, and calls without the service token", async () => {
+    const [a, b] = [await h.open(), await h.open()];
+    const filed = await h.file(a.actor);
+    await expect(h.call("desk", { actor: { sessionId: a.sessionId, token: b.token } })).rejects.toMatchObject({ code: "unauthorized" });
+    await expect(h.call("caseView", { actor: b.actor, requestId: filed.requestId })).rejects.toMatchObject({ code: "not_found" });
+    await expect(h.call("cancel", { actor: b.actor, requestId: filed.requestId, addressKey: h.address() })).rejects.toMatchObject({ code: "not_found" });
+    await expect(h.call("receipt", { actor: b.actor, requestId: filed.requestId })).rejects.toMatchObject({ code: "not_found" });
+    const bare = await fetch(`${h.url}/op/desk`, { method: "POST", body: JSON.stringify({ actor: a.actor }) });
+    expect(bare.status).toBe(401);
+  });
+
+  it("enforces the per-address and per-day visitor allowance", async () => {
+    const addressKey = h.address();
+    for (let i = 0; i < 8; i++) await h.call("createSession", { addressKey });
+    await expect(h.call("createSession", { addressKey })).rejects.toMatchObject({ code: "rate_limited" });
+  });
+});
+
+describe("drafts and applications", () => {
+  it("versions drafts and rejects stale or oversized edits", async () => {
+    const { actor } = await h.open();
+    await h.call("editDraft", { actor, revision: 1, reason: "first", addressKey: h.address() });
+    await expect(h.call("editDraft", { actor, revision: 1, reason: "second", addressKey: h.address() })).rejects.toMatchObject({ code: "conflict" });
+    await expect(h.call("editDraft", { actor, revision: 2, reason: "x".repeat(201), addressKey: h.address() })).rejects.toMatchObject({ code: "invalid" });
+  });
+
+  it("freezes the application: the database refuses to rewrite it", async () => {
+    const { actor } = await h.open();
+    const filed = await h.file(actor);
+    await expect(h.db.prepare("UPDATE requests SET reason = 'other' WHERE id = ?").bind(filed.requestId).run()).rejects.toThrow(/immutable/);
+    expect(filed.formHash).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  it("limits a desk to three cases", async () => {
+    const { actor } = await h.open();
+    for (let i = 0; i < 3; i++) await h.file(actor);
+    await expect(h.file(actor)).rejects.toMatchObject({ code: "budget_exhausted" });
+  });
+
+  it("refuses an empty reason and an already-off lamp permanently", async () => {
+    const { actor } = await h.open();
+    for (const fixture of ["invalid-form", "already-off"] as const) {
+      const filed = await h.file(actor, [fixture]);
+      const result = await h.call("validate", { requestId: filed.requestId, runId: "run-v" });
+      expect(result).toMatchObject({ ok: false, status: "REJECTED" });
+      expect(await effects(filed.lampId)).toBe(0);
+    }
+  });
+});
+
+describe("approval", () => {
+  it("accepts only the matching one-time nonce inside an open window", async () => {
+    const { actor } = await h.open();
+    const { requestId } = await h.file(actor);
+    await expect(h.call("approve", { actor, requestId, nonce: "guess", addressKey: h.address() })).rejects.toMatchObject({ code: "conflict" });
+    await h.call("validate", { requestId, runId: "r" });
+    await h.call("setStatus", { requestId, status: "AUDITING" });
+    await h.call("openApproval", { requestId, windowSeconds: 60 });
+    await expect(h.call("approve", { actor, requestId, nonce: "guess", addressKey: h.address() })).rejects.toMatchObject({ code: "conflict" });
+    const { approval } = await h.call("caseView", { actor, requestId });
+    const first = await h.call("approve", { actor, requestId, nonce: approval.nonce!, addressKey: h.address() });
+    const again = await h.call("approve", { actor, requestId, nonce: approval.nonce!, addressKey: h.address() });
+    expect([first.repeated, again.repeated]).toEqual([false, true]);
+  });
+
+  it("expires an unanswered window and never expires an approved one", async () => {
+    const { actor, lampId } = await h.open();
+    const { requestId } = await h.file(actor);
+    await h.call("validate", { requestId, runId: "r" });
+    await h.call("setStatus", { requestId, status: "AUDITING" });
+    await h.call("openApproval", { requestId, windowSeconds: -1 });
+    const view = await h.call("caseView", { actor, requestId });
+    await expect(h.call("approve", { actor, requestId, nonce: view.approval.nonce!, addressKey: h.address() })).rejects.toMatchObject({ code: "conflict" });
+    expect((await h.call("setStatus", { requestId, status: "EXPIRED" })).status).toBe("EXPIRED");
+    expect((await h.call("commit", { requestId, runId: "r" })).committed).toBe(false);
+    expect(await effects(lampId)).toBe(0);
+  });
+});
+
+describe("the lever", () => {
+  it("will not move without approval, or with a department missing or unreconciled", async () => {
+    const { actor, lampId } = await h.open();
+    const unapproved = await h.file(actor);
+    await h.call("setStatus", { requestId: unapproved.requestId, status: "EVALUATING" });
+    expect((await h.call("commit", { requestId: unapproved.requestId, runId: "r" })).committed).toBe(false);
+
+    const short = await h.file(actor);
+    await h.ready(actor, short.requestId, ["seal", "energy", "paper"]);
+    expect(await h.call("commit", { requestId: short.requestId, runId: "r" })).toMatchObject({ committed: false, status: "BLOCKED" });
+    expect(await effects(lampId)).toBe(0);
+  });
+
+  it("switches off exactly once, however often it is asked", async () => {
+    const { actor, lampId } = await h.open();
+    const { requestId } = await h.file(actor);
+    await h.ready(actor, requestId);
+    const results = await Promise.all(Array.from({ length: 12 }, (_, i) => h.call("commit", { requestId, runId: `run-${i}` })));
+    expect(new Set(results.map((r) => JSON.stringify(r))).size).toBe(1);
+    expect(results[0]!.committed).toBe(true);
+    expect(await effects(lampId)).toBe(1);
+    const view = await h.call("caseView", { actor, requestId });
+    expect(view).toMatchObject({ status: "COMPLETED", lamp: { state: "OFF", version: 2 } });
+    await expect(h.db.prepare("UPDATE lamps SET state = 'ON' WHERE id = ?").bind(lampId).run()).rejects.toThrow(/relit/);
+  });
+
+  it("lets one of two competing applications win and supersedes the other", async () => {
+    for (let trial = 0; trial < 5; trial++) {
+      const { actor, lampId } = await h.open();
+      const a = await h.file(actor);
+      const b = await h.file(actor);
+      await h.ready(actor, a.requestId);
+      await h.ready(actor, b.requestId);
+      const [x, y] = await Promise.all([h.call("commit", { requestId: a.requestId, runId: "a" }), h.call("commit", { requestId: b.requestId, runId: "b" })]);
+      expect([x.committed, y.committed].sort()).toEqual([false, true]);
+      expect([x, y].find((r) => !r.committed)).toMatchObject({ status: "SUPERSEDED" });
+      expect(await effects(lampId)).toBe(1);
+    }
+  });
+
+  it("resolves cancel against commit with exactly one winner and no contradiction", async () => {
+    const tally = { cancel: 0, commit: 0 };
+    for (let trial = 0; trial < 20; trial++) {
+      const { actor, lampId } = await h.open();
+      const { requestId } = await h.file(actor);
+      await h.ready(actor, requestId);
+      const cancel = () => h.call("cancel", { actor, requestId, addressKey: h.address() });
+      const commit = () => h.call("commit", { requestId, runId: "r" });
+      const [first, second] = trial % 2 ? [cancel(), commit()] : [commit(), cancel()];
+      await Promise.all([first, second]);
+      const view = await h.call("caseView", { actor, requestId });
+      const count = await effects(lampId);
+      if (view.status === "CANCELED") {
+        tally.cancel++;
+        expect([count, view.lamp.state]).toEqual([0, "ON"]);
+      } else {
+        tally.commit++;
+        expect([view.status, count, view.lamp.state, view.cancelledAt]).toEqual(["COMPLETED", 1, "OFF", null]);
+      }
+    }
+    console.log("cancel/commit race, 20 trials:", tally);
+    expect(tally.cancel + tally.commit).toBe(20);
+  });
+});
+
+describe("departments and batches", () => {
+  it("records each attestation once and counts duplicate batch entries once", async () => {
+    const { actor } = await h.open();
+    const { requestId } = await h.file(actor);
+    await h.ready(actor, requestId);
+    const again = await h.call("attest", { requestId, dept: "seal", attestationId: "other", eventId: "e2", runId: "r2", outcome: "FAILED", evidence: "" });
+    expect(again.inserted).toBe(false);
+    const entries = [{ requestId, attestationId: `${requestId}:seal` }, { requestId, attestationId: `${requestId}:seal` }];
+    const batch = await h.call("reconcileBatch", { batchId: "dup", entries });
+    expect(batch).toMatchObject({ eventCount: 2, newRows: 0 });
+  });
+});
+
+describe("receipts", () => {
+  it("seals a signed receipt that verifies, and rejects altered or wrong-scope copies", async () => {
+    const { actor } = await h.open();
+    const { requestId, lampId } = await h.file(actor);
+    await h.ready(actor, requestId);
+    await h.call("commit", { requestId, runId: "run-lever" });
+    await h.call("sealReceipt", { requestId });
+    const signed = await h.call("receipt", { actor, requestId });
+    const { publicKey } = await h.call("receiptKey", {});
+
+    expect((await verifyReceipt(signed, publicKey, { requestId, lampId })).valid).toBe(true);
+    expect((await verifyReceipt(signed, publicKey, { requestId: "req_other" })).valid).toBe(false);
+
+    const tamper = (change: (r: Record<string, any>) => void) => {
+      const copy = structuredClone(signed);
+      change(copy.receipt as Record<string, any>);
+      return verifyReceipt(copy, publicKey);
+    };
+    for (const change of [
+      (r: any) => (r.effect.runId = "run-forged"),
+      (r: any) => (r.scope.lampId = "lamp_forged"),
+      (r: any) => (r.form.draftRevision += 1),
+      (r: any) => (r.effectCount = 2),
+      (r: any) => (r.effect.afterVersion = 9),
+      (r: any) => (r.form.reason = "something else"),
+      (r: any) => (r.status = "CANCELED"),
+    ]) {
+      expect((await tamper(change)).valid).toBe(false);
+    }
+  });
+
+  it("publishes exhibits only for the operator, with the session redacted", async () => {
+    const { actor } = await h.open();
+    const { requestId } = await h.file(actor);
+    await expect(h.call("exhibit", { requestId })).rejects.toMatchObject({ code: "not_found" });
+    await expect(h.call("publish", { operatorKey: "wrong", requestId, title: "x" })).rejects.toMatchObject({ code: "forbidden" });
+    await h.call("publish", { operatorKey: "local-operator-key", requestId, title: "Open case" });
+    const shown = await h.call("exhibit", { requestId });
+    expect(shown.sessionId).toBe("redacted");
+    expect(JSON.stringify(shown)).not.toContain(actor.sessionId);
+    expect(shown.approval.nonce).toBeNull();
+  });
+});

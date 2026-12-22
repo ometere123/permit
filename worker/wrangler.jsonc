@@ -1,0 +1,10 @@
+{
+  "name": "permit-ledger",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // The database id is written by scripts/deploy-worker.ts at deploy time.
+  "d1_databases": [{ "binding": "DB", "database_name": "permit-ledger", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }]
+}

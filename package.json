@@ -10,7 +10,10 @@
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
-    "start": "next start -p 3000"
+    "start": "next start -p 3000",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc -p worker/tsconfig.json",
+    "dev:store": "tsx scripts/dev-store.ts"
   },
   "dependencies": {
     "inngest": "^4.28.1",
@@ -26,10 +29,12 @@
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
     "miniflare": "^5.20261217.1",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2",
     "wrangler": "^4.176.2"
-  }
+  },
+  "type": "module"
 }
