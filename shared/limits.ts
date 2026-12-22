@@ -15,6 +15,13 @@ export const SETTINGS = {
   /** Estimated executions the public may start in one UTC day. */
   PUBLIC_EXECUTIONS_PER_DAY: setting(4000, 6000),
   EXECUTIONS_PER_ADDRESS_PER_DAY: setting(1000, 2000),
+  /**
+   * Held back for someone who arrives after the day's allowance has gone, so a
+   * late visitor (or a judge) can still file. Off unless set on the Worker.
+   */
+  JUDGE_RESERVE_PER_DAY: setting(0, 2000),
+  /** Desks held back the same way, one to an address. */
+  RESERVED_SESSIONS_PER_DAY: setting(0, 200),
   /** The month's hard stop. Nothing new starts for the public beyond it. */
   PUBLIC_EXECUTION_CUTOFF: setting(45_000, 47_000),
   /** The owner's own runs stop here, leaving Inngest's last executions unused. */
@@ -33,6 +40,9 @@ export function limits(env: object): Limits {
     }),
   ) as Limits;
 }
+
+/** The most one address may take from the reserve: one case and the drafting of it. */
+export const RESERVE_SHARE = 100;
 
 /** Executions charged when something is admitted, rounded up from what was measured. */
 export const COSTS = {

@@ -1,5 +1,5 @@
-import { inngest } from "@/src/inngest/client";
 import { approvalGranted } from "@/src/inngest/events";
+import { deliver } from "@/src/server/dispatch";
 import { actor, addressKey, body, handle, id, Refusal, reply } from "@/src/server/http";
 import { store } from "@/src/server/store";
 
@@ -14,9 +14,13 @@ export const POST = handle(async (req, { params }: Context) => {
     throw new Refusal(400, "invalid", "A countersignature needs the code on the form.");
   }
   const approval = await store("approve", { actor: who, requestId, nonce: input.nonce, addressKey: addressKey(req) });
-  await inngest.send({
+  // A repeated press means the first announcement may have gone astray, or
+  // arrived before the run was listening, so it goes again under a new id.
+  const eventId = `approve:${requestId}:${approval.nonceHash}`;
+  const delivered = await deliver({
     ...approvalGranted.create({ requestId, nonceHash: approval.nonceHash }),
-    id: `approve:${requestId}:${approval.nonceHash}`,
+    id: approval.repeated ? `${eventId}:${Date.now()}` : eventId,
   });
-  return reply({ approved: true, repeated: approval.repeated });
+  // Recorded either way: the waiting run also reads the ledger between waits.
+  return reply({ approved: true, repeated: approval.repeated, delivered });
 });

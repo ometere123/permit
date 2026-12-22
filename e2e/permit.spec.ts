@@ -48,10 +48,32 @@ test("a guest switches the lamp off and checks the receipt @phone", async ({ pag
   await audit(page);
   await sign.click();
 
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("The lamp is off. Goodnight.", { timeout: 90_000 });
+  // Lights out: once, with a tally taken from the record.
+  const ceremony = page.getByRole("dialog", { name: "Goodnight." });
+  await expect(ceremony).toBeVisible({ timeout: 90_000 });
+  await expect(ceremony.getByText("Difference in darkness: none.")).toBeVisible();
+  // Judge contrast once night has fallen, not half way there.
+  await ceremony.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((animation) => animation.finished)));
+  await noSideScroll(page);
+  await audit(page);
+  await ceremony.getByRole("button", { name: "Back to the case file" }).click();
+
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("The lamp is off. Goodnight.");
   await expect(page.getByRole("img", { name: "The light bulb is off" })).toBeVisible();
   await expect(page.getByText("11 of 12 seals inked")).toBeVisible();
   await audit(page);
+
+  // Every seal opens its file, by pointer or keyboard.
+  const seal = page.getByRole("button", { name: /^1\. .*recorded: open its file/ });
+  await seal.focus();
+  await page.keyboard.press("Enter");
+  const dossier = page.locator("dialog.dossier");
+  await expect(dossier).toBeVisible();
+  await expect(dossier.getByText("press-stamp-ledger")).toBeVisible();
+  await noSideScroll(page);
+  await audit(page);
+  await page.keyboard.press("Escape");
+  await expect(dossier).toHaveCount(0);
 
   // Refresh keeps the same observed state.
   await page.reload();
@@ -78,6 +100,26 @@ test("a guest switches the lamp off and checks the receipt @phone", async ({ pag
   await expect(page.getByText(/Claim a second switch-off: rejected/)).toBeVisible();
   await noSideScroll(page);
   await audit(page);
+});
+
+test("the case finishes with the page shut, and says so on return", async ({ page, context }) => {
+  await openDesk(page);
+  await fileApplication(page, "I will not be watching.");
+  await page.getByRole("button", { name: "Countersign", exact: true }).click({ timeout: 60_000 });
+  await expect(page.getByText("You may close this page.")).toBeVisible();
+  const url = page.url();
+  await page.close();
+  // Longer than the departments and the cooling-off take; nothing of ours is open.
+  await new Promise((resolve) => setTimeout(resolve, 50_000));
+
+  const back = await context.newPage();
+  await back.goto(url);
+  const ceremony = back.getByRole("dialog", { name: "Goodnight." });
+  await expect(ceremony).toBeVisible();
+  await ceremony.getByRole("button", { name: "Back to the case file" }).click();
+  await expect(back.locator(".away")).toContainText(/While you were away \(\d+ s\).*the case is closed/);
+  await back.goto("/");
+  await expect(back.getByRole("link", { name: "Return to your desk" })).toBeVisible();
 });
 
 test("withdrawing during the cooling-off keeps the lamp on", async ({ page }) => {

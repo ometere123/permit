@@ -130,6 +130,10 @@ export function Desk({ sessionId }: { sessionId: string }) {
           {desk.lamp.id} · version {desk.lamp.version}
         </p>
         {!on ? <ApplyButton fresh>Get another lamp</ApplyButton> : null}
+        <p className="hint">
+          This desk stays in this browser until {new Date(desk.expiresAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}.
+          Cases carry on if you close the page. Clearing cookies loses the desk.
+        </p>
       </section>
 
       <section className="paper" aria-labelledby="form-title">

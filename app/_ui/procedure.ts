@@ -54,7 +54,7 @@ export function procedure(view: CaseView): Stage[] {
   let blocked = false;
   return raw.map(([id, title, done, note, doneNote]): Stage => {
     if (done && !blocked) return { id, title, state: "done", note: doneNote };
-    if (blocked) return { id, title, state: "todo", note: "Never reached." };
+    if (blocked) return { id, title, state: "todo", note: over ? "Never reached." : "Not yet." };
     blocked = true;
     if (!over) return { id, title, state: "active", note };
     return { id, title, state: "failed", note: view.statusReason ?? "The case ended here." };

@@ -71,7 +71,14 @@ export async function createSession(env: Env, args: StoreArgs<"createSession">):
     if (!(await take(env.DB, `sessions:addr:${args.addressKey}:${hour}`, set.SESSIONS_PER_ADDRESS_PER_HOUR, at + 7_200_000))) {
       throw new StoreError("rate_limited", "This address has opened several desks already. Try again within the hour.");
     }
-    if (set.PUBLIC_SESSIONS_PER_DAY < 1 || !(await take(env.DB, `sessions:public:${utcDay(at)}`, set.PUBLIC_SESSIONS_PER_DAY, at + 172_800_000))) {
+    const today = `sessions:public:${utcDay(at)}`;
+    const admit = (most: number) => take(env.DB, today, most, at + 172_800_000);
+    // Past the day's figure, an address's first desk can still come from the reserve.
+    const reserve = async () =>
+      set.RESERVED_SESSIONS_PER_DAY > 0 &&
+      (await take(env.DB, `sessions:reserve:${args.addressKey}:${utcDay(at)}`, 1, at + 172_800_000)) &&
+      (await admit(set.PUBLIC_SESSIONS_PER_DAY + set.RESERVED_SESSIONS_PER_DAY));
+    if (set.PUBLIC_SESSIONS_PER_DAY < 1 || !((await admit(set.PUBLIC_SESSIONS_PER_DAY)) || (await reserve()))) {
       throw new StoreError("budget_exhausted", "The Department has seen all of today's visitors. It reopens at 00:00 UTC. The public exhibits remain open.");
     }
   }

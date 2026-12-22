@@ -10,7 +10,7 @@ const LINES = {
   unreachable: "Inngest Cloud is not answering, so applications may not start.",
 } as const;
 
-type Status = { connection: keyof typeof LINES; admitting?: boolean; closed?: "day" | "month" | null; ledger?: "answering" | "unreachable" };
+type Status = { connection: keyof typeof LINES; admitting?: boolean; closed?: "day" | "month" | null; onReserve?: boolean; ledger?: "answering" | "unreachable" };
 
 const STILL_OPEN = "The exhibits, their receipts, the recording and the guide stay open.";
 
@@ -19,6 +19,7 @@ function shut(status: Status) {
   if (status.ledger === "unreachable") return `The ledger is not answering, so applications cannot be filed. ${STILL_OPEN}`;
   if (status.closed === "day") return `Today’s public allowance is spent. It refills at 00:00 UTC. ${STILL_OPEN}`;
   if (status.closed === "month") return `This month’s free execution allowance is spent. ${STILL_OPEN}`;
+  if (status.onReserve) return "Today’s general allowance is spent. A reserve is kept for first-time visitors: one application each.";
   return null;
 }
 
@@ -49,7 +50,7 @@ export function ConnectionLine({ onlyFaults = false }: { onlyFaults?: boolean })
         </p>
       )}
       {closed ? (
-        <p className="connection" data-connection="unreachable" role="status">
+        <p className="connection" data-connection={status.onReserve ? "local" : "unreachable"} role="status">
           {closed}
         </p>
       ) : null}

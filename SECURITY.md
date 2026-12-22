@@ -46,6 +46,7 @@ enforced in the ledger, inside the transaction that admits the work.
 | Desks per address per hour | 8 |
 | Executions the public may start per UTC day | 4,000 (ceiling 6,000) |
 | One address's share of that | 1,000 |
+| Reserve once the day is spent | 1,300 (100 per address) and 60 desks (one per address) |
 | Month's hard stop for the public | 45,000 of 50,000 |
 | Month's hard stop for the owner's runs | 48,000 |
 | Per desk | 3 cases, 6 drills, 40 draft edits |

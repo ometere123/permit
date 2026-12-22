@@ -69,7 +69,7 @@ Measured on 22 December 2026 from Inngest account usage
 
 | Limit | Allowance | How PERMIT stays inside |
 |---|---|---|
-| Inngest executions | 50,000 a calendar month | 4,000 public a day; hard stop at 45,000 |
+| Inngest executions | 50,000 a calendar month | 4,000 public a day, 1,300 more held back for late first visits; hard stop at 45,000 |
 | Inngest concurrent steps | 5 | Audits throttled to 20 a minute; one Records clerk at a time |
 | Inngest event batching | 5 events / 30 s | Batch of 5 / 3 s |
 | Inngest trace retention | 24 hours | The Records Office copies traces into D1 as cases end |
@@ -77,10 +77,15 @@ Measured on 22 December 2026 from Inngest account usage
 | D1 free | daily read and write limits shared by the account | Small rows, bounded visitors |
 
 **Capacity to the judging livestream.** About 58 cases a day, each with its
-preview, at the default allowance. From 22 to 29 December the public can spend at
-most 32,000, which with the roughly 5,000 used by 22 December leaves about 8,000
-below the hard stop. The month's figure resets on 1 January. Spending the whole
+preview, at the default allowance, and about 18 more from the reserve. Spending
+every day's allowance and reserve from 22 December would reach the month's hard
+stop, which then holds. The month's figure resets on 1 January. Spending the whole
 allowance on one day does not borrow from the next.
+
+**The reserve.** When the day's allowance is gone, an address that has used
+almost nothing today may still open one desk (60 a day) and file one case (1,300
+executions a day, at most 100 per address). It is a fence, not an identity check:
+someone with many addresses can spend it, and nothing more than that.
 
 To change a figure, edit `vars` in `worker/wrangler.jsonc` and run
 `deploy:ledger`. No web deployment is needed.
@@ -91,7 +96,7 @@ before relying on them; they change.
 
 ## For the livestream
 
-On 29 December, check `GET /api/status` beforehand. If `closed` is `day`, raise
+On 29 December, check `GET /api/status` beforehand. If `onReserve` is true or `closed` is `day`, raise
 `PUBLIC_EXECUTIONS_PER_DAY` (ceiling 6,000) and redeploy the ledger, or present
 with the operator key, which does not draw on the public's day.
 

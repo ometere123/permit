@@ -260,7 +260,10 @@ export async function health(env: Env, a: StoreArgs<"health">): Promise<StoreRes
   const publicDrills = await spent(env.DB, `drills:public:${utcDay(at)}`);
   const spentToday = await spent(env.DB, dayKey(at));
   const monthSpent = monthRoom(env, lastUsage, false) - (await spent(env.DB, UNREPORTED)) < COSTS.case;
-  const daySpent = spentToday + COSTS.case > set.PUBLIC_EXECUTIONS_PER_DAY || publicSessionsToday >= set.PUBLIC_SESSIONS_PER_DAY;
+  const generalSpent = spentToday + COSTS.case > set.PUBLIC_EXECUTIONS_PER_DAY || publicSessionsToday >= set.PUBLIC_SESSIONS_PER_DAY;
+  const daySpent =
+    spentToday + COSTS.case > set.PUBLIC_EXECUTIONS_PER_DAY + set.JUDGE_RESERVE_PER_DAY ||
+    publicSessionsToday >= set.PUBLIC_SESSIONS_PER_DAY + set.RESERVED_SESSIONS_PER_DAY;
   return {
     publicSessionsToday,
     publicCases,
@@ -268,6 +271,7 @@ export async function health(env: Env, a: StoreArgs<"health">): Promise<StoreRes
     lastUsage,
     admitting: !monthSpent && !daySpent,
     closed: monthSpent ? "month" : daySpent ? "day" : null,
+    onReserve: !monthSpent && !daySpent && generalSpent,
     allowance: {
       spentToday,
       perDay: set.PUBLIC_EXECUTIONS_PER_DAY,

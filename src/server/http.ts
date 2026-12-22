@@ -31,7 +31,7 @@ export function handle<C>(work: (req: Request, context: C) => Promise<Response>)
         return reply({ error: error.message, code: error.code }, error.status);
       }
       console.error("request failed", (error as Error).name, (error as Error).message);
-      return reply({ error: "The Department could not complete that. Nothing was changed.", code: "unavailable" }, 503);
+      return reply({ error: "The Department could not confirm that. Check the file before trying again.", code: "unavailable" }, 503);
     }
   };
 }

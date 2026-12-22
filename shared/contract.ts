@@ -14,6 +14,8 @@ export type HealthView = {
   admitting: boolean;
   /** Which allowance is spent, when one is. */
   closed: "day" | "month" | null;
+  /** The general allowance has gone and only the reserve for first-time visitors is left. */
+  onReserve: boolean;
   allowance: { spentToday: number; perDay: number; monthlyCutoff: number; reopensAt: number };
 };
 

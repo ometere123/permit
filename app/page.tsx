@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ApplyButton } from "./_ui/apply-button";
 import { ConnectionLine } from "./_ui/connection";
+import { ReturnLink } from "./_ui/return-link";
 import { SealRing } from "./_ui/seals";
 
 export default function Landing() {
@@ -22,6 +23,7 @@ export default function Landing() {
             Read a finished case
           </Link>
         </div>
+        <ReturnLink />
         <ConnectionLine onlyFaults />
         <dl className="baseline">
           <div>

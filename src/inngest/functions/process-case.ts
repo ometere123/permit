@@ -1,6 +1,6 @@
 import { experiment, NonRetriableError, RetryAfterError } from "inngest";
 import { writeNotice, type NoticeVariant } from "@/shared/notice";
-import { caseNumber, DEPARTMENTS, TIMINGS } from "@/shared/domain";
+import { caseNumber, DEPARTMENTS, isTerminal, TIMINGS } from "@/shared/domain";
 import { store } from "@/src/server/store";
 import { inngest } from "../client";
 import { approvalGranted, caseCancelled, caseRequested, cohortReconciled, departmentRequested } from "../events";
@@ -92,6 +92,8 @@ export const processCase = inngest.createFunction(
       });
       const state = await step.run(`check-countersignature-${index}`, () => store("approvalState", { requestId }));
       if (state.state === "approved") countersigned = approval ? "event" : "ledger";
+      // Withdrawn, and the cancellation event never reached this run: stop here.
+      if (state.state === "closed") return { status: state.status };
       if (state.state !== "pending") break;
     }
 
@@ -101,8 +103,10 @@ export const processCase = inngest.createFunction(
           store("setStatus", { requestId, status: "EXPIRED", reason: "No countersignature arrived before the window shut." }),
         ),
       );
-      if (closed.status !== "AUDITING" && closed.status !== "WAITING_APPROVAL") return { status: closed.status };
-      return { status: "EXPIRED" };
+      // The ledger will not expire a signed case: a signature that landed as
+      // the window shut is honoured.
+      if (closed.status !== "WAITING_APPROVAL") return { status: closed.status };
+      countersigned = "ledger";
     }
 
     await step.run("accept-countersignature", () => file(entry, "accept-countersignature", "ok", { via: countersigned }));
@@ -121,6 +125,7 @@ export const processCase = inngest.createFunction(
     let recalled = false;
     for (let round = 0; round < BARRIER_ROUNDS && !complete; round++) {
       const votes = await step.run(`tally-attestations-${round}`, () => store("tally", { requestId }));
+      if (isTerminal(votes.status)) return { status: votes.status };
       if (votes.complete) {
         complete = true;
         break;
@@ -156,9 +161,12 @@ export const processCase = inngest.createFunction(
       observed(entry, "begin-cooling-off", () => store("cooldown", { requestId }), (c) => ({ until: c.until })),
     );
     await step.sleepUntil("ceremonial-cooling-off", new Date(cooling.until));
-    await step.run("after-cooling-off", () =>
-      observed(entry, "after-cooling-off", () => store("setStatus", { requestId, status: "EVALUATING" })),
-    );
+    const awake = await step.run("after-cooling-off", async () => {
+      const state = await store("setStatus", { requestId, status: "EVALUATING" });
+      if (!isTerminal(state.status)) await file(entry, "after-cooling-off", "ok");
+      return state;
+    });
+    if (isTerminal(awake.status)) return { status: awake.status };
 
     // 12. Agent evals: pick a writer, then grade what it actually wrote.
     const facts = await step.run("gather-the-facts", async () => {

@@ -514,3 +514,30 @@ describe("admission limits", () => {
     }
   });
 });
+
+describe("the reserve for late visitors", () => {
+  const late = () =>
+    harness({ PUBLIC_EXECUTIONS_PER_DAY: String(COSTS.preview), JUDGE_RESERVE_PER_DAY: String(COSTS.case * 2 + 20), PUBLIC_SESSIONS_PER_DAY: "1", RESERVED_SESSIONS_PER_DAY: "3" });
+
+  it("lets a newcomer open a desk and file once after the day is spent, and no more", async () => {
+    const h2 = await late();
+    const visit = async () => {
+      const addressKey = h2.address();
+      const s = await h2.call("createSession", { addressKey });
+      const actor = { sessionId: s.sessionId, token: s.token };
+      const fileOnce = async (revision: number) => {
+        await h2.call("editDraft", { actor, revision, reason: `Darkness, please (${revision}).`, addressKey });
+        return h2.call("createCase", { actor, revision, priority: "routine", fixtures: [], addressKey });
+      };
+      return { addressKey, fileOnce };
+    };
+    const first = await visit(); // takes the one general desk and, in drafting, the general executions
+    await first.fileOnce(1);
+    const judge = await visit(); // the desk and the case both come from the reserve
+    expect((await judge.fileOnce(1)).requestId).toMatch(/^req_/);
+    await expect(judge.fileOnce(2)).rejects.toThrow(/public allowance is spent/);
+    await expect(h2.call("createSession", { addressKey: judge.addressKey })).rejects.toThrow(/all of today's visitors/);
+    expect(await h2.call("health", {})).toMatchObject({ closed: "day", onReserve: false });
+    await h2.mf.dispose();
+  });
+});

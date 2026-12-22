@@ -86,6 +86,24 @@ sequenceDiagram
   R->>R: file native run traces, seal receipt
 ```
 
+## When a message goes missing
+
+The ledger is written before Inngest is told, so an unconfirmed send never undoes
+or fails anything.
+
+- A send is tried three times. A filing that is still unconfirmed is kept as
+  filed, and sent again when the same submission is repeated or its owner opens
+  the case. A second delivery cannot start a second run.
+- A countersignature also has a second route: the waiting run reads the ledger
+  between waits. A withdrawal holds from the moment the ledger takes it, because
+  the lever checks.
+- A filing that never arrives is closed as failed, with the reason, when its
+  owner next looks after the case deadline.
+
+Nothing sweeps for stranded cases in the background: a case nobody opens again
+stays filed until it is deleted with its desk. These faults are injected in
+[tests/store/dispatch.test.ts](tests/store/dispatch.test.ts).
+
 ## Run it locally
 
 No accounts, keys, Docker or paid services. Node 22 or later.

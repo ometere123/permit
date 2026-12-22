@@ -1,6 +1,6 @@
 import { after } from "next/server";
-import { inngest } from "@/src/inngest/client";
 import { caseRequested } from "@/src/inngest/events";
+import { deliver } from "@/src/server/dispatch";
 import { actor, addressKey, body, handle, integer, operatorKey, Refusal, reply } from "@/src/server/http";
 import { store } from "@/src/server/store";
 import { reportUsage } from "@/src/server/usage";
@@ -23,17 +23,13 @@ export const POST = handle(async (req) => {
     operatorKey: operatorKey(req),
     key: typeof input.key === "string" ? input.key : undefined,
   });
-  // A repeat of a submission already on file starts nothing new.
-  if (filed.repeated) return reply(filed, 200);
-  try {
-    await inngest.send({
-      ...caseRequested.create({ requestId: filed.requestId, lampId: filed.lampId, priority: filed.priority }),
-      id: `case:${filed.requestId}`,
-    });
-  } catch (error) {
-    await store("dispatchFailed", { requestId: filed.requestId, message: "The filing event could not be delivered to Inngest." });
-    throw error;
-  }
-  after(reportUsage);
-  return reply(filed, 201);
+  // The form is on file whatever happens next. A repeat of the same submission
+  // sends the same event again: Inngest keeps one, and one run is all a case gets.
+  const delivered = await deliver({
+    ...caseRequested.create({ requestId: filed.requestId, lampId: filed.lampId, priority: filed.priority }),
+    id: `case:${filed.requestId}`,
+  });
+  if (delivered) after(reportUsage);
+  const status = filed.repeated ? 200 : delivered ? 201 : 202;
+  return reply({ ...filed, delivery: delivered ? "sent" : "pending" }, status);
 });

@@ -1,11 +1,11 @@
 /**
- * The execution budget. Three fences, all checked inside the transaction that
+ * The execution budget. Three fences (with a small reserve behind the first), all checked inside the transaction that
  * admits a case or a drill: the public's allowance for the day, one address's
  * share of it, and the month's hard stop. The last uses Inngest's reported
  * usage plus everything admitted since that report, so it still holds when the
  * report is late or missing.
  */
-import { COSTS, limits, utcDay } from "../../shared/limits";
+import { COSTS, limits, RESERVE_SHARE, utcDay } from "../../shared/limits";
 import { type Env, now, one } from "./db";
 
 export type Usage = { executions: number; limit: number; at: number };
@@ -47,7 +47,9 @@ export async function charge(env: Env, { cost, operator, addressKey }: Charge) {
   if (!/^[a-zA-Z0-9:_-]+$/.test(address)) throw new Error("unexpected address key");
   const fits = [`${spent(UNREPORTED)} + ${cost} <= ${Math.trunc(room)}`];
   if (!operator) {
-    fits.push(`${spent(day)} + ${cost} <= ${set.PUBLIC_EXECUTIONS_PER_DAY}`);
+    const open = `${spent(day)} + ${cost} <= ${set.PUBLIC_EXECUTIONS_PER_DAY}`;
+    const held = `${spent(day)} + ${cost} <= ${set.PUBLIC_EXECUTIONS_PER_DAY + set.JUDGE_RESERVE_PER_DAY} AND ${spent(address)} + ${cost} <= ${RESERVE_SHARE}`;
+    fits.push(set.JUDGE_RESERVE_PER_DAY ? `(${open} OR (${held}))` : open);
     fits.push(`${spent(address)} + ${cost} <= ${set.EXECUTIONS_PER_ADDRESS_PER_DAY}`);
   }
   const keys: Array<[string, number | null]> = operator
@@ -66,7 +68,11 @@ export async function charge(env: Env, { cost, operator, addressKey }: Charge) {
     async refusal() {
       const read = async (key: string) => (await one<{ value: number }>(env.DB, "SELECT value FROM counters WHERE key = ?", key))?.value ?? 0;
       if ((await read(UNREPORTED)) + cost > room) return "This month's free execution allowance is spent.";
-      if (!operator && (await read(day)) + cost > set.PUBLIC_EXECUTIONS_PER_DAY) return "Today's public allowance is spent. It reopens at 00:00 UTC.";
+      if (!operator && (await read(day)) + cost > set.PUBLIC_EXECUTIONS_PER_DAY) {
+        const reserved =
+          (await read(day)) + cost <= set.PUBLIC_EXECUTIONS_PER_DAY + set.JUDGE_RESERVE_PER_DAY && (await read(address)) + cost <= RESERVE_SHARE;
+        if (!reserved) return "Today's public allowance is spent. It reopens at 00:00 UTC.";
+      }
       if (!operator && (await read(address)) + cost > set.EXECUTIONS_PER_ADDRESS_PER_DAY) return "This address has used its share for today. It reopens at 00:00 UTC.";
       return null;
     },

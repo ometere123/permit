@@ -952,3 +952,108 @@ tr[data-failed="true"] td {
 .connection[data-connection="unreachable"] {
   color: #a3291c;
 }
+
+/* Seals open their files */
+.seal-button {
+  cursor: pointer;
+}
+.seal-button:focus-visible {
+  outline: none;
+}
+.seal-button:focus-visible circle:first-child,
+.seal-button:hover circle:first-child {
+  stroke: var(--focus);
+  stroke-width: 5;
+  stroke-dasharray: none;
+}
+dialog.dossier {
+  width: min(40rem, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 2rem);
+  text-align: left;
+}
+dialog.dossier::backdrop {
+  background: rgb(29 26 22 / 0.65);
+}
+.dossier pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.82rem;
+}
+.dossier h2 .mono {
+  font-weight: 400;
+}
+
+/* While you were away */
+.away {
+  border-left: 4px solid var(--amber);
+  padding: 0.35rem 0 0.35rem 0.75rem;
+  max-width: 40rem;
+}
+
+/* Lights out */
+dialog.ceremony {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  border: 0;
+  padding: 2rem 1rem 3rem;
+  background: #0d0c0a;
+  color: var(--sheet);
+  text-align: center;
+  overflow-y: auto;
+  animation: nightfall 900ms ease-out;
+}
+.ceremony-bulb {
+  width: 7rem;
+  margin: 0 auto;
+}
+.ceremony-stamp {
+  display: inline-block;
+  margin: 0.5rem 0 1rem;
+  padding: 0.15rem 1rem;
+  border: 4px double #ff8a75;
+  color: #ff8a75;
+  font: 700 1.6rem var(--typed);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  rotate: -5deg;
+  animation: stamp 500ms 600ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.ceremony h2 {
+  font-size: clamp(2.4rem, 8vw, 4rem);
+  margin-bottom: 0.25rem;
+}
+.ceremony table {
+  max-width: 34rem;
+  margin: 1rem auto;
+}
+.ceremony th,
+.ceremony td {
+  border-bottom-color: #3a362e;
+}
+.ceremony td {
+  font-family: var(--typed);
+  font-weight: 700;
+}
+.ceremony-punch {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  color: var(--amber);
+}
+.ceremony .actions {
+  justify-content: center;
+}
+.ceremony .button:not(.button-primary) {
+  background: var(--sheet);
+  color: var(--ink);
+}
+@keyframes nightfall {
+  from {
+    background: #f6d98a;
+  }
+  to {
+    background: #0d0c0a;
+  }
+}

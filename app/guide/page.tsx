@@ -3,26 +3,12 @@ import Link from "next/link";
 import { ApplyButton } from "@/app/_ui/apply-button";
 import { ConnectionLine } from "@/app/_ui/connection";
 import { DEPARTMENT_NAMES, DEPARTMENTS, TIMINGS } from "@/shared/domain";
-import { PRIMITIVES, type PrimitiveId } from "@/shared/primitives";
+import { DOSSIERS } from "@/app/_ui/dossier";
+import { PRIMITIVES } from "@/shared/primitives";
 
 export const metadata: Metadata = { title: "Guide" };
 
 const REPO = "https://github.com/ometere123/permit/blob/main/";
-
-const ROLE: Record<PrimitiveId, string> = {
-  "durable-steps": "Each stamp is a saved step. Jam the press and only the failed stamp runs again.",
-  "fail-fast": "A blank form or an already-dark lamp is refused for good, with no retries.",
-  invoke: "The case calls the Photonic Audit, a separate function, and waits for its answer.",
-  "wait-for-event": "Nothing proceeds until your countersignature arrives, matched to this case and its one-time code.",
-  "sleep-and-cancel": "A cooling-off period during which a withdrawal event stops the run outright.",
-  "concurrency-keys": "The lever handles one case per lamp at a time. The database still decides the winner.",
-  throttling: "One photometer: audits start no faster than one every three seconds.",
-  debounce: "The preview clerk ignores your typing until you have been quiet for two seconds.",
-  "fan-out": "Four events, four department runs, and a case that cannot continue until all four have filed.",
-  priority: "An urgent file overtakes routine files that are already waiting for the photometer.",
-  batching: "Department stamps are written to the ledger in batches of up to five.",
-  "agent-evals": "An experiment picks one of two notice writers; the notice is scored against the case facts.",
-};
 
 export default function Guide() {
   return (
@@ -69,7 +55,7 @@ export default function Guide() {
                     <span className="mono">{p.api}</span>
                   </th>
                   <td>
-                    <strong>{p.department}.</strong> {ROLE[p.id]}
+                    <strong>{p.department}.</strong> {DOSSIERS[p.id].role}
                   </td>
                   <td>
                     <a href={p.docs}>Docs</a> · <a href={`${REPO}${p.source}`}>Source</a>
