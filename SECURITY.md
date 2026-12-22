@@ -51,8 +51,11 @@ enforced in the ledger, inside the transaction that admits the work.
 | Per desk | 3 cases, 6 drills, 40 draft edits |
 | Writes per address per minute | 60 |
 
-A case is charged 65 executions and a drill 5 to 80, rounded up from measured
-costs. The monthly stop uses Inngest's reported usage plus everything admitted
+A case is charged 65 executions, a drill 5 to 80 and a preview 3, rounded up from
+measured costs. A preview is reserved against the day, the address and the month
+before the edit is announced to Inngest, once per debounce window; a refused
+preview leaves the draft saved and filing unaffected, though the desk goes on
+saying it is waiting for you to stop typing. The monthly stop uses Inngest's reported usage plus everything admitted
 since that report, so it holds when the report is late or missing. A setting
 that is missing or malformed falls back to its default, and none can exceed its
 ceiling. Drills are fixed scripts: a visitor chooses which, never how much.

@@ -61,6 +61,7 @@ Measured on 22 December 2026 from Inngest account usage
 | What | Executions | Charged by the ledger |
 |---|---|---|
 | One case that completes | 51 | 65 |
+| One preview (per debounce window) | 2, measured by the debounce drill | 3 |
 | Debounce drill | 2 | 5 |
 | Priority and throttle drill | 12 | 20 |
 | Batching drill | 6 | 15 |
@@ -75,11 +76,11 @@ Measured on 22 December 2026 from Inngest account usage
 | Vercel Hobby | non-commercial; 100 deployments a day, shared by the whole account | Manual releases |
 | D1 free | daily read and write limits shared by the account | Small rows, bounded visitors |
 
-**Capacity to the judging livestream.** About 61 cases a day at the default
-allowance. From 22 to 29 December the public can spend at most 32,000, which
-with the roughly 4,000 used in building leaves more than 9,000 below the hard
-stop. The month's figure resets on 1 January. Spending the whole allowance on
-one day does not borrow from the next.
+**Capacity to the judging livestream.** About 58 cases a day, each with its
+preview, at the default allowance. From 22 to 29 December the public can spend at
+most 32,000, which with the roughly 5,000 used by 22 December leaves about 8,000
+below the hard stop. The month's figure resets on 1 January. Spending the whole
+allowance on one day does not borrow from the next.
 
 To change a figure, edit `vars` in `worker/wrangler.jsonc` and run
 `deploy:ledger`. No web deployment is needed.

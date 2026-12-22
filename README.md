@@ -120,6 +120,7 @@ http://localhost:8288.
 | `npm run scenarios` | Sixteen end-to-end scenarios against a running site (`--base`, `--only`, `--out`) |
 | `npm run evidence` | Publish a run's cases as exhibits and save their public bundles and proof matrix |
 | `npm run demo` | Record the walkthrough and screenshots from a live site |
+| `npm run journey` | One application on a live site as an ordinary guest, with its run references and receipt saved |
 | `npm run verify -- receipt.json` | Check a downloaded receipt offline |
 | `npm run lint`, `npm run typecheck`, `npm run build` | The usual gates |
 | `npm run deploy:ledger` | Create or update the D1 database and Worker ([OPERATIONS.md](OPERATIONS.md)) |

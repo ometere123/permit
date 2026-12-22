@@ -1,0 +1,89 @@
+{
+  "readAt": "2026-12-22T08:05:31+00:00",
+  "how": "Read directly from the production D1 database through Cloudflare's API, after the run. Session identifiers, tokens and nonces are not selected.",
+  "request": [
+    {
+      "id": "req_aa588156da606ee8b60129105dcfa8d5",
+      "lamp_id": "lamp_d9eeb6195fd58b8b",
+      "status": "COMPLETED",
+      "status_reason": "The lamp is off.",
+      "priority": "routine",
+      "fixtures": "[]",
+      "form_hash": "1123933673fd6ba543d9ad284457ce1b4100540e93f1afb51ce6000ef2b75096",
+      "expected_version": 1,
+      "draft_revision": 4,
+      "preview_status": "previewed",
+      "preview_run_id": "01MAECBV8085765G5MAS7RF4XB",
+      "approved_at": 1797926553957,
+      "cancelled_at": null,
+      "cooloff_until": 1797926579850,
+      "completed_at": 1797926582493
+    }
+  ],
+  "lamp": [
+    {
+      "id": "lamp_d9eeb6195fd58b8b",
+      "state": "OFF",
+      "version": 2,
+      "last_commit_request": "req_aa588156da606ee8b60129105dcfa8d5",
+      "updated_at": 1797926582493
+    }
+  ],
+  "effectsForThisCase": [
+    {
+      "idempotency_key": "switch-off:req_aa588156da606ee8b60129105dcfa8d5",
+      "request_id": "req_aa588156da606ee8b60129105dcfa8d5",
+      "lamp_id": "lamp_d9eeb6195fd58b8b",
+      "before_version": 1,
+      "after_version": 2,
+      "resulting_state": "OFF",
+      "committed_at": 1797926582493,
+      "run_id": "01MAECCWY4086REJHVHAWBY3MX"
+    }
+  ],
+  "effectCountForThisLamp": 1,
+  "attestations": [
+    {
+      "dept": "clerk",
+      "outcome": "PASSED",
+      "run_id": "01MAECC37YK11ZPMY0GDSA6M08",
+      "batch_id": "01MAECC76RDTT4THNQYM7NJ8TT"
+    },
+    {
+      "dept": "energy",
+      "outcome": "PASSED",
+      "run_id": "01MAECC37YTB0RKKFYGBNZXM90",
+      "batch_id": "01MAECC76RDTT4THNQYM7NJ8TT"
+    },
+    {
+      "dept": "paper",
+      "outcome": "PASSED",
+      "run_id": "01MAECC37Y8C1BJM4Y2VS5H3WK",
+      "batch_id": "01MAECC76RDTT4THNQYM7NJ8TT"
+    },
+    {
+      "dept": "seal",
+      "outcome": "PASSED",
+      "run_id": "01MAECC37YJ6JFC10BSRJG5SWD",
+      "batch_id": "01MAECC76RDTT4THNQYM7NJ8TT"
+    }
+  ],
+  "ledgerRows": [
+    {
+      "attestation_id": "req_aa588156da606ee8b60129105dcfa8d5:clerk",
+      "batch_id": "01MAECC76RDTT4THNQYM7NJ8TT"
+    },
+    {
+      "attestation_id": "req_aa588156da606ee8b60129105dcfa8d5:energy",
+      "batch_id": "01MAECC76RDTT4THNQYM7NJ8TT"
+    },
+    {
+      "attestation_id": "req_aa588156da606ee8b60129105dcfa8d5:paper",
+      "batch_id": "01MAECC76RDTT4THNQYM7NJ8TT"
+    },
+    {
+      "attestation_id": "req_aa588156da606ee8b60129105dcfa8d5:seal",
+      "batch_id": "01MAECC76RDTT4THNQYM7NJ8TT"
+    }
+  ]
+}

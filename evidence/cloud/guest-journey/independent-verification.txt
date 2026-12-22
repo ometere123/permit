@@ -1,0 +1,14 @@
+Independent check: Python, its own canonical JSON and the 'cryptography' library. No project code.
+
+ok   live public key equals the committed one
+ok   digest and Ed25519 signature
+ok   an altered copy is rejected
+ok   form hashes to its seal
+ok   seal matches the database
+ok   verdict matches the database
+ok   one effect in receipt and database
+ok   effect matches the database
+ok   lamp is off in the database
+ok   four departments ledgered
+
+VALID: receipt e08b14092872e2c945eff39571dcad585afda1e5594d4a74d66549aadd80d63f

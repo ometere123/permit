@@ -13,6 +13,7 @@ and the [raffle rules](https://www.inngest.com/12-days-of-workflows/raffle-rules
 | Winners | "picked live with CodeTV, December 29", 10am PT / 1pm ET (7pm in Lagos) |
 | Prizes | $3,000 first; $2,000 "split between second and third"; honorable mentions |
 | Requirements | All twelve primitives; "one simple thing, in the most complicated way you can make work"; deployed where it can be tried, code in a public GitHub repo; "Make it weird!" |
+| Course repository | The page also says "Start from the course repo". It is not among the four rules above. PERMIT was written new, not forked from it |
 | Form fields | Name, email, company, LinkedIn profile, deployed URL, GitHub repo URL, pitch, and "My workflow uses all twelve primitives" |
 | **Eligibility from Nigeria** | **Unresolved.** The competition page states no eligibility or country terms for the build-a-thon. The raffle rules (US residents only) say the build-a-thon "is a skill-based contest with its own terms", but those terms are not published on the pages read |
 | Judging criteria, originality, ownership, prize tax | **Unresolved.** Not published for the build-a-thon |
@@ -35,11 +36,36 @@ Send it before submitting; the deadline is close.
 >
 > Thank you.
 
+## The form
+
+It is on the [competition page](https://www.inngest.com/12-days-of-workflows#build-a-thon).
+The page marks no field as required or optional.
+
+| Field | What to enter |
+|---|---|
+| Name | yours |
+| Email | yours |
+| Company | yours |
+| LinkedIn profile | yours ("So we can tag you when we share it") |
+| Deployed URL | `https://permit-illumination.vercel.app` |
+| GitHub repo URL | `https://github.com/ometere123/permit` |
+| Pitch your workflow | the text below |
+| My workflow uses all twelve primitives | tick it |
+| Submit my workflow | you press it |
+
+## Links to have ready
+
+| What | Where |
+|---|---|
+| Recorded walkthrough, 2 min 34 s, captioned | https://permit-illumination.vercel.app/demo/permit-demo.mp4 |
+| Public exhibits with receipts | https://permit-illumination.vercel.app/exhibits |
+| Judge and developer guide | https://permit-illumination.vercel.app/guide |
+| Evidence, and a run for each primitive | https://github.com/ometere123/permit/blob/main/EVIDENCE.md and https://github.com/ometere123/permit/blob/main/evidence/cloud/PROOF.md |
+| One guest's application, start to finish | https://github.com/ometere123/permit/tree/main/evidence/cloud/guest-journey |
+
+The form has no field for these; the README links them.
+
 ## Form content
-
-**Deployed URL:** https://permit-illumination.vercel.app
-
-**GitHub URL:** https://github.com/ometere123/permit
 
 **Pitch — why is it weird, and why does it work?**
 
@@ -78,4 +104,5 @@ No allowance or no time: the [recording](../public/demo/permit-demo.mp4) and the
 
 - [ ] Ask about eligibility (above).
 - [ ] Open the site once and switch off a lamp.
-- [ ] Fill in name, email, company and LinkedIn yourself.
+- [ ] Optional: screenshot a few runs in your Inngest dashboard. The free plan keeps traces for 24 hours.
+- [ ] Fill in name, email, company and LinkedIn yourself, tick the box, and press submit before 05:59 Lagos time on 24 December.

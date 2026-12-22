@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "target": "https://permit-illumination.vercel.app",
+    "ranAt": "2026-12-22T08:27:30.191Z",
+    "planned": 2,
+    "scenarios": 2,
+    "passed": 2,
+    "checks": 6,
+    "checksPassed": 6
+  },
+  "results": {
+    "invalid": {
+      "checks": [
+        {
+          "name": "case REJECTED",
+          "passed": true,
+          "observed": "The reason box is empty. Form DI-1 cannot be processed."
+        },
+        {
+          "name": "validation failed exactly once (no retries)",
+          "passed": true,
+          "observed": [
+            {
+              "seq": 1287,
+              "runId": "01MAEDS53YJCC8RNFR9G3J24FR",
+              "functionId": "process-case",
+              "stepId": "record-application",
+              "attempt": 0,
+              "status": "failed",
+              "eventId": "case:req_3c44aedfa27e295824cc9b076a04b402",
+              "detail": {
+                "error": "NonRetriableError",
+                "message": "The reason box is empty. Form DI-1 cannot be processed."
+              },
+              "observedAt": 1797928032556
+            }
+          ]
+        },
+        {
+          "name": "no later steps",
+          "passed": true,
+          "observed": [
+            "record-application"
+          ]
+        },
+        {
+          "name": "lamp ON",
+          "passed": true,
+          "observed": {
+            "id": "lamp_164e244e4381cb44",
+            "state": "ON",
+            "version": 1
+          }
+        }
+      ],
+      "cases": [
+        "req_3c44aedfa27e295824cc9b076a04b402"
+      ],
+      "notes": {},
+      "passed": true,
+      "ms": 9654
+    },
+    "debounce": {
+      "checks": [
+        {
+          "name": "six edits, one preview run",
+          "passed": true,
+          "observed": 1
+        },
+        {
+          "name": "it read the latest revision",
+          "passed": true,
+          "observed": {
+            "revision": 6,
+            "reason": "Bedtime, please."
+          }
+        }
+      ],
+      "cases": [],
+      "notes": {
+        "marks": [
+          {
+            "label": "preview",
+            "functionId": "preview-clerk",
+            "runId": "01MAEDSJCD7DN03MYRF8TH9Y17",
+            "startedAt": 1797928045179,
+            "detail": {
+              "revision": 6,
+              "reason": "Bedtime, please."
+            }
+          }
+        ]
+      },
+      "passed": true,
+      "ms": 10996
+    }
+  }
+}

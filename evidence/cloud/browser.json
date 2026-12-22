@@ -1,8 +1,8 @@
 {
   "target": "https://permit-illumination.vercel.app",
-  "revision": "5ce4908261973f81cb94ab0458ca2db211cc8c63",
-  "ledger": "3ad575a",
-  "startedAt": "2026-12-22T07:45:41.614Z",
+  "revision": "be2e41044ef8016b066032682dc0d856d533c7b6",
+  "ledger": "3ad575a6f4ce2fc845449d45f19fb35284946f77",
+  "startedAt": "2026-12-22T08:06:04.779Z",
   "passed": 17,
   "failed": 0,
   "flaky": 0,
@@ -12,7 +12,7 @@
       "test": "refuses malformed, cross-site, oversized and undeclared requests",
       "project": "desktop",
       "status": "passed",
-      "seconds": 2.3
+      "seconds": 1.7
     },
     {
       "test": "one visitor can neither read nor steer another's desk",
@@ -30,19 +30,19 @@
       "test": "the task is obvious and the lamp starts lit @phone",
       "project": "desktop",
       "status": "passed",
-      "seconds": 1.7
+      "seconds": 1.3
     },
     {
       "test": "a guest switches the lamp off and checks the receipt @phone",
       "project": "desktop",
       "status": "passed",
-      "seconds": 71.2
+      "seconds": 68.0
     },
     {
       "test": "withdrawing during the cooling-off keeps the lamp on",
       "project": "desktop",
       "status": "passed",
-      "seconds": 15.0
+      "seconds": 14.3
     },
     {
       "test": "the whole counter works from a keyboard",
@@ -54,7 +54,7 @@
       "test": "reduced motion stops the machinery",
       "project": "desktop",
       "status": "passed",
-      "seconds": 7.8
+      "seconds": 9.9
     },
     {
       "test": "another visitor cannot open someone else's case",
@@ -66,19 +66,19 @@
       "test": "the guide says where the workflow runs, and the desks survive a refresh @phone",
       "project": "desktop",
       "status": "passed",
-      "seconds": 3.4
+      "seconds": 3.9
     },
     {
       "test": "every published exhibit says plainly how its case ended @phone",
       "project": "desktop",
       "status": "passed",
-      "seconds": 10.3
+      "seconds": 11.9
     },
     {
       "test": "guide, exhibits and unknown pages are sound @phone",
       "project": "desktop",
       "status": "passed",
-      "seconds": 1.9
+      "seconds": 2.3
     },
     {
       "test": "the task is obvious and the lamp starts lit @phone",
@@ -90,25 +90,25 @@
       "test": "a guest switches the lamp off and checks the receipt @phone",
       "project": "phone",
       "status": "passed",
-      "seconds": 89.0
+      "seconds": 85.3
     },
     {
       "test": "the guide says where the workflow runs, and the desks survive a refresh @phone",
       "project": "phone",
       "status": "passed",
-      "seconds": 4.6
+      "seconds": 4.2
     },
     {
       "test": "every published exhibit says plainly how its case ended @phone",
       "project": "phone",
       "status": "passed",
-      "seconds": 12.3
+      "seconds": 12.4
     },
     {
       "test": "guide, exhibits and unknown pages are sound @phone",
       "project": "phone",
       "status": "passed",
-      "seconds": 2.2
+      "seconds": 2.3
     }
   ]
 }
