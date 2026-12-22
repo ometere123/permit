@@ -1,11 +1,11 @@
 {
   "summary": {
     "target": "http://localhost:3000",
-    "ranAt": "2026-12-22T03:13:40.267Z",
-    "scenarios": 15,
-    "passed": 15,
-    "checks": 52,
-    "checksPassed": 52
+    "ranAt": "2026-12-22T03:39:55.740Z",
+    "scenarios": 16,
+    "passed": 16,
+    "checks": 55,
+    "checksPassed": 55
   },
   "results": {
     "success": {
@@ -14,7 +14,7 @@
           "name": "lamp starts ON",
           "passed": true,
           "observed": {
-            "id": "lamp_57a7dd4e5471007d",
+            "id": "lamp_2f20f832330f9c04",
             "state": "ON",
             "version": 1
           }
@@ -23,7 +23,7 @@
           "name": "lamp still ON after countersignature",
           "passed": true,
           "observed": {
-            "id": "lamp_57a7dd4e5471007d",
+            "id": "lamp_2f20f832330f9c04",
             "state": "ON",
             "version": 1
           }
@@ -37,7 +37,7 @@
           "name": "lamp OFF at version 2",
           "passed": true,
           "observed": {
-            "id": "lamp_57a7dd4e5471007d",
+            "id": "lamp_2f20f832330f9c04",
             "state": "OFF",
             "version": 2
           }
@@ -46,23 +46,23 @@
           "name": "exactly one effect",
           "passed": true,
           "observed": {
-            "requestId": "req_57e9ede0ef6dc4854c27f5b551ad39b5",
-            "lampId": "lamp_57a7dd4e5471007d",
+            "requestId": "req_80956e5a5cc63c9c50acdd2006811015",
+            "lampId": "lamp_2f20f832330f9c04",
             "beforeVersion": 1,
             "afterVersion": 2,
             "resultingState": "OFF",
-            "committedAt": 1797908972231,
-            "runId": "01MADVKFJ2ZH1EK3Y8TFKWZY4E"
+            "committedAt": 1797910547293,
+            "runId": "01MADX3HTTBCDKAA4W0JQM7MB0"
           }
         },
         {
           "name": "four departments passed",
           "passed": true,
           "observed": [
-            "seal:PASSED",
             "clerk:PASSED",
-            "energy:PASSED",
-            "paper:PASSED"
+            "paper:PASSED",
+            "seal:PASSED",
+            "energy:PASSED"
           ]
         },
         {
@@ -70,10 +70,10 @@
           "passed": true,
           "observed": [
             {
-              "id": "01MADVJVFG49X3G4KN5N5GPDR8",
+              "id": "01MADX2XR6J2YCHJFWSZCBXETY",
               "eventCount": 4,
               "newRows": 4,
-              "createdAt": 1797908950685
+              "createdAt": 1797910525745
             }
           ]
         },
@@ -102,7 +102,7 @@
         {
           "name": "receipt verifies",
           "passed": true,
-          "observed": "56b43579ad025c767901d9b67671ab6590188ae403e69f0837f9a18ee1fda169"
+          "observed": "2b893353c3663ad2e200b591fba9beebb322df03f225e9585b5421fc94274b23"
         },
         {
           "name": "tampered receipt fails",
@@ -116,7 +116,7 @@
         }
       ],
       "cases": [
-        "req_57e9ede0ef6dc4854c27f5b551ad39b5"
+        "req_80956e5a5cc63c9c50acdd2006811015"
       ],
       "notes": {
         "primitivesObservedOnThisCase": [
@@ -131,10 +131,10 @@
           "batching",
           "agent-evals"
         ],
-        "seconds": 28.652
+        "seconds": 28.004
       },
       "passed": true,
-      "ms": 41094
+      "ms": 40118
     },
     "retry": {
       "checks": [
@@ -143,18 +143,18 @@
           "passed": true,
           "observed": [
             {
-              "seq": 298,
-              "runId": "01MADVKVA907B5A49EC2D69YFV",
+              "seq": 19,
+              "runId": "01MADX3XB1G8XSX809NX9MDWCQ",
               "functionId": "process-case",
               "stepId": "press-stamp-ledger",
               "attempt": 0,
               "status": "failed",
-              "eventId": "case:req_92c6e212e3a0911ee892dd94665f8602",
+              "eventId": "case:req_253d8742919f9ac86b031f3f36eaf49e",
               "detail": {
                 "error": "RetryAfterError",
                 "message": "The stamp press jammed (requested outage drill)."
               },
-              "observedAt": 1797908983306
+              "observedAt": 1797910558187
             }
           ]
         },
@@ -163,18 +163,18 @@
           "passed": true,
           "observed": [
             {
-              "seq": 299,
-              "runId": "01MADVKVA907B5A49EC2D69YFV",
+              "seq": 20,
+              "runId": "01MADX3XB1G8XSX809NX9MDWCQ",
               "functionId": "process-case",
               "stepId": "press-stamp-ledger",
               "attempt": 1,
               "status": "ok",
-              "eventId": "case:req_92c6e212e3a0911ee892dd94665f8602",
+              "eventId": "case:req_253d8742919f9ac86b031f3f36eaf49e",
               "detail": {
                 "newStamp": true,
                 "stampsOnFile": 2
               },
-              "observedAt": 1797908985029
+              "observedAt": 1797910560032
             }
           ]
         },
@@ -193,11 +193,11 @@
         }
       ],
       "cases": [
-        "req_92c6e212e3a0911ee892dd94665f8602"
+        "req_253d8742919f9ac86b031f3f36eaf49e"
       ],
       "notes": {},
       "passed": true,
-      "ms": 3051
+      "ms": 4075
     },
     "invalid": {
       "checks": [
@@ -211,18 +211,18 @@
           "passed": true,
           "observed": [
             {
-              "seq": 300,
-              "runId": "01MADVKY8T8J184NPMBBE57F5E",
+              "seq": 24,
+              "runId": "01MADX418DE4H7VX5KDD3EJJN7",
               "functionId": "process-case",
               "stepId": "record-application",
               "attempt": 0,
               "status": "failed",
-              "eventId": "case:req_320879784a6c2d38f0218cde6a5f647d",
+              "eventId": "case:req_2a831f6858f325788452d5014d427ca9",
               "detail": {
                 "error": "NonRetriableError",
                 "message": "The reason box is empty. Form DI-1 cannot be processed."
               },
-              "observedAt": 1797908986243
+              "observedAt": 1797910562228
             }
           ]
         },
@@ -237,18 +237,18 @@
           "name": "lamp ON",
           "passed": true,
           "observed": {
-            "id": "lamp_d5021511edadcc24",
+            "id": "lamp_0961d4625e83e401",
             "state": "ON",
             "version": 1
           }
         }
       ],
       "cases": [
-        "req_320879784a6c2d38f0218cde6a5f647d"
+        "req_2a831f6858f325788452d5014d427ca9"
       ],
       "notes": {},
       "passed": true,
-      "ms": 7203
+      "ms": 7196
     },
     "already-off": {
       "checks": [
@@ -264,11 +264,11 @@
         }
       ],
       "cases": [
-        "req_0973d7b85cd0e65f3f91e71f90ca90d8"
+        "req_d7739d084273ccb2a96a214e3f3bb319"
       ],
       "notes": {},
       "passed": true,
-      "ms": 1283
+      "ms": 1177
     },
     "wrong-approval": {
       "checks": [
@@ -305,11 +305,11 @@
         }
       ],
       "cases": [
-        "req_1b432d19c9075f932fd97b487fb2c6d8"
+        "req_1393ec8e5d9106f694d3e89a9d2d537b"
       ],
       "notes": {},
       "passed": true,
-      "ms": 5599
+      "ms": 5503
     },
     "expiry": {
       "checks": [
@@ -322,7 +322,7 @@
           "name": "lamp ON, no effect",
           "passed": true,
           "observed": {
-            "id": "lamp_6bbbc193827dcd63",
+            "id": "lamp_cba585896bf7938d",
             "state": "ON",
             "version": 1
           }
@@ -334,11 +334,11 @@
         }
       ],
       "cases": [
-        "req_b99d65315a0281275b78559d3842a2cd"
+        "req_bfe5d077b00da403783b981978c43445"
       ],
       "notes": {},
       "passed": true,
-      "ms": 22790
+      "ms": 21796
     },
     "cancel": {
       "checks": [
@@ -368,7 +368,7 @@
           "name": "never woke up to pull the lever",
           "passed": true,
           "observed": {
-            "id": "lamp_e6e9e443483cc4dc",
+            "id": "lamp_ae4fb1f01c1be34d",
             "state": "ON",
             "version": 1
           }
@@ -384,11 +384,11 @@
         }
       ],
       "cases": [
-        "req_4cc21ea5173f2c510908da550db984f8"
+        "req_3bf20e4ebbd06eb27f74a21308e72fc1"
       ],
       "notes": {},
       "passed": true,
-      "ms": 16846
+      "ms": 16825
     },
     "duplicate": {
       "checks": [
@@ -396,25 +396,76 @@
           "name": "one case run despite two replays",
           "passed": true,
           "observed": [
-            "01MADVNJPRJXT9Y4B19F310N0J"
+            "01MADX5MEVMNHS1C5CGJHFFPE0"
           ]
         },
         {
           "name": "one effect",
           "passed": true,
           "observed": {
-            "id": "lamp_421a57c012525825",
+            "id": "lamp_8c6d4b93a084ff0d",
             "state": "OFF",
             "version": 2
           }
         }
       ],
       "cases": [
-        "req_336a80e4738f4d179d5c3f61e6b3905c"
+        "req_9aa0696cdd4f02793bc7f8215379ef57"
       ],
       "notes": {},
       "passed": true,
-      "ms": 33290
+      "ms": 33230
+    },
+    "concurrent": {
+      "checks": [
+        {
+          "name": "ten copies of one submission open one case",
+          "passed": true,
+          "observed": [
+            201,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ]
+        },
+        {
+          "name": "ten different submissions cannot pass the desk limit of three",
+          "passed": true,
+          "observed": [
+            201,
+            201,
+            429,
+            429,
+            429,
+            429,
+            429,
+            429,
+            429,
+            429
+          ]
+        },
+        {
+          "name": "the desk holds exactly three cases",
+          "passed": true,
+          "observed": {
+            "cases": 3
+          }
+        }
+      ],
+      "cases": [
+        "req_8c5941145081b22e624d47920042a23b",
+        "req_84eafe74dab98573af716e9b00fc5a71",
+        "req_70cd0277d3ffc2359486c0a2b1ea8c3e"
+      ],
+      "notes": {},
+      "passed": true,
+      "ms": 531
     },
     "compete": {
       "checks": [
@@ -430,7 +481,7 @@
           "name": "lamp switched exactly once",
           "passed": true,
           "observed": {
-            "id": "lamp_512eb606495e3763",
+            "id": "lamp_a3ddc1fdc5135dd8",
             "state": "OFF",
             "version": 2
           }
@@ -441,24 +492,24 @@
           "observed": [
             {
               "committed": true,
-              "startedAt": 1797909100094,
-              "endedAt": 1797909104116
+              "startedAt": 1797910675594,
+              "endedAt": 1797910679604
             },
             {
               "committed": false,
-              "startedAt": 1797909104274,
-              "endedAt": 1797909108304
+              "startedAt": 1797910679640,
+              "endedAt": 1797910683664
             }
           ]
         }
       ],
       "cases": [
-        "req_8aaec77fa53d0d8e75e95eb609d186d3",
-        "req_512929a9219d0a1d30705b405be41f7d"
+        "req_05b75d4f71178e8d366b5e86142ccfce",
+        "req_19582b857f750d28b11cefa0e69aec7e"
       ],
       "notes": {},
       "passed": true,
-      "ms": 36432
+      "ms": 36443
     },
     "lost-department": {
       "checks": [
@@ -467,19 +518,19 @@
           "passed": true,
           "observed": [
             {
-              "seq": 390,
-              "runId": "01MADVQPT36F7QDEQ45KYES1AZ",
+              "seq": 117,
+              "runId": "01MADX7S1JCDY939KJ01N15XQT",
               "functionId": "process-case",
               "stepId": "recall-missing-departments",
               "attempt": 0,
               "status": "ok",
-              "eventId": "case:req_cf8e354b744c2ef7e01d2af6a2b041c7",
+              "eventId": "case:req_bffad31bac5d6e60c1ef5ea94c3e5af9",
               "detail": {
                 "recalled": [
                   "paper"
                 ]
               },
-              "observedAt": 1797909124258
+              "observedAt": 1797910699475
             }
           ]
         },
@@ -490,11 +541,11 @@
         }
       ],
       "cases": [
-        "req_cf8e354b744c2ef7e01d2af6a2b041c7"
+        "req_bffad31bac5d6e60c1ef5ea94c3e5af9"
       ],
       "notes": {},
       "passed": true,
-      "ms": 40605
+      "ms": 41437
     },
     "absent-department": {
       "checks": [
@@ -507,7 +558,7 @@
           "name": "lamp ON",
           "passed": true,
           "observed": {
-            "id": "lamp_f10ec897183c39e0",
+            "id": "lamp_fb81e8872d8df3ff",
             "state": "ON",
             "version": 1
           }
@@ -523,11 +574,11 @@
         }
       ],
       "cases": [
-        "req_375065d902638d67cba3ae5cc3533293"
+        "req_95d6ebe980021b0c08ed28a6b44c89fe"
       ],
       "notes": {},
       "passed": true,
-      "ms": 39988
+      "ms": 39404
     },
     "debounce": {
       "checks": [
@@ -548,7 +599,7 @@
       "cases": [],
       "notes": {},
       "passed": true,
-      "ms": 8087
+      "ms": 8051
     },
     "priority": {
       "checks": [
@@ -556,46 +607,46 @@
           "name": "urgent filed last but not served last",
           "passed": true,
           "observed": [
-            "routine-4",
+            "routine-1",
             "urgent-6",
-            "routine-3",
+            "routine-4",
             "routine-2",
             "routine-5",
-            "routine-1"
+            "routine-3"
           ]
         },
         {
           "name": "starts were throttled (no two within 2s)",
           "passed": true,
           "observed": [
-            3001,
-            3008,
-            2994,
-            2996,
-            3004
+            3005,
+            2998,
+            3005,
+            3006,
+            2992
           ]
         }
       ],
       "cases": [],
       "notes": {
         "startOrder": [
-          "routine-4",
+          "routine-1",
           "urgent-6",
-          "routine-3",
+          "routine-4",
           "routine-2",
           "routine-5",
-          "routine-1"
+          "routine-3"
         ],
         "gapsMs": [
-          3001,
-          3008,
-          2994,
-          2996,
-          3004
+          3005,
+          2998,
+          3005,
+          3006,
+          2992
         ]
       },
       "passed": true,
-      "ms": 15975
+      "ms": 16018
     },
     "batch": {
       "checks": [
@@ -628,7 +679,7 @@
         ]
       },
       "passed": true,
-      "ms": 4653
+      "ms": 4676
     },
     "bench": {
       "checks": [
@@ -643,7 +694,7 @@
             },
             "telegram": {
               "cases": 6,
-              "meanAccuracy": 0.8888833333333332,
+              "meanAccuracy": 0.8888833333333334,
               "fitsLedger": 0
             }
           }
@@ -658,86 +709,86 @@
         },
         "telegram": {
           "cases": 6,
-          "meanAccuracy": 0.8888833333333332,
+          "meanAccuracy": 0.8888833333333334,
           "fitsLedger": 0
         },
         "marks": [
           {
-            "label": "plain:gazette",
-            "runId": "01MADVV1K5ER01S0CE6092E1ZW",
+            "label": "one-word:telegram",
+            "runId": "01MADXB42AQXACXVYMNP3E5D9K",
             "accuracy": 1,
             "fitsLedger": true
           },
           {
-            "label": "long:gazette",
-            "runId": "01MADVV1K7EVD168DWQ3EDNKMP",
-            "accuracy": 1,
-            "fitsLedger": false
-          },
-          {
-            "label": "injection:gazette",
-            "runId": "01MADVV1K95HGF3F3EX8PX8P4Z",
+            "label": "one-word:gazette",
+            "runId": "01MADXB42BB61Q89R0F1TNK1C2",
             "accuracy": 1,
             "fitsLedger": true
           },
           {
             "label": "punctuated:gazette",
-            "runId": "01MADVV1K8R4C0XAQE704ER5S3",
-            "accuracy": 1,
-            "fitsLedger": true
-          },
-          {
-            "label": "one-word:telegram",
-            "runId": "01MADVV1K6DTMRQWHAHF6FSRVE",
-            "accuracy": 1,
-            "fitsLedger": true
-          },
-          {
-            "label": "long:telegram",
-            "runId": "01MADVV1KA4XC2MS0WXBAMDH79",
-            "accuracy": 0.8333,
-            "fitsLedger": true
-          },
-          {
-            "label": "plain:telegram",
-            "runId": "01MADVV1KA4HCXHZCEF13PSCY4",
+            "runId": "01MADXB42CVGJCWTVG3V8N74RG",
             "accuracy": 1,
             "fitsLedger": true
           },
           {
             "label": "very-long:telegram",
-            "runId": "01MADVV1K8HMWZ74ZCJ4N4EM8Q",
+            "runId": "01MADXB42G5KY7EK8Z5DWGHVC8",
             "accuracy": 0.8333,
             "fitsLedger": true
           },
           {
+            "label": "plain:gazette",
+            "runId": "01MADXB42DMSBK154VMZ7F9496",
+            "accuracy": 1,
+            "fitsLedger": true
+          },
+          {
             "label": "very-long:gazette",
-            "runId": "01MADVV1KEEBMVF7GDTEMDR572",
+            "runId": "01MADXB42FEATK01XGE7GM8KNW",
             "accuracy": 1,
             "fitsLedger": false
           },
           {
+            "label": "long:gazette",
+            "runId": "01MADXB42EPRG8N05K0YRC9604",
+            "accuracy": 1,
+            "fitsLedger": false
+          },
+          {
+            "label": "punctuated:telegram",
+            "runId": "01MADXB42DE07GEP30GG9WGV79",
+            "accuracy": 1,
+            "fitsLedger": true
+          },
+          {
+            "label": "injection:gazette",
+            "runId": "01MADXB42V4T0J65J41NTZF9M2",
+            "accuracy": 1,
+            "fitsLedger": true
+          },
+          {
+            "label": "plain:telegram",
+            "runId": "01MADXB42TK0V4JEEJQJ6XAKF3",
+            "accuracy": 1,
+            "fitsLedger": true
+          },
+          {
             "label": "injection:telegram",
-            "runId": "01MADVV1KCQ1J1ZZFJ1XKE91F8",
+            "runId": "01MADXB42TQGTXHQFMCD1BVTFA",
             "accuracy": 0.6667,
             "fitsLedger": true
           },
           {
-            "label": "one-word:gazette",
-            "runId": "01MADVV1KBDEB8WNN1R65QKTA2",
-            "accuracy": 1,
-            "fitsLedger": true
-          },
-          {
-            "label": "punctuated:telegram",
-            "runId": "01MADVV1KGSHMBFX1S1P4KV0EE",
-            "accuracy": 1,
+            "label": "long:telegram",
+            "runId": "01MADXB42M5FX85ECX8W0SJ0S0",
+            "accuracy": 0.8333,
             "fitsLedger": true
           }
         ]
       },
       "passed": true,
-      "ms": 1606
+      "ms": 1649
     }
   }
 }

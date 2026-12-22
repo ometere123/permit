@@ -161,7 +161,7 @@ export type StoreOps = {
   createSession: [{ addressKey: string; operatorKey?: string }, { sessionId: string; token: string; lampId: string; expiresAt: number }];
   desk: [{ actor: Actor }, DeskView];
   editDraft: [{ actor: Actor; revision: number; reason: string; addressKey: string }, DraftView];
-  createCase: [{ actor: Actor; revision: number; priority: Priority; fixtures: Fixture[]; addressKey: string; operatorKey?: string }, { requestId: string; lampId: string; formHash: string; priority: Priority }];
+  createCase: [{ actor: Actor; revision: number; priority: Priority; fixtures: Fixture[]; addressKey: string; operatorKey?: string; key?: string }, { requestId: string; lampId: string; formHash: string; priority: Priority; repeated: boolean }];
   caseView: [{ actor: Actor; requestId: string }, CaseView];
   approve: [{ actor: Actor; requestId: string; nonce: string; addressKey: string }, { approved: true; nonceHash: string; repeated: boolean }];
   cancel: [{ actor: Actor; requestId: string; addressKey: string }, { cancelled: boolean; status: CaseStatus; repeated: boolean }];
@@ -182,8 +182,9 @@ export type StoreOps = {
   attest: [{ requestId: string; dept: Department; attestationId: string; eventId: string; runId: string; outcome: "PASSED" | "FAILED"; evidence: string }, { inserted: boolean }];
   reconcileBatch: [{ batchId: string; entries: Array<{ attestationId: string; requestId: string }> }, BatchView];
   tally: [{ requestId: string }, { complete: boolean; missing: Department[]; unreconciled: Department[]; failed: Department[]; status: CaseStatus }];
-  cooldown: [{ requestId: string; seconds: number }, { until: number; status: CaseStatus }];
-  recordNotice: [{ requestId: string; notice: NoticeView }, null];
+  cooldown: [{ requestId: string }, { until: number; status: CaseStatus }];
+  /** The ledger grades the text itself; the caller cannot supply a score. */
+  recordNotice: [{ requestId: string; notice: Omit<NoticeView, "verdict"> }, NoticeVerdict];
   commit: [{ requestId: string; runId: string }, Verdict];
   writePreview: [{ draftId: string; revision: number; text: string; runId: string }, null];
   drillMark: [{ drillId: string; label: string; runId: string; functionId: string; sentAt: number; detail: Record<string, unknown> }, null];

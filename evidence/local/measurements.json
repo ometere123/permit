@@ -1,22 +1,22 @@
 {
   "source": {
     "target": "http://localhost:3000",
-    "ranAt": "2026-12-22T03:13:40.267Z",
-    "scenarios": 15,
-    "passed": 15,
-    "checks": 52,
-    "checksPassed": 52,
+    "ranAt": "2026-12-22T03:39:55.740Z",
+    "scenarios": 16,
+    "passed": 16,
+    "checks": 55,
+    "checksPassed": 55,
     "file": "evidence/local/scenarios.json"
   },
   "ordinarySwitch": {
     "trials": 1000,
     "writes": 1000,
-    "meanMs": 0.0009650520000000142,
+    "meanMs": 0.0009176110000000008,
     "runs": 0,
     "workflowSteps": 0
   },
   "permit": {
-    "wallClockMsIncludingCountersignature": 41094,
+    "wallClockMsIncludingCountersignature": 40118,
     "runsFiled": 8,
     "stepSpansFiled": 35,
     "note": "Excludes the Records Office run that does the filing."
@@ -29,23 +29,23 @@
     "throttle": {
       "limit": "1 start per 3s",
       "gapsMs": [
-        3001,
-        3008,
-        2994,
-        2996,
-        3004
+        3005,
+        2998,
+        3005,
+        3006,
+        2992
       ]
     },
     "priority": {
       "routineSentFirst": 5,
       "urgentSentLast": 1,
       "startOrder": [
-        "routine-4",
+        "routine-1",
         "urgent-6",
-        "routine-3",
+        "routine-4",
         "routine-2",
         "routine-5",
-        "routine-1"
+        "routine-3"
       ]
     },
     "batching": {

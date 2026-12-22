@@ -176,6 +176,24 @@ export const SCENARIOS: Record<string, (r: Recorder) => Promise<void>> = {
     r.check("one effect", done.status === "COMPLETED" && done.lamp.version === 2, done.lamp);
   },
 
+  async concurrent(r) {
+    const guest = await ready(r);
+    const body = (key: string) => ({ sessionId: guest.sessionId, revision: guest.revision, key });
+    const burst = (keys: string[]) => Promise.all(keys.map((key) => guest.call("POST", "/api/requests", body(key))));
+
+    const same = await burst(Array.from({ length: 10 }, () => "one-and-the-same-click"));
+    const sameIds = new Set(same.map((res) => res.body.requestId));
+    r.check("ten copies of one submission open one case", sameIds.size === 1 && same.filter((res) => res.status === 201).length === 1, same.map((res) => res.status));
+
+    const distinct = await burst(Array.from({ length: 10 }, (_, i) => `separate-click-${i}-${guest.sessionId.slice(-6)}`));
+    r.check("ten different submissions cannot pass the desk limit of three", distinct.filter((res) => res.status === 201).length === 2, distinct.map((res) => res.status));
+    const desk = await guest.desk();
+    r.check("the desk holds exactly three cases", desk.cases.length === 3 && desk.casesLeft === 0, { cases: desk.cases.length });
+    r.outcome.cases.push(...desk.cases.map((c) => c.id));
+    // Withdraw them so the burst costs as little as possible.
+    for (const c of desk.cases) await guest.withdraw(c.id);
+  },
+
   async compete(r) {
     const guest = await ready(r);
     const first = await r.file(guest, { fixtures: ["slow-lever"] });

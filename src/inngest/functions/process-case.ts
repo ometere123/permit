@@ -1,5 +1,5 @@
 import { experiment, NonRetriableError, RetryAfterError } from "inngest";
-import { scoreNotice, writeNotice, type NoticeVariant } from "@/shared/notice";
+import { writeNotice, type NoticeVariant } from "@/shared/notice";
 import { caseNumber, DEPARTMENTS, TIMINGS } from "@/shared/domain";
 import { store } from "@/src/server/store";
 import { inngest } from "../client";
@@ -152,9 +152,8 @@ export const processCase = inngest.createFunction(
     }
 
     // 5. Sleep, cancellable.
-    const coolingSeconds = filed.fixtures.includes("long-cooling") ? TIMINGS.longCoolingSeconds : TIMINGS.coolingSeconds;
     const cooling = await step.run("begin-cooling-off", () =>
-      observed(entry, "begin-cooling-off", () => store("cooldown", { requestId, seconds: coolingSeconds }), (c) => ({ until: c.until })),
+      observed(entry, "begin-cooling-off", () => store("cooldown", { requestId }), (c) => ({ until: c.until })),
     );
     await step.sleepUntil("ceremonial-cooling-off", new Date(cooling.until));
     await step.run("after-cooling-off", () =>
@@ -172,18 +171,16 @@ export const processCase = inngest.createFunction(
       variants: { gazette: write("gazette"), telegram: write("telegram") },
       select: experiment.weighted({ gazette: 50, telegram: 50 }),
     });
+    // The ledger grades the text it is given; the score below is the ledger's.
     const verdict = await step.run("record-notice", () =>
       observed(
         entry,
         "record-notice",
-        async () => {
-          const graded = scoreNotice(notice, facts);
-          await store("recordNotice", {
+        () =>
+          store("recordNotice", {
             requestId,
-            notice: { variant: variant as NoticeVariant, text: notice, verdict: graded, runId, experimentRef, writer: "deterministic-template" },
-          });
-          return graded;
-        },
+            notice: { variant: variant as NoticeVariant, text: notice, runId, experimentRef, writer: "deterministic-template" },
+          }),
         (v) => ({ variant, accuracy: v.accuracy, fitsLedger: v.fitsLedger }),
       ),
     );

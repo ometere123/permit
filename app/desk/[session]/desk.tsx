@@ -29,6 +29,8 @@ export function Desk({ sessionId }: { sessionId: string }) {
   const [problem, setProblem] = useState<string | null>(null);
   const [filing, setFiling] = useState(false);
   const latest = useRef("");
+  /** Names this submission, so a double press or a retry files only one case. */
+  const submission = useRef<string | null>(null);
   const saved = useRef<DraftView | null>(null);
   const saving = useRef<Promise<void> | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -75,6 +77,7 @@ export function Desk({ sessionId }: { sessionId: string }) {
   const type = (value: string) => {
     setText(value);
     latest.current = value;
+    submission.current = null;
     timer.current ??= setTimeout(() => {
       timer.current = null;
       void save();
@@ -90,6 +93,7 @@ export function Desk({ sessionId }: { sessionId: string }) {
         sessionId,
         revision: saved.current!.revision,
         priority,
+        key: (submission.current ??= crypto.randomUUID()),
       });
       router.push(`/case/${filed.requestId}?desk=${sessionId}`);
     } catch (e) {

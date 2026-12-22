@@ -56,6 +56,7 @@ async function sweep(env: Env) {
         `DELETE FROM receipts WHERE request_id IN (${cases})`,
         "DELETE FROM drill_marks WHERE drill_id IN (SELECT id FROM drills WHERE session_id = ?1)",
         "DELETE FROM drills WHERE session_id = ?1",
+        "DELETE FROM submissions WHERE session_id = ?1",
         "DELETE FROM requests WHERE session_id = ?1",
         "DELETE FROM drafts WHERE session_id = ?1",
         "DELETE FROM lamps WHERE session_id = ?1",
@@ -157,23 +158,39 @@ export async function editDraft(env: Env, args: StoreArgs<"editDraft">): Promise
   return draftView(await readDraft(env, s.draft_id));
 }
 
+type Filed = { id: string; lamp_id: string; form_hash: string; priority: Priority };
+
+const submitted = (env: Env, sessionId: string, key: string) =>
+  one<Filed>(
+    env.DB,
+    "SELECT r.id, r.lamp_id, r.form_hash, r.priority FROM submissions s JOIN requests r ON r.id = s.request_id WHERE s.session_id = ? AND s.key = ?",
+    sessionId,
+    key,
+  );
+
+const filedView = (f: Filed, repeated: boolean): StoreResult<"createCase"> => ({
+  requestId: f.id,
+  lampId: f.lamp_id,
+  formHash: f.form_hash,
+  priority: f.priority,
+  repeated,
+});
+
 export async function createCase(env: Env, args: StoreArgs<"createCase">): Promise<StoreResult<"createCase">> {
   const s = await session(env, args.actor);
   await writeRate(env, args.addressKey);
+  const requestId = `req_${randomHex(16)}`;
+  const key = args.key ?? requestId;
+  if (!/^[A-Za-z0-9_-]{8,64}$/.test(key)) throw new StoreError("invalid", "That submission key is not acceptable.");
+  const earlier = await submitted(env, s.id, key);
+  if (earlier) return filedView(earlier, true);
+
   const fixtures = [...new Set(args.fixtures)];
   const draft = await readDraft(env, s.draft_id);
   if (args.revision !== draft.revision) throw new StoreError("conflict", `Stale draft revision. The desk holds revision ${draft.revision}.`);
   if (!draft.reason.trim() && !fixtures.includes("invalid-form")) throw new StoreError("invalid", "State a reason before filing.");
   if (!(await admitting(env))) {
     throw new StoreError("budget_exhausted", "New cases are paused to stay inside the free execution allowance. The public exhibits remain open.");
-  }
-  const count = await one<{ n: number }>(env.DB, "SELECT COUNT(*) AS n FROM requests WHERE session_id = ?", s.id);
-  if ((count?.n ?? 0) >= BUDGET.casesPerSession) {
-    throw new StoreError("budget_exhausted", `A desk may file ${BUDGET.casesPerSession} cases. Open a new desk to file more.`);
-  }
-  const pool = s.operator ? "operator" : "public";
-  if (!(await take(env.DB, `cases:${pool}`, BUDGET.publicCasesTotal))) {
-    throw new StoreError("budget_exhausted", "The Department's case allowance is spent. The public exhibits remain open.");
   }
 
   let lampId = s.lamp_id;
@@ -184,7 +201,6 @@ export async function createCase(env: Env, args: StoreArgs<"createCase">): Promi
   }
   const lamp = (await one<{ version: number }>(env.DB, "SELECT version FROM lamps WHERE id = ?", lampId))!;
 
-  const requestId = `req_${randomHex(16)}`;
   const reason = fixtures.includes("invalid-form") ? "" : draft.reason.trim();
   const priority: Priority = args.priority === "urgent" ? "urgent" : "routine";
   const hash = await formHash({
@@ -199,28 +215,42 @@ export async function createCase(env: Env, args: StoreArgs<"createCase">): Promi
   });
   const previewed = draft.preview_revision === draft.revision && draft.revision > 0;
   const at = now();
-  await run(
-    env.DB,
-    `INSERT INTO requests (id, session_id, lamp_id, draft_id, draft_revision, reason, form_hash, expected_version,
-       priority, fixtures, preview_status, preview_run_id, status, deadline, created_at, updated_at)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,'SUBMITTED',?,?,?)`,
-    requestId,
-    s.id,
-    lampId,
-    draft.id,
-    draft.revision,
-    reason,
-    hash,
-    lamp.version,
-    priority,
-    canonical(fixtures),
-    previewed ? "previewed" : "skipped",
-    previewed ? draft.preview_run_id : null,
-    at + TIMINGS.caseDeadlineSeconds * 1000,
-    at,
-    at,
+  const pool = `cases:${s.operator ? "operator" : "public"}`;
+  const db = env.DB;
+  // One transaction: the key is claimed, both limits are checked and the case
+  // is filed together, so simultaneous submissions cannot slip past either.
+  await db.batch([
+    db.prepare("INSERT OR IGNORE INTO submissions (session_id, key, request_id) VALUES (?,?,?)").bind(s.id, key, requestId),
+    db.prepare(
+      `INSERT INTO requests (id, session_id, lamp_id, draft_id, draft_revision, reason, form_hash, expected_version,
+         priority, fixtures, preview_status, preview_run_id, status, deadline, created_at, updated_at)
+       SELECT ?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,'SUBMITTED',?13,?14,?14
+       WHERE EXISTS (SELECT 1 FROM submissions WHERE session_id = ?2 AND key = ?15 AND request_id = ?1)
+         AND (SELECT COUNT(*) FROM requests WHERE session_id = ?2) < ?16
+         AND COALESCE((SELECT value FROM counters WHERE key = ?17), 0) < ?18`,
+    ).bind(
+      requestId, s.id, lampId, draft.id, draft.revision, reason, hash, lamp.version, priority, canonical(fixtures),
+      previewed ? "previewed" : "skipped", previewed ? draft.preview_run_id : null,
+      at + TIMINGS.caseDeadlineSeconds * 1000, at, key, BUDGET.casesPerSession, pool, BUDGET.publicCasesTotal,
+    ),
+    db.prepare(
+      `INSERT INTO counters (key, value) SELECT ?1, 1 WHERE EXISTS (SELECT 1 FROM requests WHERE id = ?2)
+       ON CONFLICT (key) DO UPDATE SET value = value + 1`,
+    ).bind(pool, requestId),
+    db.prepare(
+      "DELETE FROM submissions WHERE session_id = ?1 AND key = ?2 AND request_id = ?3 AND NOT EXISTS (SELECT 1 FROM requests WHERE id = ?3)",
+    ).bind(s.id, key, requestId),
+  ]);
+
+  const winner = await submitted(env, s.id, key);
+  if (winner) return filedView(winner, winner.id !== requestId);
+  const count = await one<{ n: number }>(env.DB, "SELECT COUNT(*) AS n FROM requests WHERE session_id = ?", s.id);
+  throw new StoreError(
+    "budget_exhausted",
+    (count?.n ?? 0) >= BUDGET.casesPerSession
+      ? `A desk may file ${BUDGET.casesPerSession} cases. Open a new desk to file more.`
+      : "The Department's case allowance is spent. The public exhibits remain open.",
   );
-  return { requestId, lampId, formHash: hash, priority };
 }
 
 const owned = async (env: Env, actor: Actor, requestId: string) => {
@@ -287,13 +317,23 @@ export async function createDrill(env: Env, args: StoreArgs<"createDrill">): Pro
   const s = await session(env, args.actor);
   await writeRate(env, args.addressKey);
   if (!(await admitting(env))) throw new StoreError("budget_exhausted", "Drills are paused to protect the free execution allowance.");
-  const count = await one<{ n: number }>(env.DB, "SELECT COUNT(*) AS n FROM drills WHERE session_id = ?", s.id);
-  if ((count?.n ?? 0) >= BUDGET.drillsPerSession) throw new StoreError("budget_exhausted", "This desk has used all its drills.");
-  if (!s.operator && !(await take(env.DB, "drills:public", BUDGET.publicDrillsTotal))) {
-    throw new StoreError("budget_exhausted", "The public drill allowance is spent.");
-  }
   const drillId = `drl_${randomHex(10)}`;
-  await run(env.DB, "INSERT INTO drills (id, session_id, kind, detail, created_at) VALUES (?,?,?,?,?)", drillId, s.id, args.kind, canonical(args.detail), now());
+  const db = env.DB;
+  await db.batch([
+    db.prepare(
+      `INSERT INTO drills (id, session_id, kind, detail, created_at)
+       SELECT ?1,?2,?3,?4,?5
+       WHERE (SELECT COUNT(*) FROM drills WHERE session_id = ?2) < ?6
+         AND (?7 = 1 OR COALESCE((SELECT value FROM counters WHERE key = 'drills:public'), 0) < ?8)`,
+    ).bind(drillId, s.id, args.kind, canonical(args.detail), now(), BUDGET.drillsPerSession, s.operator, BUDGET.publicDrillsTotal),
+    db.prepare(
+      `INSERT INTO counters (key, value) SELECT 'drills:public', 1 WHERE ?1 = 0 AND EXISTS (SELECT 1 FROM drills WHERE id = ?2)
+       ON CONFLICT (key) DO UPDATE SET value = value + 1`,
+    ).bind(s.operator, drillId),
+  ]);
+  if (!(await one(env.DB, "SELECT 1 FROM drills WHERE id = ?", drillId))) {
+    throw new StoreError("budget_exhausted", "This desk, or the public allowance, has no drills left.");
+  }
   return { drillId };
 }
 

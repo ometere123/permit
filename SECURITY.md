@@ -19,8 +19,16 @@ beyond a short reason a visitor types, and it controls no physical device.
 * A filed application is hashed and immutable.
 * A countersignature needs the case id and a one-time nonce inside an open window.
 * The switch is a single conditional batch: approval, four passed and reconciled
-  departments, open deadline, no withdrawal, and the expected lamp version.
-  Cancel and commit race on the same row; exactly one wins.
+  departments, a served cooling-off, a written and graded notice, open deadline,
+  no withdrawal, and the expected lamp version. Cancel and commit race on the
+  same row; exactly one wins.
+* The ledger, not the workflow, sets the length of the cooling-off and grades the
+  notice. A database trigger refuses to darken a lamp for any other case, even
+  if the Worker's own guard were wrong. A low score does not block the switch; a
+  missing evaluation does. The ledger cannot see whether Inngest accepted a
+  score.
+* A submission key opens at most one case. Desk and drill limits are checked
+  inside the inserting transaction, so simultaneous requests cannot exceed them.
 * Receipts are signed with a key that exists only as a Worker secret. The public
   half is committed in `shared/receipt-key.json`. A valid signature shows the
   receipt is unaltered and came from this ledger; it does not by itself prove

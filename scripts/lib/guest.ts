@@ -58,7 +58,7 @@ export class Guest {
     return this.expect<DraftView>(200, "POST", `/api/drafts/${this.draftId}/edit`, { sessionId: this.sessionId, revision: this.revision, reason });
   }
 
-  async file(options: { fixtures?: Fixture[]; priority?: Priority } = {}) {
+  async file(options: { fixtures?: Fixture[]; priority?: Priority; key?: string } = {}) {
     const filed = await this.expect<{ requestId: string; formHash: string }>(201, "POST", "/api/requests", {
       sessionId: this.sessionId,
       revision: this.revision,

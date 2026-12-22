@@ -1,7 +1,8 @@
 /** Operations the workflow performs. Each is safe to repeat. */
 import { formHash, randomHex } from "../../shared/canonical";
-import type { BatchView, EffectView, StoreArgs, StoreResult, Verdict } from "../../shared/contract";
-import { type CaseStatus, DEPARTMENTS, type Department, type Fixture, isTerminal, type Priority, REASON_MAX } from "../../shared/domain";
+import type { BatchView, EffectView, NoticeView, StoreArgs, StoreResult, Verdict } from "../../shared/contract";
+import { type CaseStatus, caseNumber, DEPARTMENTS, type Department, type Fixture, isTerminal, type Priority, REASON_MAX, TIMINGS } from "../../shared/domain";
+import { type NoticeVerdict, scoreNotice } from "../../shared/notice";
 import { all, type Env, NOT_TERMINAL, now, one, run, StoreError, take } from "./db";
 import { nonceHash } from "./visitor";
 
@@ -226,22 +227,53 @@ export async function tally(env: Env, a: StoreArgs<"tally">): Promise<StoreResul
   return { complete: !missing.length && !unreconciled.length && !failed.length, missing, unreconciled, failed, status: r.status };
 }
 
+/** Starts the cooling-off. The ledger decides when it may begin and how long it lasts. */
 export async function cooldown(env: Env, a: StoreArgs<"cooldown">): Promise<StoreResult<"cooldown">> {
+  const r = await request(env, a.requestId);
+  if (r.cooloff_until !== null || isTerminal(r.status)) return { until: r.cooloff_until ?? now(), status: r.status };
+  const votes = await tally(env, { requestId: r.id });
+  if (r.approved_at === null || !votes.complete) {
+    throw new StoreError("conflict", "The cooling-off cannot begin until the countersignature and all four departments are on file.");
+  }
+  const long = (JSON.parse(r.fixtures) as Fixture[]).includes("long-cooling");
+  const seconds = long ? TIMINGS.longCoolingSeconds : TIMINGS.coolingSeconds;
   await run(
     env.DB,
     `UPDATE requests SET status = 'COOLDOWN', cooloff_until = COALESCE(cooloff_until, ?1), updated_at = ?2
-     WHERE id = ?3 AND ${NOT_TERMINAL}`,
-    now() + a.seconds * 1000,
+     WHERE id = ?3 AND status IN ('DEPARTMENTS','COOLDOWN')`,
+    now() + seconds * 1000,
     now(),
-    a.requestId,
+    r.id,
   );
-  const r = await request(env, a.requestId);
-  return { until: r.cooloff_until ?? now(), status: r.status };
+  const after = await request(env, r.id);
+  return { until: after.cooloff_until ?? now(), status: after.status };
 }
 
-export async function recordNotice(env: Env, a: StoreArgs<"recordNotice">): Promise<null> {
-  await run(env.DB, `UPDATE requests SET notice = ?, updated_at = ? WHERE id = ? AND notice IS NULL`, JSON.stringify(a.notice), now(), a.requestId);
-  return null;
+/** Grades a notice against the filed facts, and only after the cooling-off. */
+export async function recordNotice(env: Env, a: StoreArgs<"recordNotice">): Promise<NoticeVerdict> {
+  const r = await request(env, a.requestId);
+  if (r.notice) return (JSON.parse(r.notice) as NoticeView).verdict;
+  const text = a.notice.text.slice(0, 1200);
+  const verdict = scoreNotice(text, {
+    caseRef: caseNumber(r.id),
+    reason: r.reason,
+    lampState: "ON",
+    countersigned: r.approved_at !== null,
+  });
+  const changed = await run(
+    env.DB,
+    `UPDATE requests SET notice = ?1, updated_at = ?2
+     WHERE id = ?3 AND notice IS NULL AND status = 'EVALUATING' AND cooloff_until IS NOT NULL AND cooloff_until <= ?2`,
+    JSON.stringify({ ...a.notice, text, verdict }),
+    now(),
+    r.id,
+  );
+  if (changed !== 1) {
+    const current = await request(env, r.id);
+    if (current.notice) return (JSON.parse(current.notice) as NoticeView).verdict;
+    throw new StoreError("conflict", "A notice is graded only after the cooling-off has elapsed.");
+  }
+  return verdict;
 }
 
 export const effectOf = async (env: Env, requestId: string): Promise<EffectView | null> => {
@@ -279,6 +311,7 @@ export async function commit(env: Env, a: StoreArgs<"commit">): Promise<Verdict>
          WHERE id = ?3 AND state = 'ON' AND EXISTS (
            SELECT 1 FROM requests q WHERE q.id = ?1 AND q.lamp_id = lamps.id AND q.status = 'COMMITTING'
              AND q.cancelled_at IS NULL AND q.approved_at IS NOT NULL AND q.deadline > ?2
+             AND q.cooloff_until IS NOT NULL AND q.cooloff_until <= ?2 AND q.notice IS NOT NULL
              AND q.expected_version = lamps.version AND q.form_hash = ?4
              AND (SELECT COUNT(*) FROM attestations t WHERE t.request_id = q.id
                     AND t.outcome = 'PASSED' AND t.batch_id IS NOT NULL) = ?5)`,
@@ -311,7 +344,11 @@ export async function commit(env: Env, a: StoreArgs<"commit">): Promise<Verdict>
         ? ["EXPIRED", "The case ran past its deadline."]
         : !votes.complete
           ? ["BLOCKED", "The departmental record is incomplete."]
-          : ["BLOCKED", "The application is not authorised to reach the lever."];
+          : current.cooloff_until === null || current.cooloff_until > at
+            ? ["BLOCKED", "The cooling-off period has not been served."]
+            : current.notice === null
+              ? ["BLOCKED", "No official notice has been written and graded."]
+              : ["BLOCKED", "The application is not authorised to reach the lever."];
   const final = await setStatus(env, { requestId: r.id, status, reason });
   return { committed: false, status: final.status, reason };
 }

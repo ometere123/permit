@@ -223,3 +223,123 @@ describe("receipts", () => {
     expect(shown.approval.nonce).toBeNull();
   });
 });
+
+describe("simultaneous submissions", () => {
+  const settle = <T>(n: number, work: (i: number) => Promise<T>) =>
+    Promise.allSettled(Array.from({ length: n }, (_, i) => work(i)));
+  const won = (results: PromiseSettledResult<unknown>[]) => results.filter((r) => r.status === "fulfilled").length;
+
+  const typed = async () => {
+    const guest = await h.open();
+    await h.call("editDraft", { actor: guest.actor, revision: 1, reason: "All at once.", addressKey: h.address() });
+    return guest;
+  };
+  const casesOf = async (sessionId: string) =>
+    (await h.db.prepare("SELECT COUNT(*) AS n FROM requests WHERE session_id = ?").bind(sessionId).first<{ n: number }>())!.n;
+
+  it("never gives one desk more than three cases", async () => {
+    const { actor, sessionId } = await typed();
+    const results = await settle(12, () => h.call("createCase", { actor, revision: 1, priority: "routine", fixtures: [], addressKey: h.address() }));
+    expect([won(results), await casesOf(sessionId)]).toEqual([3, 3]);
+  });
+
+  it("opens one case for one submission key, however many copies arrive", async () => {
+    const { actor, sessionId } = await typed();
+    const results = await settle(12, () => h.call("createCase", { actor, revision: 1, priority: "routine", fixtures: [], key: "same-click-0001", addressKey: h.address() }));
+    const ids = new Set(results.map((r) => (r.status === "fulfilled" ? r.value.requestId : "refused")));
+    expect([won(results), ids.size, await casesOf(sessionId)]).toEqual([12, 1, 1]);
+    const next = await h.call("createCase", { actor, revision: 1, priority: "routine", fixtures: [], key: "second-click-002", addressKey: h.address() });
+    expect(ids.has(next.requestId)).toBe(false);
+  });
+
+  it("never gives one desk more than six drills", async () => {
+    const { actor } = await h.open();
+    const results = await settle(15, () => h.call("createDrill", { actor, kind: "batch-flood", addressKey: h.address(), detail: {} }));
+    expect(won(results)).toBe(6);
+  });
+
+  it("holds the hourly desk limit and the per-minute write limit under a burst", async () => {
+    const addressKey = h.address();
+    expect(won(await settle(20, () => h.call("createSession", { addressKey })))).toBe(8);
+    const { actor } = await typed();
+    const writer = h.address();
+    const results = await settle(90, () => h.call("createDrill", { actor, kind: "batch-flood", addressKey: writer, detail: {} }));
+    const refused = results.flatMap((r) => (r.status === "rejected" ? [(r.reason as { code: string }).code] : []));
+    expect(refused.filter((code) => code === "rate_limited").length).toBeGreaterThanOrEqual(30);
+  });
+
+  it("accepts one countersignature and makes one effect from a burst", async () => {
+    const { actor, lampId } = await h.open();
+    const { requestId } = await h.file(actor);
+    await h.ready(actor, requestId);
+    const verdicts = await settle(10, () => h.call("commit", { requestId, runId: "run-lever" }));
+    expect(won(verdicts)).toBe(10);
+    expect(await effects(lampId)).toBe(1);
+  });
+});
+
+describe("nothing reaches the lever early", () => {
+  const lamp = async (lampId: string) => (await h.db.prepare("SELECT state FROM lamps WHERE id = ?").bind(lampId).first<{ state: string }>())!.state;
+  const attested = async () => {
+    const guest = await h.open();
+    const { requestId } = await h.file(guest.actor);
+    await h.attested(guest.actor, requestId);
+    return { ...guest, requestId };
+  };
+
+  it("refuses to switch before the cooling-off has elapsed", async () => {
+    const { requestId, lampId } = await attested();
+    await h.call("cooldown", { requestId });
+    await h.call("setStatus", { requestId, status: "EVALUATING" });
+    await expect(h.writeNotice(requestId)).rejects.toMatchObject({ code: "conflict" });
+    expect(await h.call("commit", { requestId, runId: "r" })).toMatchObject({ committed: false, status: "BLOCKED" });
+    expect(await lamp(lampId)).toBe("ON");
+  });
+
+  it("refuses to switch without any cooling-off at all", async () => {
+    const { requestId, lampId } = await attested();
+    await h.call("setStatus", { requestId, status: "EVALUATING" });
+    expect((await h.call("commit", { requestId, runId: "r" })).committed).toBe(false);
+    expect(await lamp(lampId)).toBe("ON");
+  });
+
+  it("refuses to switch until the notice is written and graded", async () => {
+    const { requestId, lampId } = await attested();
+    await h.call("cooldown", { requestId });
+    await h.elapse(requestId);
+    await h.call("setStatus", { requestId, status: "EVALUATING" });
+    expect(await h.call("commit", { requestId, runId: "r" })).toMatchObject({ committed: false, status: "BLOCKED" });
+    expect(await lamp(lampId)).toBe("ON");
+  });
+
+  it("sets the length of the cooling-off itself and will not start it before the departments file", async () => {
+    const guest = await h.open();
+    const partial = await h.file(guest.actor);
+    await h.attested(guest.actor, partial.requestId, ["seal"]);
+    await expect(h.call("cooldown", { requestId: partial.requestId })).rejects.toMatchObject({ code: "conflict" });
+    for (const [fixtures, seconds] of [[[], 20], [["long-cooling"], 90]] as const) {
+      const filed = await h.file(guest.actor, [...fixtures]);
+      await h.attested(guest.actor, filed.requestId);
+      const { until } = await h.call("cooldown", { requestId: filed.requestId });
+      expect(Math.abs((until - Date.now()) / 1000 - seconds)).toBeLessThan(5);
+    }
+  });
+
+  it("grades the notice itself and ignores the caller's own marks", async () => {
+    const { actor, requestId } = await attested();
+    await h.call("cooldown", { requestId });
+    await h.elapse(requestId);
+    await h.call("setStatus", { requestId, status: "EVALUATING" });
+    const verdict = await h.writeNotice(requestId, "The lamp has been switched off. The Minister approved this.");
+    expect(verdict.accuracy).toBeLessThan(0.5);
+    expect((await h.call("caseView", { actor, requestId })).notice?.verdict.accuracy).toBe(verdict.accuracy);
+  });
+
+  it("is enforced by the database even if the Worker's own guard were skipped", async () => {
+    const { requestId, lampId } = await attested();
+    await expect(
+      h.db.prepare("UPDATE lamps SET state = 'OFF', version = 2, last_commit_request = ?, updated_at = ? WHERE id = ?").bind(requestId, Date.now(), lampId).run(),
+    ).rejects.toThrow(/finished case/);
+    expect(await lamp(lampId)).toBe("ON");
+  });
+});

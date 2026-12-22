@@ -19,7 +19,10 @@ export const POST = handle(async (req) => {
     fixtures: fixtures as Fixture[],
     addressKey: addressKey(req),
     operatorKey: operatorKey(req),
+    key: typeof input.key === "string" ? input.key : undefined,
   });
+  // A repeat of a submission already on file starts nothing new.
+  if (filed.repeated) return reply(filed, 200);
   try {
     await inngest.send({
       ...caseRequested.create({ requestId: filed.requestId, lampId: filed.lampId, priority: filed.priority }),

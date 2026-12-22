@@ -58,7 +58,7 @@ export function ControlDesk({ sessionId }: { sessionId: string }) {
     if (!draft.reason.trim()) {
       draft = await api<DraftView>(`/api/drafts/${draft.id}/edit`, { sessionId, revision: draft.revision + 1, reason: "Routine drill, for the record." });
     }
-    const filed = await api<{ requestId: string }>("/api/requests", { sessionId, revision: draft.revision, fixtures: [fixture] });
+    const filed = await api<{ requestId: string }>("/api/requests", { sessionId, revision: draft.revision, fixtures: [fixture], key: crypto.randomUUID() });
     return filed.requestId;
   };
 
