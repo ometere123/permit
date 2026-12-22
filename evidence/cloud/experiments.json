@@ -1,0 +1,147 @@
+{
+  "notice-style": {
+    "data": {
+      "firstSeen": "2026-12-22T03:49:33Z",
+      "id": "notice-style",
+      "lastSeen": "2026-12-22T04:02:30Z",
+      "selectionStrategy": "weighted",
+      "variantWeights": [
+        {
+          "variantName": "gazette",
+          "weight": 50
+        },
+        {
+          "variantName": "telegram",
+          "weight": 50
+        }
+      ],
+      "variants": [
+        {
+          "metrics": [
+            {
+              "avg": 1,
+              "key": "notice-accuracy",
+              "max": 1,
+              "min": 1
+            },
+            {
+              "avg": 1,
+              "key": "reader-approval",
+              "max": 1,
+              "min": 1
+            },
+            {
+              "avg": 1,
+              "key": "variant-accuracy",
+              "max": 1,
+              "min": 1
+            },
+            {
+              "avg": 1,
+              "key": "variant-fits-ledger",
+              "max": 1,
+              "min": 1
+            }
+          ],
+          "runCount": 2,
+          "variantName": "telegram"
+        },
+        {
+          "metrics": [
+            {
+              "avg": 0.958325,
+              "key": "notice-accuracy",
+              "max": 1,
+              "min": 0.8333
+            },
+            {
+              "avg": 0.958325,
+              "key": "variant-accuracy",
+              "max": 1,
+              "min": 0.8333
+            },
+            {
+              "avg": 1,
+              "key": "variant-fits-ledger",
+              "max": 1,
+              "min": 1
+            }
+          ],
+          "runCount": 4,
+          "variantName": "gazette"
+        }
+      ]
+    },
+    "metadata": {
+      "fetchedAt": "2026-12-22T04:10:50.765737258Z",
+      "timeRange": {
+        "from": "2026-12-21T04:10:50.561357824Z",
+        "until": "2026-12-22T04:10:50.561358530Z"
+      }
+    }
+  },
+  "notice-style-bench": {
+    "data": {
+      "firstSeen": "2026-12-22T02:15:09Z",
+      "id": "notice-style-bench",
+      "lastSeen": "2026-12-22T04:05:55Z",
+      "selectionStrategy": "fixed",
+      "variants": [
+        {
+          "metrics": [
+            {
+              "avg": 0.8928499999999999,
+              "key": "notice-accuracy",
+              "max": 1,
+              "min": 0.6667
+            },
+            {
+              "avg": 0.8928499999999999,
+              "key": "variant-accuracy",
+              "max": 1,
+              "min": 0.6667
+            },
+            {
+              "avg": 1,
+              "key": "variant-fits-ledger",
+              "max": 1,
+              "min": 1
+            }
+          ],
+          "runCount": 14,
+          "variantName": "telegram"
+        },
+        {
+          "metrics": [
+            {
+              "avg": 1,
+              "key": "notice-accuracy",
+              "max": 1,
+              "min": 1
+            },
+            {
+              "avg": 1,
+              "key": "variant-accuracy",
+              "max": 1,
+              "min": 1
+            },
+            {
+              "avg": 0.6428571428571429,
+              "key": "variant-fits-ledger",
+              "max": 1
+            }
+          ],
+          "runCount": 14,
+          "variantName": "gazette"
+        }
+      ]
+    },
+    "metadata": {
+      "fetchedAt": "2026-12-22T04:10:53.582910559Z",
+      "timeRange": {
+        "from": "2026-12-21T04:10:53.360730955Z",
+        "until": "2026-12-22T04:10:53.360731676Z"
+      }
+    }
+  }
+}

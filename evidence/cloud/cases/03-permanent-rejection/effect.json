@@ -1,0 +1,10 @@
+{
+  "lamp": {
+    "id": "lamp_e80b9a24209b06dd",
+    "state": "ON",
+    "version": 1
+  },
+  "effect": null,
+  "status": "REJECTED",
+  "statusReason": "The reason box is empty. Form DI-1 cannot be processed."
+}

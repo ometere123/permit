@@ -8,7 +8,7 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
-import type { CaseView } from "../shared/contract";
+import type { CaseView, DrillView } from "../shared/contract";
 import { TERMINAL_STATUSES } from "../shared/domain";
 import { verifyReceipt } from "../shared/receipt";
 import { Guest, type Target } from "./lib/guest";
@@ -50,6 +50,9 @@ function recorder() {
   };
 }
 type Recorder = ReturnType<typeof recorder>;
+
+/** The native runs a drill left behind, so each observation can be looked up. */
+const marks = (drill: DrillView) => drill.marks.map(({ label, functionId, runId, startedAt, detail }) => ({ label, functionId, runId, startedAt, detail }));
 
 async function ready(r: Recorder, reason = "I would like to sleep, please.") {
   const guest = await r.open();
@@ -240,6 +243,7 @@ export const SCENARIOS: Record<string, (r: Recorder) => Promise<void>> = {
     const drill = await guest.drillResult(drillId, () => true);
     r.check("six edits, one preview run", drill.marks.length === 1, drill.marks.length);
     r.check("it read the latest revision", drill.marks[0]!.detail.revision === 6, drill.marks[0]!.detail);
+    r.outcome.notes.marks = marks(drill);
   },
 
   async priority(r) {
@@ -253,6 +257,7 @@ export const SCENARIOS: Record<string, (r: Recorder) => Promise<void>> = {
     r.check("starts were throttled (no two within 2s)", gaps.every((g) => g! >= 2000), gaps);
     r.outcome.notes.startOrder = order;
     r.outcome.notes.gapsMs = gaps;
+    r.outcome.notes.marks = marks(drill);
   },
 
   async batch(r) {
@@ -263,6 +268,8 @@ export const SCENARIOS: Record<string, (r: Recorder) => Promise<void>> = {
     r.check("no batch above five", drill.batches.every((b) => b.eventCount <= 5), drill.batches.map((b) => b.eventCount));
     r.check("fewer batch runs than events", drill.batches.length < 12, drill.batches.length);
     r.outcome.notes.batchSizes = drill.batches.map((b) => b.eventCount);
+    r.outcome.notes.marks = marks(drill);
+    r.outcome.notes.batches = drill.batches;
   },
 
   async bench(r) {
@@ -280,7 +287,7 @@ export const SCENARIOS: Record<string, (r: Recorder) => Promise<void>> = {
     r.check("both writers ran all six declared cases", by("gazette").cases === 6 && by("telegram").cases === 6, { gazette: by("gazette"), telegram: by("telegram") });
     r.outcome.notes.gazette = by("gazette");
     r.outcome.notes.telegram = by("telegram");
-    r.outcome.notes.marks = drill.marks.map((m) => ({ label: m.label, runId: m.runId, accuracy: m.detail.accuracy, fitsLedger: m.detail.fitsLedger }));
+    r.outcome.notes.marks = marks(drill);
   },
 };
 

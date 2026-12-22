@@ -1,0 +1,10 @@
+{
+  "lamp": {
+    "id": "lamp_91af62721ccae7ee",
+    "state": "ON",
+    "version": 1
+  },
+  "effect": null,
+  "status": "CANCELED",
+  "statusReason": "Withdrawn by the applicant."
+}

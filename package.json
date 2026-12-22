@@ -19,6 +19,7 @@
     "dev:inngest": "npx --yes --ignore-scripts=false inngest-cli@1.59.0 dev -u http://localhost:3000/api/inngest --no-discovery",
     "dev:local": "INNGEST_DEV=1 PERMIT_STORE_URL=http://127.0.0.1:8787 PERMIT_STORE_TOKEN=local-dev-token next dev -p 3000",
     "verify": "tsx scripts/verify.ts",
+    "evidence": "tsx scripts/evidence.ts",
     "lint": "eslint .",
     "test:e2e": "playwright test --trace off",
     "measure": "tsx scripts/measure.ts"

@@ -1,0 +1,1 @@
+{"seq":40,"runId":"01MADYEDKGS316KRPCFK3TYWX8","functionId":"process-case","stepId":"record-application","attempt":0,"status":"failed","eventId":"case:req_da7639049126ca5c4afc94516223c28f","detail":{"error":"NonRetriableError","message":"The reason box is empty. Form DI-1 cannot be processed."},"observedAt":1797911951235}
