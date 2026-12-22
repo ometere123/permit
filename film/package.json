@@ -1,0 +1,9 @@
+{
+  "name": "permit-film",
+  "private": true,
+  "type": "module",
+  "description": "The launch film: flat motion graphics drawn in code and rendered frame by frame. Separate from the app's dependencies.",
+  "dependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
