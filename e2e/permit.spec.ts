@@ -43,6 +43,8 @@ test("a guest switches the lamp off and checks the receipt @phone", async ({ pag
 
   const sign = page.getByRole("button", { name: "Countersign", exact: true });
   await expect(sign).toBeVisible({ timeout: 60_000 });
+  // No scrolling to find the one thing being asked for, on a phone included.
+  await expect(sign).toBeInViewport();
   await expect(page.getByRole("img", { name: "The light bulb is on" })).toBeVisible();
   await noSideScroll(page);
   await audit(page);

@@ -916,6 +916,17 @@ tr[data-failed="true"] td {
   .stopwatch {
     text-align: left;
   }
+  /* The one thing the citizen must do stays under their thumb. */
+  .countersign {
+    position: fixed;
+    inset: auto 0.75rem 0.75rem;
+    z-index: 5;
+    margin: 0;
+    box-shadow: 0 10px 40px rgb(29 26 22 / 0.4);
+  }
+  body:has(.countersign) main {
+    padding-bottom: 12rem;
+  }
   /* Three columns do not fit a phone, so the comparison becomes a short list. */
   .baseline {
     grid-template-columns: minmax(0, 20rem);
@@ -985,6 +996,7 @@ dialog.dossier::backdrop {
 
 /* While you were away */
 .away {
+  margin-top: 0.75rem;
   border-left: 4px solid var(--amber);
   padding: 0.35rem 0 0.35rem 0.75rem;
   max-width: 40rem;
