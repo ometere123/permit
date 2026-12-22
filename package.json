@@ -23,7 +23,8 @@
     "demo": "tsx scripts/record-demo.ts",
     "lint": "eslint .",
     "test:e2e": "playwright test --trace off",
-    "measure": "tsx scripts/measure.ts"
+    "measure": "tsx scripts/measure.ts",
+    "race": "tsx scripts/race.ts"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.2",

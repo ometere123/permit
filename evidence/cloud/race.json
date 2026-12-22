@@ -1,0 +1,90 @@
+{
+  "target": "https://permit-illumination.vercel.app",
+  "ranAt": "2026-12-22T07:00:16.075Z",
+  "trials": 8,
+  "consistent": 8,
+  "withdrawalWon": 6,
+  "leverWon": 2,
+  "results": [
+    {
+      "requestId": "req_84fb0b5553648ea2d66c662b40700b24",
+      "withdrewAfterCoolingMs": -988,
+      "winner": "withdrawal",
+      "status": "CANCELED",
+      "lamp": "ON",
+      "lampVersion": 1,
+      "effects": 0,
+      "consistent": true
+    },
+    {
+      "requestId": "req_421ef0df39955d943ff2d9805c40cc02",
+      "withdrewAfterCoolingMs": 8,
+      "winner": "withdrawal",
+      "status": "CANCELED",
+      "lamp": "ON",
+      "lampVersion": 1,
+      "effects": 0,
+      "consistent": true
+    },
+    {
+      "requestId": "req_407c14052dd436ca01879764897379f4",
+      "withdrewAfterCoolingMs": 501,
+      "winner": "withdrawal",
+      "status": "CANCELED",
+      "lamp": "ON",
+      "lampVersion": 1,
+      "effects": 0,
+      "consistent": true
+    },
+    {
+      "requestId": "req_83069452835de80014a0b31e90680dd9",
+      "withdrewAfterCoolingMs": 1000,
+      "winner": "withdrawal",
+      "status": "CANCELED",
+      "lamp": "ON",
+      "lampVersion": 1,
+      "effects": 0,
+      "consistent": true
+    },
+    {
+      "requestId": "req_a918f2ed16e1a668c3d758db32f9d15f",
+      "withdrewAfterCoolingMs": 1501,
+      "winner": "withdrawal",
+      "status": "CANCELED",
+      "lamp": "ON",
+      "lampVersion": 1,
+      "effects": 0,
+      "consistent": true
+    },
+    {
+      "requestId": "req_4c514b0a036bc04ab90ed2f614815347",
+      "withdrewAfterCoolingMs": 2501,
+      "winner": "lever",
+      "status": "COMPLETED",
+      "lamp": "OFF",
+      "lampVersion": 2,
+      "effects": 1,
+      "consistent": true
+    },
+    {
+      "requestId": "req_c943c3b5b80e31459f3dc29b3cf093fb",
+      "withdrewAfterCoolingMs": 4002,
+      "winner": "lever",
+      "status": "COMPLETED",
+      "lamp": "OFF",
+      "lampVersion": 2,
+      "effects": 1,
+      "consistent": true
+    },
+    {
+      "requestId": "req_96011115a538afb3b617ff8ffbd3c93f",
+      "withdrewAfterCoolingMs": 6000,
+      "winner": "withdrawal",
+      "status": "CANCELED",
+      "lamp": "ON",
+      "lampVersion": 1,
+      "effects": 0,
+      "consistent": true
+    }
+  ]
+}
