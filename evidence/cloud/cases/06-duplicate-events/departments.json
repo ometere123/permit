@@ -1,44 +1,44 @@
 {
   "departments": [
     {
-      "dept": "energy",
+      "dept": "seal",
       "outcome": "PASSED",
-      "evidence": "Lamp is ON at version 1; the form expects version 1.",
-      "runId": "01MAEAHB5RYZX61S4KBDQM0539",
-      "createdAt": 1797924629934,
-      "batchId": "01MAEAHF1BRH6HSAQ3CRZEJP70"
+      "evidence": "Form seal 746de058070a… matches the filed hash.",
+      "runId": "01MAFBRZPGE2EBCR82QFJN6S81",
+      "createdAt": 1797959483571,
+      "batchId": "01MAFBS3YBGP029QB6M54Y23BN"
     },
     {
       "dept": "paper",
       "outcome": "PASSED",
       "evidence": "6 word(s), 30 of 200 characters used.",
-      "runId": "01MAEAHB5RSPXFZ1JX754TMDXD",
-      "createdAt": 1797924629995,
-      "batchId": "01MAEAHF1BRH6HSAQ3CRZEJP70"
+      "runId": "01MAFBRZPGMRE3PY8GF9G0WK6V",
+      "createdAt": 1797959483632,
+      "batchId": "01MAFBS3YBGP029QB6M54Y23BN"
+    },
+    {
+      "dept": "energy",
+      "outcome": "PASSED",
+      "evidence": "Lamp is ON at version 1; the form expects version 1.",
+      "runId": "01MAFBRZPGFRQ3EWHYHY7KP3EC",
+      "createdAt": 1797959483777,
+      "batchId": "01MAFBS3YBGP029QB6M54Y23BN"
     },
     {
       "dept": "clerk",
       "outcome": "PASSED",
-      "evidence": "Countersigned at 2026-12-22T07:30:28.604Z.",
-      "runId": "01MAEAHB5R7CE0D53ZJE51X943",
-      "createdAt": 1797924630032,
-      "batchId": "01MAEAHF1BRH6HSAQ3CRZEJP70"
-    },
-    {
-      "dept": "seal",
-      "outcome": "PASSED",
-      "evidence": "Form seal 1b1d5a0e2fa0… matches the filed hash.",
-      "runId": "01MAEAHB5R6F6JWYPV4HFCAK8S",
-      "createdAt": 1797924630369,
-      "batchId": "01MAEAHF1BRH6HSAQ3CRZEJP70"
+      "evidence": "Countersigned at 2026-12-22T17:11:21.556Z.",
+      "runId": "01MAFBRZPG7G4Z48886F7DGCCH",
+      "createdAt": 1797959484437,
+      "batchId": "01MAFBS3YBGP029QB6M54Y23BN"
     }
   ],
   "batches": [
     {
-      "id": "01MAEAHF1BRH6HSAQ3CRZEJP70",
+      "id": "01MAFBS3YBGP029QB6M54Y23BN",
       "eventCount": 4,
       "newRows": 4,
-      "createdAt": 1797924633824
+      "createdAt": 1797959487545
     }
   ]
 }

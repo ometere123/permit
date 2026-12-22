@@ -1,18 +1,10 @@
 {
   "lamp": {
-    "id": "lamp_d6900cde98309f2b",
+    "id": "lamp_a576056c768715e1",
     "state": "OFF",
     "version": 2
   },
-  "effect": {
-    "requestId": "req_66a22f40be3babbed96f6e0fb25fbd69",
-    "lampId": "lamp_d6900cde98309f2b",
-    "beforeVersion": 1,
-    "afterVersion": 2,
-    "resultingState": "OFF",
-    "committedAt": 1797924718462,
-    "runId": "01MAEAKK1XXN0HAD85VRPFEEXM"
-  },
-  "status": "COMPLETED",
-  "statusReason": "The lamp is off."
+  "effect": null,
+  "status": "SUPERSEDED",
+  "statusReason": "Another application switched this lamp off first."
 }

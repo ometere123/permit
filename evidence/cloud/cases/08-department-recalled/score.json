@@ -1,10 +1,10 @@
 {
-  "variant": "telegram",
-  "text": "FILE DI-77BC51 STOP LAMP IS ON STOP SWITCH OFF REQUESTED STOP REASON I would like to sleep, please. STOP COUNTERSIGNED BY THE APPLICANT.",
-  "runId": "01MAEAPZ0GXF7FEHJDB5T1S1TW",
+  "variant": "gazette",
+  "text": "THE ILLUMINATION GAZETTE. Be it known that, under file DI-20FCAB, the lamp is currently ON and a petition to switch it OFF has been received. Stated reason: “I would like to sleep, please.” Countersigned by the applicant.",
+  "runId": "01MAFBYH39S5YK9XEVX63CXDG5",
   "experimentRef": {
     "experimentName": "notice-style",
-    "variant": "telegram"
+    "variant": "gazette"
   },
   "writer": "deterministic-template",
   "verdict": {
@@ -36,6 +36,6 @@
     ],
     "accuracy": 1,
     "fitsLedger": true,
-    "length": 136
+    "length": 221
   }
 }

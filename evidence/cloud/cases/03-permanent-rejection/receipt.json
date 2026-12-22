@@ -7,7 +7,7 @@
     "cancellation": {
       "cancelledAt": null
     },
-    "caseNumber": "DI-6F0B0E",
+    "caseNumber": "DI-75245D",
     "departments": [],
     "effect": null,
     "effectCount": 0,
@@ -16,14 +16,14 @@
     ],
     "form": {
       "action": "switch-off",
-      "draftId": "drf_985674dce0188ce4",
+      "draftId": "drf_4376962cb639ba0a",
       "draftRevision": 1,
       "expectedVersion": 1,
-      "hash": "87b0581834ffef2f21315047f23fa42912ffd730c7c8bbfb4da62e1c3f9236d2",
-      "lampId": "lamp_f5be4473ea0d2640",
+      "hash": "b158e707cf7493cc23c1c7551545a8e9b3fb5d59835ab30e04d8eb151d1711ef",
+      "lampId": "lamp_fc196406d97a86b3",
       "priority": "routine",
       "reason": "",
-      "requestId": "req_76027cf57b6b22f017dc32e5106f0b0e"
+      "requestId": "req_304924987727c1541fcf58adc775245d"
     },
     "limits": [
       "The lamp is virtual. Nothing physical was switched.",
@@ -46,7 +46,7 @@
         "note": "The application was refused once, permanently, with no retries.",
         "observed": true,
         "runIds": [
-          "01MAEAEBFDH0PMGNZD2EJ1AC0M"
+          "01MAFBNSS5EASP6WVQZ6DMKM85"
         ]
       },
       {
@@ -110,39 +110,39 @@
         "runIds": []
       }
     ],
-    "requestId": "req_76027cf57b6b22f017dc32e5106f0b0e",
+    "requestId": "req_304924987727c1541fcf58adc775245d",
     "runs": [
       {
         "functionId": "process-case",
         "nativeStatus": "FAILED",
-        "runId": "01MAEAEBFDH0PMGNZD2EJ1AC0M"
+        "runId": "01MAFBNSS5EASP6WVQZ6DMKM85"
       }
     ],
     "scope": {
-      "lampId": "lamp_f5be4473ea0d2640",
-      "sessionRef": "a1e9f575975cd268"
+      "lampId": "lamp_fc196406d97a86b3",
+      "sessionRef": "6274e0097bb9b0b4"
     },
     "status": "REJECTED",
     "statusReason": "The reason box is empty. Form DI-1 cannot be processed.",
     "timestamps": {
-      "filedAt": 1797924531571,
-      "finishedAt": 1797924531971
+      "filedAt": 1797959378491,
+      "finishedAt": 1797959379140
     },
     "traceManifest": [
       {
         "attempt": 0,
         "functionId": "process-case",
-        "observedAt": 1797924532070,
-        "runId": "01MAEAEBFDH0PMGNZD2EJ1AC0M",
-        "seq": 1011,
+        "observedAt": 1797959379272,
+        "runId": "01MAFBNSS5EASP6WVQZ6DMKM85",
+        "seq": 1910,
         "status": "failed",
         "stepId": "record-application"
       }
     ],
     "version": "permit.receipt.v1"
   },
-  "digest": "dd7ed6ccbac462c721ce9c5ca41779f96163b8059daba04090ca91eb0349f3ef",
-  "signature": "3314b7eba2fb44b4a661582e31ebce47d9824b6c8e115257b4d49baf12a8021247dec4c766fce429822ffd3f9721ae32518941dae3707078b118e06987e7a707",
+  "digest": "ac55c9939d1b93350cc07a76aa8aae0a88495b335eaed8a86a1b8620db529cbe",
+  "signature": "03ac9d9aca8eb56f6dd6fb42b9eaab0d1c2a8fbf7bdff5e2c401e3b6485d261d52f808a0c1e7ea86ef73ce17a9e126f9c09774f1fa713c2a565f02c9e0669d07",
   "algorithm": "Ed25519",
   "keyId": "42f256dcedcacbd0"
 }

@@ -1,50 +1,44 @@
 {
   "departments": [
     {
-      "dept": "clerk",
-      "outcome": "PASSED",
-      "evidence": "Countersigned at 2026-12-22T07:31:14.686Z.",
-      "runId": "01MAEAJQWVJDF2FE908XGEBQ50",
-      "createdAt": 1797924675709,
-      "batchId": "01MAEAJVPZ3GTR5NAPQ7EWFQ0T"
-    },
-    {
       "dept": "paper",
       "outcome": "PASSED",
       "evidence": "6 word(s), 30 of 200 characters used.",
-      "runId": "01MAEAJQWVGZ9X0NVZJKQZ7XPF",
-      "createdAt": 1797924676269,
-      "batchId": "01MAEAJVPZ3GTR5NAPQ7EWFQ0T"
+      "runId": "01MAFBTGM0J0FDTQYGB92437J8",
+      "createdAt": 1797959536037,
+      "batchId": "01MAFBTQ3G04RMKG8PZNSZJ553"
+    },
+    {
+      "dept": "clerk",
+      "outcome": "PASSED",
+      "evidence": "Countersigned at 2026-12-22T17:12:11.907Z.",
+      "runId": "01MAFBTGM0XS3WSWMMJG2QGEF0",
+      "createdAt": 1797959536041,
+      "batchId": "01MAFBTQ3G04RMKG8PZNSZJ553"
+    },
+    {
+      "dept": "seal",
+      "outcome": "PASSED",
+      "evidence": "Form seal 16df5427c556… matches the filed hash.",
+      "runId": "01MAFBTGM0ZBT4077H6RZZ7V8E",
+      "createdAt": 1797959536074,
+      "batchId": "01MAFBTQ3G04RMKG8PZNSZJ553"
     },
     {
       "dept": "energy",
       "outcome": "PASSED",
       "evidence": "Lamp is ON at version 1; the form expects version 1.",
-      "runId": "01MAEAJQWV7FQNQ1V21FBN6Q3A",
-      "createdAt": 1797924677829,
-      "batchId": "01MAEAJXTANJQ4H1Q7FM2VSVP8"
-    },
-    {
-      "dept": "seal",
-      "outcome": "PASSED",
-      "evidence": "Form seal 7f92f89a5568… matches the filed hash.",
-      "runId": "01MAEAJQWVPMC4J2QTFK9FBNQW",
-      "createdAt": 1797924677921,
-      "batchId": "01MAEAJVPZ3GTR5NAPQ7EWFQ0T"
+      "runId": "01MAFBTGM0RDX17NF33Z04PWYT",
+      "createdAt": 1797959536721,
+      "batchId": "01MAFBTQ3G04RMKG8PZNSZJ553"
     }
   ],
   "batches": [
     {
-      "id": "01MAEAJVPZ3GTR5NAPQ7EWFQ0T",
+      "id": "01MAFBTQ3G04RMKG8PZNSZJ553",
       "eventCount": 5,
       "newRows": 5,
-      "createdAt": 1797924679980
-    },
-    {
-      "id": "01MAEAJXTANJQ4H1Q7FM2VSVP8",
-      "eventCount": 3,
-      "newRows": 3,
-      "createdAt": 1797924681712
+      "createdAt": 1797959539957
     }
   ]
 }

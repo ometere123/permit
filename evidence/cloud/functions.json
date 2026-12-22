@@ -1,0 +1,299 @@
+{
+  "revision": "0991fff1de07d0ab1c9937ee437ccec6222b1c88",
+  "capturedAt": "2026-12-22T17:18:42.207Z",
+  "data": [
+    {
+      "app": {
+        "id": "permit"
+      },
+      "configuration": {
+        "concurrency": [
+          {
+            "limit": {
+              "isPlanLimit": true,
+              "value": 5
+            },
+            "scope": "ACCOUNT"
+          }
+        ],
+        "debounce": {
+          "key": "event.data.draftId",
+          "period": "2s"
+        },
+        "retries": {
+          "isDefault": true,
+          "value": 4
+        }
+      },
+      "id": "preview-clerk",
+      "name": "Preview clerk",
+      "slug": "preview-clerk",
+      "triggers": [
+        {
+          "type": "EVENT",
+          "value": "permit/draft.edited"
+        }
+      ]
+    },
+    {
+      "app": {
+        "id": "permit"
+      },
+      "configuration": {
+        "concurrency": [
+          {
+            "limit": {
+              "isPlanLimit": true,
+              "value": 5
+            },
+            "scope": "ACCOUNT"
+          }
+        ],
+        "retries": {
+          "isDefault": false,
+          "value": 3
+        }
+      },
+      "id": "department-office",
+      "name": "Department office",
+      "slug": "department-office",
+      "triggers": [
+        {
+          "type": "EVENT",
+          "value": "permit/department.requested"
+        }
+      ]
+    },
+    {
+      "app": {
+        "id": "permit"
+      },
+      "configuration": {
+        "concurrency": [
+          {
+            "limit": {
+              "isPlanLimit": true,
+              "value": 5
+            },
+            "scope": "ACCOUNT"
+          }
+        ],
+        "eventsBatch": {
+          "maxSize": 5,
+          "timeout": "3s"
+        },
+        "retries": {
+          "isDefault": false,
+          "value": 3
+        }
+      },
+      "id": "stamp-ledger",
+      "name": "Stamp ledger",
+      "slug": "stamp-ledger",
+      "triggers": [
+        {
+          "type": "EVENT",
+          "value": "permit/attestation.stamped"
+        }
+      ]
+    },
+    {
+      "app": {
+        "id": "permit"
+      },
+      "configuration": {
+        "concurrency": [
+          {
+            "key": "event.data.lampId",
+            "limit": {
+              "isPlanLimit": false,
+              "value": 1
+            },
+            "scope": "FUNCTION"
+          }
+        ],
+        "retries": {
+          "isDefault": false,
+          "value": 3
+        }
+      },
+      "id": "pull-lever",
+      "name": "Lever Room",
+      "slug": "pull-lever"
+    },
+    {
+      "app": {
+        "id": "permit"
+      },
+      "configuration": {
+        "concurrency": [
+          {
+            "limit": {
+              "isPlanLimit": true,
+              "value": 5
+            },
+            "scope": "ACCOUNT"
+          }
+        ],
+        "retries": {
+          "isDefault": true,
+          "value": 4
+        }
+      },
+      "id": "notice-bench",
+      "name": "Notice test bench",
+      "slug": "notice-bench",
+      "triggers": [
+        {
+          "type": "EVENT",
+          "value": "permit/notice.bench"
+        }
+      ]
+    },
+    {
+      "app": {
+        "id": "permit"
+      },
+      "configuration": {
+        "concurrency": [
+          {
+            "limit": {
+              "isPlanLimit": false,
+              "value": 1
+            },
+            "scope": "FUNCTION"
+          }
+        ],
+        "retries": {
+          "isDefault": false,
+          "value": 3
+        }
+      },
+      "id": "records-clerk",
+      "name": "Records Office",
+      "slug": "records-clerk",
+      "triggers": [
+        {
+          "if": "event.data.function_id == 'permit-process-case'",
+          "type": "EVENT",
+          "value": "inngest/function.finished"
+        },
+        {
+          "if": "event.data.function_id == 'permit-process-case'",
+          "type": "EVENT",
+          "value": "inngest/function.cancelled"
+        }
+      ]
+    },
+    {
+      "app": {
+        "id": "permit"
+      },
+      "configuration": {
+        "cancellations": [
+          {
+            "condition": "event.data.requestId == async.data.requestId",
+            "event": "permit/case.cancelled"
+          }
+        ],
+        "concurrency": [
+          {
+            "limit": {
+              "isPlanLimit": true,
+              "value": 5
+            },
+            "scope": "ACCOUNT"
+          }
+        ],
+        "rateLimit": {
+          "key": "event.data.requestId",
+          "limit": 1,
+          "period": "24h0m0s"
+        },
+        "retries": {
+          "isDefault": false,
+          "value": 3
+        }
+      },
+      "id": "process-case",
+      "name": "process-case",
+      "slug": "process-case",
+      "triggers": [
+        {
+          "type": "EVENT",
+          "value": "permit/case.requested"
+        }
+      ]
+    },
+    {
+      "app": {
+        "id": "permit"
+      },
+      "configuration": {
+        "concurrency": [
+          {
+            "limit": {
+              "isPlanLimit": true,
+              "value": 5
+            },
+            "scope": "ACCOUNT"
+          }
+        ],
+        "retries": {
+          "isDefault": false,
+          "value": 1
+        }
+      },
+      "id": "process-case-failure",
+      "name": "process-case (failure)",
+      "slug": "process-case-failure",
+      "triggers": [
+        {
+          "if": "event.data.function_id == 'permit-process-case'",
+          "type": "EVENT",
+          "value": "inngest/function.failed"
+        }
+      ]
+    },
+    {
+      "app": {
+        "id": "permit"
+      },
+      "configuration": {
+        "concurrency": [
+          {
+            "limit": {
+              "isPlanLimit": false,
+              "value": 1
+            },
+            "scope": "FUNCTION"
+          }
+        ],
+        "priority": "event.data.priority == 'urgent' ? 600 : 0",
+        "retries": {
+          "isDefault": false,
+          "value": 2
+        },
+        "throttle": {
+          "limit": 1,
+          "period": "3s"
+        }
+      },
+      "id": "photonic-audit",
+      "name": "Department of Photonic Audits",
+      "slug": "photonic-audit",
+      "triggers": [
+        {
+          "type": "EVENT",
+          "value": "permit/audit.drill"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "fetchedAt": "2026-12-22T17:18:42.186309416Z"
+  },
+  "page": {
+    "limit": 20
+  }
+}

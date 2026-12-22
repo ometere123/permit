@@ -1,22 +1,22 @@
 [
   {
-    "runId": "01MAEAEZAKYJ7MA8B5NKYX1RJR",
+    "runId": "01MAFBPK2GZD3CMAZQG66K1YMY",
     "functionId": "process-case",
     "status": "COMPLETED",
-    "queuedAt": "2026-12-22T07:29:12.019Z",
-    "startedAt": "2026-12-22T07:29:12.103Z",
-    "endedAt": "2026-12-22T07:29:34.594Z",
-    "capturedAt": 1797924634343,
+    "queuedAt": "2026-12-22T17:10:04.624Z",
+    "startedAt": "2026-12-22T17:10:05.049Z",
+    "endedAt": "2026-12-22T17:10:29.037Z",
+    "capturedAt": 1797959488718,
     "spanCount": 8
   },
   {
-    "runId": "01MAEAF0509ECMNZ2AFXE8EVSV",
+    "runId": "01MAFBPMX42RJ52DAPCTEXDVSK",
     "functionId": "photonic-audit",
     "status": "COMPLETED",
-    "queuedAt": "2026-12-22T07:29:12.864Z",
-    "startedAt": "2026-12-22T07:29:12.956Z",
-    "endedAt": "2026-12-22T07:29:13.926Z",
-    "capturedAt": 1797924638513,
+    "queuedAt": "2026-12-22T17:10:06.500Z",
+    "startedAt": "2026-12-22T17:10:06.659Z",
+    "endedAt": "2026-12-22T17:10:07.694Z",
+    "capturedAt": 1797959492897,
     "spanCount": 1
   }
 ]

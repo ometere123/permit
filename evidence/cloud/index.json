@@ -1,14 +1,14 @@
 {
   "target": "https://permit-illumination.vercel.app",
-  "revision": "5ce4908261973f81cb94ab0458ca2db211cc8c63",
+  "revision": "0991fff1de07d0ab1c9937ee437ccec6222b1c88",
   "connection": "connected",
   "receiptKeyId": "42f256dcedcacbd0",
-  "capturedAt": "2026-12-22T07:39:36.070Z",
+  "capturedAt": "2026-12-22T17:18:30.825Z",
   "cases": [
     {
       "scenario": "success",
       "title": "An ordinary bedtime, fully authorised",
-      "requestId": "req_769e307ae9a8f8cb4c0d9d3624271c5f",
+      "requestId": "req_e618245fa180007fbe7ba7f0754ed84b",
       "status": "COMPLETED",
       "lamp": "OFF",
       "nativeRuns": 8,
@@ -25,14 +25,14 @@
         "batching",
         "agent-evals"
       ],
-      "receiptDigest": "317f82529ff26a21f94765acc90027b9e0eaf35ee42750f8d02c89554edb18f1",
+      "receiptDigest": "eb8b5d9c22b5d3787674991f761f0bcf927b167ce1575ffec3350bc50ae1083f",
       "receiptValid": true,
       "folder": "cases/01-success"
     },
     {
       "scenario": "retry",
       "title": "The stamp press jams once, and the case completes anyway",
-      "requestId": "req_254a901801c02de5e425271524939523",
+      "requestId": "req_815881a74784086eae5b49ea65b22e82",
       "status": "COMPLETED",
       "lamp": "OFF",
       "nativeRuns": 8,
@@ -49,14 +49,14 @@
         "batching",
         "agent-evals"
       ],
-      "receiptDigest": "3c425014c07679f75b7ae2bfc2c16c89a4b28152e9e3455a050760770cfd6f23",
+      "receiptDigest": "6a74b67f5bdf29004d3ef31351155c8186ac2d41f9c7a37c179270cfa00a3494",
       "receiptValid": true,
       "folder": "cases/02-native-retry"
     },
     {
       "scenario": "invalid",
       "title": "A form that should never have been filed",
-      "requestId": "req_76027cf57b6b22f017dc32e5106f0b0e",
+      "requestId": "req_304924987727c1541fcf58adc775245d",
       "status": "REJECTED",
       "lamp": "ON",
       "nativeRuns": 1,
@@ -64,14 +64,14 @@
       "primitivesObserved": [
         "fail-fast"
       ],
-      "receiptDigest": "dd7ed6ccbac462c721ce9c5ca41779f96163b8059daba04090ca91eb0349f3ef",
+      "receiptDigest": "ac55c9939d1b93350cc07a76aa8aae0a88495b335eaed8a86a1b8620db529cbe",
       "receiptValid": true,
       "folder": "cases/03-permanent-rejection"
     },
     {
       "scenario": "expiry",
       "title": "Nobody countersigned in time",
-      "requestId": "req_867fc8e0e34613bb247df2a0ec4e46c0",
+      "requestId": "req_0c2e83a6342d989a2f7da0e942261a2c",
       "status": "EXPIRED",
       "lamp": "ON",
       "nativeRuns": 2,
@@ -82,14 +82,14 @@
         "throttling",
         "priority"
       ],
-      "receiptDigest": "26bb39be7c832b55a4b384e72c3810efdf4195e89c2625455be090b877e834f6",
+      "receiptDigest": "144a4880318d05de5a49b3fccc211eb1eeb4e4b001819e31c5e84e083bbd89c6",
       "receiptValid": true,
       "folder": "cases/04-approval-expired"
     },
     {
       "scenario": "cancel",
       "title": "Withdrawn during the cooling-off",
-      "requestId": "req_60564a2672acf7870c7a8fba3dc07285",
+      "requestId": "req_90b70b50437f17d249d818d610e02389",
       "status": "CANCELED",
       "lamp": "ON",
       "nativeRuns": 7,
@@ -104,14 +104,14 @@
         "priority",
         "batching"
       ],
-      "receiptDigest": "e407777452fe52e46c7b5015db241325946f0449645f4bb4f51faa191c3911a6",
+      "receiptDigest": "f53517f1bdd9bf52bdc082512d65d7443718e0912c92baf127a3ecc3a197e9bb",
       "receiptValid": true,
       "folder": "cases/05-cancelled"
     },
     {
       "scenario": "duplicate",
       "title": "Filed once, delivered three times",
-      "requestId": "req_6ebf65381fdefa3d89020b1609265373",
+      "requestId": "req_0b490e5bf9601fdd1c527d0d7385e955",
       "status": "COMPLETED",
       "lamp": "OFF",
       "nativeRuns": 8,
@@ -128,41 +128,17 @@
         "batching",
         "agent-evals"
       ],
-      "receiptDigest": "445d97cf4ae27a00fe27b4af8811ff5d53871ea06a6cb2e6beff39a8888a1c1b",
+      "receiptDigest": "ba6f25bfd006c4d2294fafe22a4a77ba7a3ad13edc0c705a8e9db3c12e07cd5b",
       "receiptValid": true,
       "folder": "cases/06-duplicate-events"
     },
     {
       "scenario": "compete",
       "title": "Two applications, one lamp: the first",
-      "requestId": "req_ef99631d3a852bcf4d96132d891fd9d9",
-      "status": "SUPERSEDED",
-      "lamp": "OFF",
-      "nativeRuns": 9,
-      "spans": 39,
-      "primitivesObserved": [
-        "durable-steps",
-        "invoke",
-        "wait-for-event",
-        "sleep-and-cancel",
-        "concurrency-keys",
-        "throttling",
-        "fan-out",
-        "priority",
-        "batching",
-        "agent-evals"
-      ],
-      "receiptDigest": "98286932ff604aab21305256ddf2303e19b358d87ddcc49c5426f64cb0a4e658",
-      "receiptValid": true,
-      "folder": "cases/07-competing-requests-1"
-    },
-    {
-      "scenario": "compete",
-      "title": "Two applications, one lamp: the second",
-      "requestId": "req_66a22f40be3babbed96f6e0fb25fbd69",
+      "requestId": "req_b8f6c71783fcb90f336247c444c7f991",
       "status": "COMPLETED",
       "lamp": "OFF",
-      "nativeRuns": 7,
+      "nativeRuns": 8,
       "spans": 35,
       "primitivesObserved": [
         "durable-steps",
@@ -176,14 +152,38 @@
         "batching",
         "agent-evals"
       ],
-      "receiptDigest": "36773a1df139b898b03f444ab709bb587baa1dbfc0f73c4e2c07a51b4d471755",
+      "receiptDigest": "074262b14f8e036a70ce9bc1292dcd01a61668f17fc839846b4929aac4939fd2",
+      "receiptValid": true,
+      "folder": "cases/07-competing-requests-1"
+    },
+    {
+      "scenario": "compete",
+      "title": "Two applications, one lamp: the second",
+      "requestId": "req_590beceeb97fed6d6e33224fb1e93f1f",
+      "status": "SUPERSEDED",
+      "lamp": "OFF",
+      "nativeRuns": 8,
+      "spans": 37,
+      "primitivesObserved": [
+        "durable-steps",
+        "invoke",
+        "wait-for-event",
+        "sleep-and-cancel",
+        "concurrency-keys",
+        "throttling",
+        "fan-out",
+        "priority",
+        "batching",
+        "agent-evals"
+      ],
+      "receiptDigest": "8600b96748a98f3f553d556876b38b127b71ef6fce03c966b02cf0af5750913a",
       "receiptValid": true,
       "folder": "cases/07-competing-requests-2"
     },
     {
       "scenario": "lost-department",
       "title": "A department misplaces its homework",
-      "requestId": "req_1701e2c092b66bf1e3d6c2718777bc51",
+      "requestId": "req_1b0546746095e157ef5076d05e20fcab",
       "status": "COMPLETED",
       "lamp": "OFF",
       "nativeRuns": 10,
@@ -200,14 +200,14 @@
         "batching",
         "agent-evals"
       ],
-      "receiptDigest": "5fedbe9e37f934abe934b6a6362e51fee407526fe3488229d7dbfac154241c39",
+      "receiptDigest": "591efcfe919b339aecfa2591989a5cba1dcdfec32827cb07fe002ebd01f6b654",
       "receiptValid": true,
       "folder": "cases/08-department-recalled"
     },
     {
       "scenario": "absent-department",
       "title": "A department never turns up",
-      "requestId": "req_8b0a04c7cf42e1a1b27f24a2821290ca",
+      "requestId": "req_2e9de98ab3a4c6e8d924e10a283f230a",
       "status": "BLOCKED",
       "lamp": "ON",
       "nativeRuns": 8,
@@ -221,7 +221,7 @@
         "priority",
         "batching"
       ],
-      "receiptDigest": "edac47f2b2af9e36424249801827a6b4a97f2cc27a289abff4569c0af7b8f095",
+      "receiptDigest": "f84962c03bd08bd37f194eaeee7edcc78f2c92c7cecc9792930136e0fe414c08",
       "receiptValid": true,
       "folder": "cases/09-department-absent"
     }

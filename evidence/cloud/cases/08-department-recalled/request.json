@@ -1,19 +1,19 @@
 {
-  "id": "req_1701e2c092b66bf1e3d6c2718777bc51",
-  "caseNumber": "DI-77BC51",
+  "id": "req_1b0546746095e157ef5076d05e20fcab",
+  "caseNumber": "DI-20FCAB",
   "reason": "I would like to sleep, please.",
   "priority": "routine",
   "fixtures": [
     "lost-department"
   ],
-  "formHash": "a06f0bc46de9dd6b9ef04f9b1468cb79432623695b2d3925892fca03ff11a11a",
+  "formHash": "0b8d1e58088a4dcab8560c915833aa1783f2f6e9984a10bc12f5a336f7f01f51",
   "draft": {
-    "id": "drf_8526a5b214eb70e8",
+    "id": "drf_b4e112faac8db350",
     "revision": 1,
     "preview": "skipped"
   },
   "lamp": {
-    "id": "lamp_8ffbeb17c90a2efe",
+    "id": "lamp_ae910bb4f0134458",
     "expectedVersion": 1
   }
 }

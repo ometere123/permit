@@ -1,19 +1,19 @@
 {
-  "id": "req_ef99631d3a852bcf4d96132d891fd9d9",
-  "caseNumber": "DI-1FD9D9",
+  "id": "req_b8f6c71783fcb90f336247c444c7f991",
+  "caseNumber": "DI-C7F991",
   "reason": "I would like to sleep, please.",
   "priority": "routine",
   "fixtures": [
     "slow-lever"
   ],
-  "formHash": "7f92f89a55687b8909f58b2db542553ec104afb03113719df619698c8d7509f4",
+  "formHash": "16df5427c5562ac64aa9aa769f63b5074b94abaf8e4a37c6ba3e6eca048e1255",
   "draft": {
-    "id": "drf_e4ba7a6a09ea4307",
+    "id": "drf_c9f1d11bdd8648ce",
     "revision": 1,
     "preview": "skipped"
   },
   "lamp": {
-    "id": "lamp_d6900cde98309f2b",
+    "id": "lamp_a576056c768715e1",
     "expectedVersion": 1
   }
 }

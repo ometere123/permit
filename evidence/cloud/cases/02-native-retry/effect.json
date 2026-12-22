@@ -1,17 +1,17 @@
 {
   "lamp": {
-    "id": "lamp_0a9fd5a661e216f1",
+    "id": "lamp_9993e56c41be5b95",
     "state": "OFF",
     "version": 2
   },
   "effect": {
-    "requestId": "req_254a901801c02de5e425271524939523",
-    "lampId": "lamp_0a9fd5a661e216f1",
+    "requestId": "req_815881a74784086eae5b49ea65b22e82",
+    "lampId": "lamp_9993e56c41be5b95",
     "beforeVersion": 1,
     "afterVersion": 2,
     "resultingState": "OFF",
-    "committedAt": 1797924453807,
-    "runId": "01MAEABY8338D2KWNSH2FDF893"
+    "committedAt": 1797959298387,
+    "runId": "01MAFBKA43DJE28WHY9EVSYTD7"
   },
   "status": "COMPLETED",
   "statusReason": "The lamp is off."

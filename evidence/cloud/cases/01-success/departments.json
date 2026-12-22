@@ -1,44 +1,44 @@
 {
   "departments": [
     {
+      "dept": "clerk",
+      "outcome": "PASSED",
+      "evidence": "Countersigned at 2026-12-22T17:05:49.274Z.",
+      "runId": "01MAFBETV3VZDH5X30T4KD4WNE",
+      "createdAt": 1797959150731,
+      "batchId": "01MAFBEYYWQR0TBTFGER598MEE"
+    },
+    {
       "dept": "paper",
       "outcome": "PASSED",
       "evidence": "6 word(s), 30 of 200 characters used.",
-      "runId": "01MAEA7NANQWF3FSG63QZTG62D",
-      "createdAt": 1797924312799,
-      "batchId": "01MAEA7SAN11AMRNQTFVHE6ZTZ"
-    },
-    {
-      "dept": "clerk",
-      "outcome": "PASSED",
-      "evidence": "Countersigned at 2026-12-22T07:25:11.565Z.",
-      "runId": "01MAEA7NANSWG7F88AN1XCWT0Q",
-      "createdAt": 1797924313048,
-      "batchId": "01MAEA7SAN11AMRNQTFVHE6ZTZ"
-    },
-    {
-      "dept": "seal",
-      "outcome": "PASSED",
-      "evidence": "Form seal ae955f9d2eb2… matches the filed hash.",
-      "runId": "01MAEA7NANYNP3CSH4N2QASNGV",
-      "createdAt": 1797924313519,
-      "batchId": "01MAEA7SAN11AMRNQTFVHE6ZTZ"
+      "runId": "01MAFBETV3TH4503RW5M0HEQZN",
+      "createdAt": 1797959150801,
+      "batchId": "01MAFBEYYWQR0TBTFGER598MEE"
     },
     {
       "dept": "energy",
       "outcome": "PASSED",
       "evidence": "Lamp is ON at version 1; the form expects version 1.",
-      "runId": "01MAEA7NANK8C4RPSFGYK85WCJ",
-      "createdAt": 1797924313541,
-      "batchId": "01MAEA7SAN11AMRNQTFVHE6ZTZ"
+      "runId": "01MAFBETV3E9QXKRD81MBS0RYE",
+      "createdAt": 1797959151646,
+      "batchId": "01MAFBEYYWQR0TBTFGER598MEE"
+    },
+    {
+      "dept": "seal",
+      "outcome": "PASSED",
+      "evidence": "Form seal 79370eaf3130… matches the filed hash.",
+      "runId": "01MAFBETV3PWAWM0F9S315R5C6",
+      "createdAt": 1797959152050,
+      "batchId": "01MAFBEYYWQR0TBTFGER598MEE"
     }
   ],
   "batches": [
     {
-      "id": "01MAEA7SAN11AMRNQTFVHE6ZTZ",
+      "id": "01MAFBEYYWQR0TBTFGER598MEE",
       "eventCount": 4,
       "newRows": 4,
-      "createdAt": 1797924316736
+      "createdAt": 1797959155098
     }
   ]
 }

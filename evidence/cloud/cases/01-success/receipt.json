@@ -1,75 +1,75 @@
 {
   "receipt": {
     "approval": {
-      "approvedAt": 1797924311565
+      "approvedAt": 1797959149274
     },
     "batches": [
       {
-        "createdAt": 1797924316736,
+        "createdAt": 1797959155098,
         "eventCount": 4,
-        "id": "01MAEA7SAN11AMRNQTFVHE6ZTZ",
+        "id": "01MAFBEYYWQR0TBTFGER598MEE",
         "newRows": 4
       }
     ],
     "cancellation": {
       "cancelledAt": null
     },
-    "caseNumber": "DI-271C5F",
+    "caseNumber": "DI-4ED84B",
     "departments": [
       {
-        "batchId": "01MAEA7SAN11AMRNQTFVHE6ZTZ",
-        "createdAt": 1797924312799,
+        "batchId": "01MAFBEYYWQR0TBTFGER598MEE",
+        "createdAt": 1797959150731,
+        "dept": "clerk",
+        "evidence": "Countersigned at 2026-12-22T17:05:49.274Z.",
+        "outcome": "PASSED",
+        "runId": "01MAFBETV3VZDH5X30T4KD4WNE"
+      },
+      {
+        "batchId": "01MAFBEYYWQR0TBTFGER598MEE",
+        "createdAt": 1797959150801,
         "dept": "paper",
         "evidence": "6 word(s), 30 of 200 characters used.",
         "outcome": "PASSED",
-        "runId": "01MAEA7NANQWF3FSG63QZTG62D"
+        "runId": "01MAFBETV3TH4503RW5M0HEQZN"
       },
       {
-        "batchId": "01MAEA7SAN11AMRNQTFVHE6ZTZ",
-        "createdAt": 1797924313048,
-        "dept": "clerk",
-        "evidence": "Countersigned at 2026-12-22T07:25:11.565Z.",
-        "outcome": "PASSED",
-        "runId": "01MAEA7NANSWG7F88AN1XCWT0Q"
-      },
-      {
-        "batchId": "01MAEA7SAN11AMRNQTFVHE6ZTZ",
-        "createdAt": 1797924313519,
-        "dept": "seal",
-        "evidence": "Form seal ae955f9d2eb2… matches the filed hash.",
-        "outcome": "PASSED",
-        "runId": "01MAEA7NANYNP3CSH4N2QASNGV"
-      },
-      {
-        "batchId": "01MAEA7SAN11AMRNQTFVHE6ZTZ",
-        "createdAt": 1797924313541,
+        "batchId": "01MAFBEYYWQR0TBTFGER598MEE",
+        "createdAt": 1797959151646,
         "dept": "energy",
         "evidence": "Lamp is ON at version 1; the form expects version 1.",
         "outcome": "PASSED",
-        "runId": "01MAEA7NANK8C4RPSFGYK85WCJ"
+        "runId": "01MAFBETV3E9QXKRD81MBS0RYE"
+      },
+      {
+        "batchId": "01MAFBEYYWQR0TBTFGER598MEE",
+        "createdAt": 1797959152050,
+        "dept": "seal",
+        "evidence": "Form seal 79370eaf3130… matches the filed hash.",
+        "outcome": "PASSED",
+        "runId": "01MAFBETV3PWAWM0F9S315R5C6"
       }
     ],
     "effect": {
       "afterVersion": 2,
       "beforeVersion": 1,
-      "committedAt": 1797924339923,
-      "lampId": "lamp_3a087d2d498050fb",
-      "requestId": "req_769e307ae9a8f8cb4c0d9d3624271c5f",
+      "committedAt": 1797959179486,
+      "lampId": "lamp_1d9e6bb35ea229d5",
+      "requestId": "req_e618245fa180007fbe7ba7f0754ed84b",
       "resultingState": "OFF",
-      "runId": "01MAEA8EY2CWQC72X3Y1CAXVMK"
+      "runId": "01MAFBFNXGMC0J8AT964E60M8Z"
     },
     "effectCount": 1,
     "fixtures": [],
     "form": {
       "action": "switch-off",
-      "draftId": "drf_d7a86d965ec2da5b",
+      "draftId": "drf_f3cd6360682f98e9",
       "draftRevision": 1,
       "expectedVersion": 1,
-      "hash": "ae955f9d2eb28a7fcaa6e24232fdaa59d84a846e56c6d0c537efaf0a2f26d7c8",
-      "lampId": "lamp_3a087d2d498050fb",
+      "hash": "79370eaf3130c7bdbad07e9274801051dff5f264170bc941032f22b51cc121c5",
+      "lampId": "lamp_1d9e6bb35ea229d5",
       "priority": "routine",
       "reason": "I would like to sleep, please.",
-      "requestId": "req_769e307ae9a8f8cb4c0d9d3624271c5f"
+      "requestId": "req_e618245fa180007fbe7ba7f0754ed84b"
     },
     "limits": [
       "The lamp is virtual. Nothing physical was switched.",
@@ -83,8 +83,8 @@
         "experimentName": "notice-style",
         "variant": "gazette"
       },
-      "runId": "01MAEA7GPTRCFMT1S7B801PYWX",
-      "text": "THE ILLUMINATION GAZETTE. Be it known that, under file DI-271C5F, the lamp is currently ON and a petition to switch it OFF has been received. Stated reason: “I would like to sleep, please.” Countersigned by the applicant.",
+      "runId": "01MAFBEN4S1R3SHK4V9MSADVT4",
+      "text": "THE ILLUMINATION GAZETTE. Be it known that, under file DI-4ED84B, the lamp is currently ON and a petition to switch it OFF has been received. Stated reason: “I would like to sleep, please.” Countersigned by the applicant.",
       "variant": "gazette",
       "verdict": {
         "accuracy": 1,
@@ -126,7 +126,7 @@
         "note": "Each stamp ran as its own saved step.",
         "observed": true,
         "runIds": [
-          "01MAEA7GPTRCFMT1S7B801PYWX"
+          "01MAFBEN4S1R3SHK4V9MSADVT4"
         ]
       },
       {
@@ -140,7 +140,7 @@
         "note": "The case called the Photonic Audit as a separate function and waited.",
         "observed": true,
         "runIds": [
-          "01MAEA7HXCJQF52T9077FBZB9S"
+          "01MAFBEQ0Z7G99XDMES0SPW5JW"
         ]
       },
       {
@@ -148,7 +148,7 @@
         "note": "The case paused until this applicant's countersignature arrived.",
         "observed": true,
         "runIds": [
-          "01MAEA7GPTRCFMT1S7B801PYWX"
+          "01MAFBEN4S1R3SHK4V9MSADVT4"
         ]
       },
       {
@@ -156,7 +156,7 @@
         "note": "The case slept through its cooling-off period. It could have been withdrawn.",
         "observed": true,
         "runIds": [
-          "01MAEA7GPTRCFMT1S7B801PYWX"
+          "01MAFBEN4S1R3SHK4V9MSADVT4"
         ]
       },
       {
@@ -164,7 +164,7 @@
         "note": "The lever function runs one case at a time per lamp.",
         "observed": true,
         "runIds": [
-          "01MAEA8EY2CWQC72X3Y1CAXVMK"
+          "01MAFBFNXGMC0J8AT964E60M8Z"
         ]
       },
       {
@@ -172,7 +172,7 @@
         "note": "The audit started through a throttle that spaces starts.",
         "observed": true,
         "runIds": [
-          "01MAEA7HXCJQF52T9077FBZB9S"
+          "01MAFBEQ0Z7G99XDMES0SPW5JW"
         ]
       },
       {
@@ -186,10 +186,10 @@
         "note": "One event per department started separate runs.",
         "observed": true,
         "runIds": [
-          "01MAEA7NANQWF3FSG63QZTG62D",
-          "01MAEA7NANSWG7F88AN1XCWT0Q",
-          "01MAEA7NANYNP3CSH4N2QASNGV",
-          "01MAEA7NANK8C4RPSFGYK85WCJ"
+          "01MAFBETV3VZDH5X30T4KD4WNE",
+          "01MAFBETV3TH4503RW5M0HEQZN",
+          "01MAFBETV3E9QXKRD81MBS0RYE",
+          "01MAFBETV3PWAWM0F9S315R5C6"
         ]
       },
       {
@@ -197,7 +197,7 @@
         "note": "Queued with the routine priority factor. Order only shows when files are waiting.",
         "observed": true,
         "runIds": [
-          "01MAEA7HXCJQF52T9077FBZB9S"
+          "01MAFBEQ0Z7G99XDMES0SPW5JW"
         ]
       },
       {
@@ -205,7 +205,7 @@
         "note": "Department stamps were written to the ledger in 1 batch(es).",
         "observed": true,
         "runIds": [
-          "01MAEA7SAN11AMRNQTFVHE6ZTZ"
+          "01MAFBEYYWQR0TBTFGER598MEE"
         ]
       },
       {
@@ -213,213 +213,213 @@
         "note": "A notice writer was chosen by experiment and its output scored.",
         "observed": true,
         "runIds": [
-          "01MAEA7GPTRCFMT1S7B801PYWX"
+          "01MAFBEN4S1R3SHK4V9MSADVT4"
         ]
       }
     ],
-    "requestId": "req_769e307ae9a8f8cb4c0d9d3624271c5f",
+    "requestId": "req_e618245fa180007fbe7ba7f0754ed84b",
     "runs": [
       {
         "functionId": "process-case",
         "nativeStatus": "COMPLETED",
-        "runId": "01MAEA7GPTRCFMT1S7B801PYWX"
+        "runId": "01MAFBEN4S1R3SHK4V9MSADVT4"
       },
       {
         "functionId": "photonic-audit",
         "nativeStatus": "COMPLETED",
-        "runId": "01MAEA7HXCJQF52T9077FBZB9S"
+        "runId": "01MAFBEQ0Z7G99XDMES0SPW5JW"
       },
       {
         "functionId": "department-office",
         "nativeStatus": "COMPLETED",
-        "runId": "01MAEA7NANQWF3FSG63QZTG62D"
+        "runId": "01MAFBETV3VZDH5X30T4KD4WNE"
       },
       {
         "functionId": "department-office",
         "nativeStatus": "COMPLETED",
-        "runId": "01MAEA7NANSWG7F88AN1XCWT0Q"
+        "runId": "01MAFBETV3TH4503RW5M0HEQZN"
       },
       {
         "functionId": "department-office",
         "nativeStatus": "COMPLETED",
-        "runId": "01MAEA7NANYNP3CSH4N2QASNGV"
+        "runId": "01MAFBETV3E9QXKRD81MBS0RYE"
       },
       {
         "functionId": "department-office",
         "nativeStatus": "COMPLETED",
-        "runId": "01MAEA7NANK8C4RPSFGYK85WCJ"
+        "runId": "01MAFBETV3PWAWM0F9S315R5C6"
       },
       {
         "functionId": "stamp-ledger",
         "nativeStatus": "COMPLETED",
-        "runId": "01MAEA7SAN11AMRNQTFVHE6ZTZ"
+        "runId": "01MAFBEYYWQR0TBTFGER598MEE"
       },
       {
         "functionId": "pull-lever",
         "nativeStatus": "COMPLETED",
-        "runId": "01MAEA8EY2CWQC72X3Y1CAXVMK"
+        "runId": "01MAFBFNXGMC0J8AT964E60M8Z"
       }
     ],
     "scope": {
-      "lampId": "lamp_3a087d2d498050fb",
-      "sessionRef": "5adad4e24f3ce800"
+      "lampId": "lamp_1d9e6bb35ea229d5",
+      "sessionRef": "c7b86eb02fb19ff4"
     },
     "status": "COMPLETED",
     "statusReason": "The lamp is off.",
     "timestamps": {
-      "filedAt": 1797924307548,
-      "finishedAt": 1797924339923
+      "filedAt": 1797959144373,
+      "finishedAt": 1797959179486
     },
     "traceManifest": [
       {
         "attempt": 0,
         "functionId": "process-case",
-        "observedAt": 1797924308187,
-        "runId": "01MAEA7GPTRCFMT1S7B801PYWX",
-        "seq": 978,
+        "observedAt": 1797959145341,
+        "runId": "01MAFBEN4S1R3SHK4V9MSADVT4",
+        "seq": 1877,
         "status": "ok",
         "stepId": "record-application"
       },
       {
         "attempt": 0,
         "functionId": "process-case",
-        "observedAt": 1797924308497,
-        "runId": "01MAEA7GPTRCFMT1S7B801PYWX",
-        "seq": 979,
+        "observedAt": 1797959145874,
+        "runId": "01MAFBEN4S1R3SHK4V9MSADVT4",
+        "seq": 1878,
         "status": "ok",
         "stepId": "stamp-case-file"
       },
       {
         "attempt": 0,
         "functionId": "process-case",
-        "observedAt": 1797924308751,
-        "runId": "01MAEA7GPTRCFMT1S7B801PYWX",
-        "seq": 980,
+        "observedAt": 1797959146332,
+        "runId": "01MAFBEN4S1R3SHK4V9MSADVT4",
+        "seq": 1879,
         "status": "ok",
         "stepId": "press-stamp-ledger"
       },
       {
         "attempt": 0,
         "functionId": "photonic-audit",
-        "observedAt": 1797924310581,
-        "runId": "01MAEA7HXCJQF52T9077FBZB9S",
-        "seq": 981,
+        "observedAt": 1797959147533,
+        "runId": "01MAFBEQ0Z7G99XDMES0SPW5JW",
+        "seq": 1880,
         "status": "ok",
         "stepId": "measure-the-glow"
       },
       {
         "attempt": 0,
         "functionId": "process-case",
-        "observedAt": 1797924311043,
-        "runId": "01MAEA7GPTRCFMT1S7B801PYWX",
-        "seq": 982,
+        "observedAt": 1797959148050,
+        "runId": "01MAFBEN4S1R3SHK4V9MSADVT4",
+        "seq": 1881,
         "status": "ok",
         "stepId": "open-countersignature-window"
       },
       {
         "attempt": 0,
         "functionId": "process-case",
-        "observedAt": 1797924312018,
-        "runId": "01MAEA7GPTRCFMT1S7B801PYWX",
-        "seq": 983,
+        "observedAt": 1797959149879,
+        "runId": "01MAFBEN4S1R3SHK4V9MSADVT4",
+        "seq": 1882,
         "status": "ok",
         "stepId": "accept-countersignature"
       },
       {
         "attempt": 0,
         "functionId": "process-case",
-        "observedAt": 1797924312215,
-        "runId": "01MAEA7GPTRCFMT1S7B801PYWX",
-        "seq": 984,
+        "observedAt": 1797959150199,
+        "runId": "01MAFBEN4S1R3SHK4V9MSADVT4",
+        "seq": 1883,
         "status": "ok",
         "stepId": "convene-departments"
       },
       {
         "attempt": 0,
         "functionId": "department-office",
-        "observedAt": 1797924312845,
-        "runId": "01MAEA7NANQWF3FSG63QZTG62D",
-        "seq": 985,
-        "status": "ok",
-        "stepId": "attest-paper"
-      },
-      {
-        "attempt": 0,
-        "functionId": "department-office",
-        "observedAt": 1797924313109,
-        "runId": "01MAEA7NANSWG7F88AN1XCWT0Q",
-        "seq": 986,
+        "observedAt": 1797959150813,
+        "runId": "01MAFBETV3VZDH5X30T4KD4WNE",
+        "seq": 1884,
         "status": "ok",
         "stepId": "attest-clerk"
       },
       {
         "attempt": 0,
         "functionId": "department-office",
-        "observedAt": 1797924313583,
-        "runId": "01MAEA7NANYNP3CSH4N2QASNGV",
-        "seq": 987,
+        "observedAt": 1797959150892,
+        "runId": "01MAFBETV3TH4503RW5M0HEQZN",
+        "seq": 1885,
         "status": "ok",
-        "stepId": "attest-seal"
+        "stepId": "attest-paper"
       },
       {
         "attempt": 0,
         "functionId": "department-office",
-        "observedAt": 1797924313601,
-        "runId": "01MAEA7NANK8C4RPSFGYK85WCJ",
-        "seq": 988,
+        "observedAt": 1797959151716,
+        "runId": "01MAFBETV3E9QXKRD81MBS0RYE",
+        "seq": 1886,
         "status": "ok",
         "stepId": "attest-energy"
       },
       {
         "attempt": 0,
+        "functionId": "department-office",
+        "observedAt": 1797959152326,
+        "runId": "01MAFBETV3PWAWM0F9S315R5C6",
+        "seq": 1887,
+        "status": "ok",
+        "stepId": "attest-seal"
+      },
+      {
+        "attempt": 0,
         "functionId": "stamp-ledger",
-        "observedAt": 1797924316824,
-        "runId": "01MAEA7SAN11AMRNQTFVHE6ZTZ",
-        "seq": 989,
+        "observedAt": 1797959155489,
+        "runId": "01MAFBEYYWQR0TBTFGER598MEE",
+        "seq": 1888,
         "status": "ok",
         "stepId": "write-ledger-batch"
       },
       {
         "attempt": 0,
         "functionId": "process-case",
-        "observedAt": 1797924317410,
-        "runId": "01MAEA7GPTRCFMT1S7B801PYWX",
-        "seq": 990,
+        "observedAt": 1797959157294,
+        "runId": "01MAFBEN4S1R3SHK4V9MSADVT4",
+        "seq": 1889,
         "status": "ok",
         "stepId": "begin-cooling-off"
       },
       {
         "attempt": 0,
         "functionId": "process-case",
-        "observedAt": 1797924337731,
-        "runId": "01MAEA7GPTRCFMT1S7B801PYWX",
-        "seq": 991,
+        "observedAt": 1797959177057,
+        "runId": "01MAFBEN4S1R3SHK4V9MSADVT4",
+        "seq": 1890,
         "status": "ok",
         "stepId": "after-cooling-off"
       },
       {
         "attempt": 0,
         "functionId": "process-case",
-        "observedAt": 1797924338302,
-        "runId": "01MAEA7GPTRCFMT1S7B801PYWX",
-        "seq": 992,
+        "observedAt": 1797959177853,
+        "runId": "01MAFBEN4S1R3SHK4V9MSADVT4",
+        "seq": 1891,
         "status": "ok",
         "stepId": "record-notice"
       },
       {
         "attempt": 0,
         "functionId": "pull-lever",
-        "observedAt": 1797924340010,
-        "runId": "01MAEA8EY2CWQC72X3Y1CAXVMK",
-        "seq": 993,
+        "observedAt": 1797959179635,
+        "runId": "01MAFBFNXGMC0J8AT964E60M8Z",
+        "seq": 1892,
         "status": "ok",
         "stepId": "throw-the-lever"
       }
     ],
     "version": "permit.receipt.v1"
   },
-  "digest": "317f82529ff26a21f94765acc90027b9e0eaf35ee42750f8d02c89554edb18f1",
-  "signature": "c831a05ace69c58d1867673189ec27b6329a13fa238fec67e9550ca9bf4cd76048dd9bf7e474eb727bc32a67892299de03ef6aef938f288130a34e762623570a",
+  "digest": "eb8b5d9c22b5d3787674991f761f0bcf927b167ce1575ffec3350bc50ae1083f",
+  "signature": "da143f7c0f2d7130844179206ca2af85a3ddd28961ee8dd949a2c6a7e6dc78e5061b5869856c2807df4675187ae48409b668154b03d91ef7e26aefedc83da301",
   "algorithm": "Ed25519",
   "keyId": "42f256dcedcacbd0"
 }
