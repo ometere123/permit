@@ -1,0 +1,39 @@
+{
+  "key": "event.data.lampId",
+  "limit": 1,
+  "sameLamp": true,
+  "secondQueuedBeforeFirstFinished": true,
+  "secondWaitedMs": 4363,
+  "pullsOverlapped": false,
+  "effects": 1,
+  "pulls": [
+    {
+      "case": "cases/07-competing-requests-2",
+      "lamp": "lamp_6933ea502caf1da0",
+      "runId": "01MAE2TEJWX9ED2ZH3QVANDZY6",
+      "queuedAt": "2026-12-22T05:15:39.484Z",
+      "leverStartedAt": "2026-12-22T05:15:39.591Z",
+      "leverEndedAt": "2026-12-22T05:15:43.765Z",
+      "outcome": "COMPLETED",
+      "effect": {
+        "requestId": "req_5b67b698f0be595cdf3f2a669b3957b3",
+        "lampId": "lamp_6933ea502caf1da0",
+        "beforeVersion": 1,
+        "afterVersion": 2,
+        "resultingState": "OFF",
+        "committedAt": 1797916543705,
+        "runId": "01MAE2TEJWX9ED2ZH3QVANDZY6"
+      }
+    },
+    {
+      "case": "cases/07-competing-requests-1",
+      "lamp": "lamp_6933ea502caf1da0",
+      "runId": "01MAE2TERZYN6M4DWBH91PPHJA",
+      "queuedAt": "2026-12-22T05:15:39.679Z",
+      "leverStartedAt": "2026-12-22T05:15:44.042Z",
+      "leverEndedAt": "2026-12-22T05:15:48.357Z",
+      "outcome": "SUPERSEDED",
+      "effect": null
+    }
+  ]
+}

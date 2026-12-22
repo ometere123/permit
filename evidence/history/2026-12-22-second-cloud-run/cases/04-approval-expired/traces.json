@@ -1,0 +1,79 @@
+[
+  {
+    "runId": "01MAE2NPR864TTYHBCHKJTM4SF",
+    "functionId": "process-case",
+    "status": "COMPLETED",
+    "spans": [
+      {
+        "name": "record-application",
+        "type": "RUN",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T05:13:04.140Z",
+        "endedAt": "2026-12-22T05:13:04.312Z"
+      },
+      {
+        "name": "stamp-case-file",
+        "type": "RUN",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T05:13:04.401Z",
+        "endedAt": "2026-12-22T05:13:04.614Z"
+      },
+      {
+        "name": "press-stamp-ledger",
+        "type": "RUN",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T05:13:04.681Z",
+        "endedAt": "2026-12-22T05:13:04.820Z"
+      },
+      {
+        "name": "call-photonic-audit",
+        "type": "INVOKE",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T05:13:04.899Z",
+        "endedAt": "2026-12-22T05:13:06.001Z"
+      },
+      {
+        "name": "open-countersignature-window",
+        "type": "RUN",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T05:13:06.194Z",
+        "endedAt": "2026-12-22T05:13:06.311Z"
+      },
+      {
+        "name": "await-countersignature-0",
+        "type": "WAIT_FOR_EVENT",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T05:13:06.383Z",
+        "endedAt": "2026-12-22T05:13:26.388Z"
+      },
+      {
+        "name": "check-countersignature-0",
+        "type": "RUN",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T05:13:26.443Z",
+        "endedAt": "2026-12-22T05:13:26.490Z"
+      },
+      {
+        "name": "expire-application",
+        "type": "RUN",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T05:13:26.561Z",
+        "endedAt": "2026-12-22T05:13:26.685Z"
+      }
+    ]
+  },
+  {
+    "runId": "01MAE2NQMYTPR5X0JV0PHQ4R7A",
+    "functionId": "photonic-audit",
+    "status": "COMPLETED",
+    "spans": [
+      {
+        "name": "measure-the-glow",
+        "type": "RUN",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T05:13:05.057Z",
+        "endedAt": "2026-12-22T05:13:05.893Z"
+      }
+    ]
+  }
+]

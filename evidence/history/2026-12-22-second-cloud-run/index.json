@@ -1,0 +1,229 @@
+{
+  "target": "https://permit-illumination.vercel.app",
+  "revision": "efab56af7b13d648d44a1dd475a68e740d2c09c6",
+  "connection": "connected",
+  "receiptKeyId": "42f256dcedcacbd0",
+  "capturedAt": "2026-12-22T06:43:49.148Z",
+  "cases": [
+    {
+      "scenario": "success",
+      "title": "An ordinary bedtime, fully authorised",
+      "requestId": "req_1a21a3b97216a2c9f4262925b7a12f6a",
+      "status": "COMPLETED",
+      "lamp": "OFF",
+      "nativeRuns": 8,
+      "spans": 35,
+      "primitivesObserved": [
+        "durable-steps",
+        "invoke",
+        "wait-for-event",
+        "sleep-and-cancel",
+        "concurrency-keys",
+        "throttling",
+        "fan-out",
+        "priority",
+        "batching",
+        "agent-evals"
+      ],
+      "receiptDigest": "ff849142ee80d9d1e41b2e91f6c4e0e6432cec3a1e2c334de81b5c36e5d502b1",
+      "receiptValid": true,
+      "folder": "cases/01-success"
+    },
+    {
+      "scenario": "retry",
+      "title": "The stamp press jams once, and the case completes anyway",
+      "requestId": "req_b8d8528d703eee1746ef551d6ca3beaa",
+      "status": "COMPLETED",
+      "lamp": "OFF",
+      "nativeRuns": 8,
+      "spans": 39,
+      "primitivesObserved": [
+        "durable-steps",
+        "invoke",
+        "wait-for-event",
+        "sleep-and-cancel",
+        "concurrency-keys",
+        "throttling",
+        "fan-out",
+        "priority",
+        "batching",
+        "agent-evals"
+      ],
+      "receiptDigest": "2a95a247db833e318014450222a998495923ad5c47a32ed73255c4a9439a4cd7",
+      "receiptValid": true,
+      "folder": "cases/02-native-retry"
+    },
+    {
+      "scenario": "invalid",
+      "title": "A form that should never have been filed",
+      "requestId": "req_6e7ec591f208d5b54270559e1ca568af",
+      "status": "REJECTED",
+      "lamp": "ON",
+      "nativeRuns": 1,
+      "spans": 3,
+      "primitivesObserved": [
+        "fail-fast"
+      ],
+      "receiptDigest": "8476a9c02768bf15640b8743f1b283970c8fc3a76b8380a13000a7c6102023d6",
+      "receiptValid": true,
+      "folder": "cases/03-permanent-rejection"
+    },
+    {
+      "scenario": "expiry",
+      "title": "Nobody countersigned in time",
+      "requestId": "req_0e09317a2d717fdaa7c21444e5e28a11",
+      "status": "EXPIRED",
+      "lamp": "ON",
+      "nativeRuns": 2,
+      "spans": 9,
+      "primitivesObserved": [
+        "durable-steps",
+        "invoke",
+        "throttling",
+        "priority"
+      ],
+      "receiptDigest": "ce56835597c5aee6255bc4421dab70538af1b1d689d3cad4232393d866b3a60c",
+      "receiptValid": true,
+      "folder": "cases/04-approval-expired"
+    },
+    {
+      "scenario": "cancel",
+      "title": "Withdrawn during the cooling-off",
+      "requestId": "req_437e04b523cba7d5da8c63c75242b16d",
+      "status": "CANCELED",
+      "lamp": "ON",
+      "nativeRuns": 7,
+      "spans": 26,
+      "primitivesObserved": [
+        "durable-steps",
+        "invoke",
+        "wait-for-event",
+        "sleep-and-cancel",
+        "throttling",
+        "fan-out",
+        "priority",
+        "batching"
+      ],
+      "receiptDigest": "566b1dca8cfc3e14cd8365430588db0e0054ddea09d59c10b91ff112948dce73",
+      "receiptValid": true,
+      "folder": "cases/05-cancelled"
+    },
+    {
+      "scenario": "duplicate",
+      "title": "Filed once, delivered three times",
+      "requestId": "req_986dc915541854a0715e34a82ba22a0a",
+      "status": "COMPLETED",
+      "lamp": "OFF",
+      "nativeRuns": 8,
+      "spans": 35,
+      "primitivesObserved": [
+        "durable-steps",
+        "invoke",
+        "wait-for-event",
+        "sleep-and-cancel",
+        "concurrency-keys",
+        "throttling",
+        "fan-out",
+        "priority",
+        "batching",
+        "agent-evals"
+      ],
+      "receiptDigest": "429599df865732c4f3a42ad5c4e440a82a6ea62bd84aba9d43363df01158203e",
+      "receiptValid": true,
+      "folder": "cases/06-duplicate-events"
+    },
+    {
+      "scenario": "compete",
+      "title": "Two applications, one lamp: the first",
+      "requestId": "req_c907d24dc85e83398da9c57c6abdfbf2",
+      "status": "SUPERSEDED",
+      "lamp": "OFF",
+      "nativeRuns": 8,
+      "spans": 37,
+      "primitivesObserved": [
+        "durable-steps",
+        "invoke",
+        "wait-for-event",
+        "sleep-and-cancel",
+        "concurrency-keys",
+        "throttling",
+        "fan-out",
+        "priority",
+        "batching",
+        "agent-evals"
+      ],
+      "receiptDigest": "3f35a110a673775c753c603e1f3e0bd106a82d990e632cb897a97c0672779fdc",
+      "receiptValid": true,
+      "folder": "cases/07-competing-requests-1"
+    },
+    {
+      "scenario": "compete",
+      "title": "Two applications, one lamp: the second",
+      "requestId": "req_5b67b698f0be595cdf3f2a669b3957b3",
+      "status": "COMPLETED",
+      "lamp": "OFF",
+      "nativeRuns": 8,
+      "spans": 37,
+      "primitivesObserved": [
+        "durable-steps",
+        "invoke",
+        "wait-for-event",
+        "sleep-and-cancel",
+        "concurrency-keys",
+        "throttling",
+        "fan-out",
+        "priority",
+        "batching",
+        "agent-evals"
+      ],
+      "receiptDigest": "fbe0a465ebbc4503d311cbf2f6add7da5744cfdde91b58dab009e2ad52e0a262",
+      "receiptValid": true,
+      "folder": "cases/07-competing-requests-2"
+    },
+    {
+      "scenario": "lost-department",
+      "title": "A department misplaces its homework",
+      "requestId": "req_d9da14d3dd2c4a366ba8604cd4a5f75c",
+      "status": "COMPLETED",
+      "lamp": "OFF",
+      "nativeRuns": 10,
+      "spans": 44,
+      "primitivesObserved": [
+        "durable-steps",
+        "invoke",
+        "wait-for-event",
+        "sleep-and-cancel",
+        "concurrency-keys",
+        "throttling",
+        "fan-out",
+        "priority",
+        "batching",
+        "agent-evals"
+      ],
+      "receiptDigest": "4ae62bd1e600eb22c910bf29290e203f7a667cb5b8728b61ac4e464f439ca4a7",
+      "receiptValid": true,
+      "folder": "cases/08-department-recalled"
+    },
+    {
+      "scenario": "absent-department",
+      "title": "A department never turns up",
+      "requestId": "req_a9cdad5ba8c4384055a84f420f392e47",
+      "status": "BLOCKED",
+      "lamp": "ON",
+      "nativeRuns": 8,
+      "spans": 35,
+      "primitivesObserved": [
+        "durable-steps",
+        "invoke",
+        "wait-for-event",
+        "throttling",
+        "fan-out",
+        "priority",
+        "batching"
+      ],
+      "receiptDigest": "d03307c8804c37a31c918529a4034361d13f07f95ae4d3abf8bc7b9ae59e36f3",
+      "receiptValid": true,
+      "folder": "cases/09-department-absent"
+    }
+  ]
+}

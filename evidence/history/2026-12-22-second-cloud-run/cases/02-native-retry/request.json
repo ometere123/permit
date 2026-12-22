@@ -1,0 +1,19 @@
+{
+  "id": "req_b8d8528d703eee1746ef551d6ca3beaa",
+  "caseNumber": "DI-A3BEAA",
+  "reason": "I would like to sleep, please.",
+  "priority": "routine",
+  "fixtures": [
+    "stamp-outage"
+  ],
+  "formHash": "7acb91ff3d95869e8e80fc14e21da7603ec0ed1a4dd7a56d21c8ab4d668f9578",
+  "draft": {
+    "id": "drf_682fa2ab2e364b85",
+    "revision": 1,
+    "preview": "skipped"
+  },
+  "lamp": {
+    "id": "lamp_6e0d050f7e2b8d0a",
+    "expectedVersion": 1
+  }
+}

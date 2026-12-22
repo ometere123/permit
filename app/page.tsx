@@ -8,7 +8,7 @@ export default function Landing() {
     <div className="landing">
       <section className="landing-words">
         <h1>
-          To switch off this light,
+          To switch off this light,{" "}
           <br />
           you will need a <em>permit.</em>
         </h1>

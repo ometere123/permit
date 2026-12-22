@@ -1,6 +1,6 @@
 [
   {
-    "runId": "01MAE2QRFKE01W1GKTC0WVM784",
+    "runId": "01MAEAH0NNHZ6ABKWE268F8YG8",
     "functionId": "process-case",
     "status": "COMPLETED",
     "spans": [
@@ -8,167 +8,167 @@
         "name": "record-application",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:11.512Z",
-        "endedAt": "2026-12-22T05:14:11.702Z"
+        "startedAt": "2026-12-22T07:30:19.363Z",
+        "endedAt": "2026-12-22T07:30:19.561Z"
       },
       {
         "name": "stamp-case-file",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:11.767Z",
-        "endedAt": "2026-12-22T05:14:11.939Z"
+        "startedAt": "2026-12-22T07:30:19.631Z",
+        "endedAt": "2026-12-22T07:30:19.818Z"
       },
       {
         "name": "press-stamp-ledger",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:12.008Z",
-        "endedAt": "2026-12-22T05:14:12.171Z"
+        "startedAt": "2026-12-22T07:30:20.008Z",
+        "endedAt": "2026-12-22T07:30:20.153Z"
       },
       {
         "name": "call-photonic-audit",
         "type": "INVOKE",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:12.247Z",
-        "endedAt": "2026-12-22T05:14:13.330Z"
+        "startedAt": "2026-12-22T07:30:20.229Z",
+        "endedAt": "2026-12-22T07:30:21.428Z"
       },
       {
         "name": "open-countersignature-window",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:13.449Z",
-        "endedAt": "2026-12-22T05:14:13.595Z"
+        "startedAt": "2026-12-22T07:30:21.596Z",
+        "endedAt": "2026-12-22T07:30:21.716Z"
       },
       {
         "name": "await-countersignature-0",
         "type": "WAIT_FOR_EVENT",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:13.670Z",
-        "endedAt": "2026-12-22T05:14:19.989Z"
+        "startedAt": "2026-12-22T07:30:21.811Z",
+        "endedAt": "2026-12-22T07:30:28.798Z"
       },
       {
         "name": "check-countersignature-0",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:20.070Z",
-        "endedAt": "2026-12-22T05:14:20.158Z"
+        "startedAt": "2026-12-22T07:30:29.065Z",
+        "endedAt": "2026-12-22T07:30:29.142Z"
       },
       {
         "name": "accept-countersignature",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:20.236Z",
-        "endedAt": "2026-12-22T05:14:20.302Z"
+        "startedAt": "2026-12-22T07:30:29.229Z",
+        "endedAt": "2026-12-22T07:30:29.290Z"
       },
       {
         "name": "convene-departments",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:20.366Z",
-        "endedAt": "2026-12-22T05:14:20.556Z"
+        "startedAt": "2026-12-22T07:30:29.363Z",
+        "endedAt": "2026-12-22T07:30:29.522Z"
       },
       {
         "name": "fan-out-departments",
         "type": "step.sendEvent",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:20.630Z",
-        "endedAt": "2026-12-22T05:14:20.720Z"
+        "startedAt": "2026-12-22T07:30:29.589Z",
+        "endedAt": "2026-12-22T07:30:29.700Z"
       },
       {
         "name": "tally-attestations-0",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:20.789Z",
-        "endedAt": "2026-12-22T05:14:20.853Z"
+        "startedAt": "2026-12-22T07:30:29.772Z",
+        "endedAt": "2026-12-22T07:30:29.839Z"
       },
       {
         "name": "await-stamp-ledger-0",
         "type": "WAIT_FOR_EVENT",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:20.930Z",
-        "endedAt": "2026-12-22T05:14:25.113Z"
+        "startedAt": "2026-12-22T07:30:29.914Z",
+        "endedAt": "2026-12-22T07:30:34.111Z"
       },
       {
         "name": "tally-attestations-1",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:25.212Z",
-        "endedAt": "2026-12-22T05:14:25.373Z"
+        "startedAt": "2026-12-22T07:30:34.214Z",
+        "endedAt": "2026-12-22T07:30:34.294Z"
       },
       {
         "name": "begin-cooling-off",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:25.473Z",
-        "endedAt": "2026-12-22T05:14:25.736Z"
+        "startedAt": "2026-12-22T07:30:34.375Z",
+        "endedAt": "2026-12-22T07:30:34.612Z"
       },
       {
         "name": "ceremonial-cooling-off",
         "type": "SLEEP",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:25.808Z",
-        "endedAt": "2026-12-22T05:14:45.808Z"
+        "startedAt": "2026-12-22T07:30:34.689Z",
+        "endedAt": "2026-12-22T07:30:54.689Z"
       },
       {
         "name": "after-cooling-off",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:45.855Z",
-        "endedAt": "2026-12-22T05:14:46.021Z"
+        "startedAt": "2026-12-22T07:30:54.737Z",
+        "endedAt": "2026-12-22T07:30:54.920Z"
       },
       {
         "name": "gather-the-facts",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:46.103Z",
-        "endedAt": "2026-12-22T05:14:46.175Z"
+        "startedAt": "2026-12-22T07:30:55.008Z",
+        "endedAt": "2026-12-22T07:30:55.079Z"
       },
       {
         "name": "notice-style",
         "type": "group.experiment",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:46.246Z",
-        "endedAt": "2026-12-22T05:14:46.247Z"
+        "startedAt": "2026-12-22T07:30:55.156Z",
+        "endedAt": "2026-12-22T07:30:55.167Z"
       },
       {
         "name": "write-notice-gazette",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:46.314Z",
-        "endedAt": "2026-12-22T05:14:46.315Z"
+        "startedAt": "2026-12-22T07:30:55.238Z",
+        "endedAt": "2026-12-22T07:30:55.239Z"
       },
       {
         "name": "record-notice",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:46.384Z",
-        "endedAt": "2026-12-22T05:14:46.529Z"
+        "startedAt": "2026-12-22T07:30:55.307Z",
+        "endedAt": "2026-12-22T07:30:55.426Z"
       },
       {
         "name": "score-notice-accuracy",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:46.594Z",
-        "endedAt": "2026-12-22T05:14:46.595Z"
+        "startedAt": "2026-12-22T07:30:55.496Z",
+        "endedAt": "2026-12-22T07:30:55.497Z"
       },
       {
         "name": "credit-variant",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:46.664Z",
-        "endedAt": "2026-12-22T05:14:46.665Z"
+        "startedAt": "2026-12-22T07:30:55.566Z",
+        "endedAt": "2026-12-22T07:30:55.567Z"
       },
       {
         "name": "call-lever-room",
         "type": "INVOKE",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:46.737Z",
-        "endedAt": "2026-12-22T05:14:48.218Z"
+        "startedAt": "2026-12-22T07:30:55.642Z",
+        "endedAt": "2026-12-22T07:30:57.070Z"
       }
     ]
   },
   {
-    "runId": "01MAE2QSDB4AAFF0TM9DGEBB09",
+    "runId": "01MAEAH1Z158TWYY2HTWQQB7G0",
     "functionId": "photonic-audit",
     "status": "COMPLETED",
     "spans": [
@@ -176,34 +176,13 @@
         "name": "measure-the-glow",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:12.386Z",
-        "endedAt": "2026-12-22T05:14:13.227Z"
+        "startedAt": "2026-12-22T07:30:20.466Z",
+        "endedAt": "2026-12-22T07:30:21.329Z"
       }
     ]
   },
   {
-    "runId": "01MAE2R1N46BVXYXEZCWPR95JZ",
-    "functionId": "department-office",
-    "status": "COMPLETED",
-    "spans": [
-      {
-        "name": "attest-paper",
-        "type": "RUN",
-        "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:20.841Z",
-        "endedAt": "2026-12-22T05:14:21.068Z"
-      },
-      {
-        "name": "send-stamp-to-ledger",
-        "type": "step.sendEvent",
-        "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:21.140Z",
-        "endedAt": "2026-12-22T05:14:21.231Z"
-      }
-    ]
-  },
-  {
-    "runId": "01MAE2R1N4AXWZFYZ1STMATN9K",
+    "runId": "01MAEAHB5R6F6JWYPV4HFCAK8S",
     "functionId": "department-office",
     "status": "COMPLETED",
     "spans": [
@@ -211,20 +190,20 @@
         "name": "attest-seal",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:20.855Z",
-        "endedAt": "2026-12-22T05:14:21.021Z"
+        "startedAt": "2026-12-22T07:30:30.277Z",
+        "endedAt": "2026-12-22T07:30:30.446Z"
       },
       {
         "name": "send-stamp-to-ledger",
         "type": "step.sendEvent",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:21.117Z",
-        "endedAt": "2026-12-22T05:14:21.208Z"
+        "startedAt": "2026-12-22T07:30:30.518Z",
+        "endedAt": "2026-12-22T07:30:30.609Z"
       }
     ]
   },
   {
-    "runId": "01MAE2R1N4BVYV6HM8DZV1EH8Q",
+    "runId": "01MAEAHB5R7CE0D53ZJE51X943",
     "functionId": "department-office",
     "status": "COMPLETED",
     "spans": [
@@ -232,20 +211,41 @@
         "name": "attest-clerk",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:20.864Z",
-        "endedAt": "2026-12-22T05:14:21.138Z"
+        "startedAt": "2026-12-22T07:30:29.899Z",
+        "endedAt": "2026-12-22T07:30:30.118Z"
       },
       {
         "name": "send-stamp-to-ledger",
         "type": "step.sendEvent",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:21.227Z",
-        "endedAt": "2026-12-22T05:14:21.304Z"
+        "startedAt": "2026-12-22T07:30:30.224Z",
+        "endedAt": "2026-12-22T07:30:30.325Z"
       }
     ]
   },
   {
-    "runId": "01MAE2R1N4MAFDD8XDG7MRQ0EH",
+    "runId": "01MAEAHB5RSPXFZ1JX754TMDXD",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "spans": [
+      {
+        "name": "attest-paper",
+        "type": "RUN",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T07:30:29.858Z",
+        "endedAt": "2026-12-22T07:30:30.064Z"
+      },
+      {
+        "name": "send-stamp-to-ledger",
+        "type": "step.sendEvent",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T07:30:31.670Z",
+        "endedAt": "2026-12-22T07:30:31.711Z"
+      }
+    ]
+  },
+  {
+    "runId": "01MAEAHB5RYZX61S4KBDQM0539",
     "functionId": "department-office",
     "status": "COMPLETED",
     "spans": [
@@ -253,20 +253,20 @@
         "name": "attest-energy",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:21.391Z",
-        "endedAt": "2026-12-22T05:14:21.577Z"
+        "startedAt": "2026-12-22T07:30:29.838Z",
+        "endedAt": "2026-12-22T07:30:30.001Z"
       },
       {
         "name": "send-stamp-to-ledger",
         "type": "step.sendEvent",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:21.647Z",
-        "endedAt": "2026-12-22T05:14:21.701Z"
+        "startedAt": "2026-12-22T07:30:30.076Z",
+        "endedAt": "2026-12-22T07:30:30.145Z"
       }
     ]
   },
   {
-    "runId": "01MAE2R5HZNJTJN6DB4FGFCEXP",
+    "runId": "01MAEAHF1BRH6HSAQ3CRZEJP70",
     "functionId": "stamp-ledger",
     "status": "COMPLETED",
     "spans": [
@@ -274,20 +274,20 @@
         "name": "write-ledger-batch",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:24.823Z",
-        "endedAt": "2026-12-22T05:14:24.960Z"
+        "startedAt": "2026-12-22T07:30:33.817Z",
+        "endedAt": "2026-12-22T07:30:33.954Z"
       },
       {
         "name": "announce-reconciled",
         "type": "step.sendEvent",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:25.023Z",
-        "endedAt": "2026-12-22T05:14:25.104Z"
+        "startedAt": "2026-12-22T07:30:34.042Z",
+        "endedAt": "2026-12-22T07:30:34.103Z"
       }
     ]
   },
   {
-    "runId": "01MAE2RV39YAEQW7Z2S375QK6J",
+    "runId": "01MAEAJ4HK4XYBZBS5WT51HZ9H",
     "functionId": "pull-lever",
     "status": "COMPLETED",
     "spans": [
@@ -295,8 +295,8 @@
         "name": "throw-the-lever",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:14:46.925Z",
-        "endedAt": "2026-12-22T05:14:48.115Z"
+        "startedAt": "2026-12-22T07:30:55.786Z",
+        "endedAt": "2026-12-22T07:30:56.962Z"
       }
     ]
   }

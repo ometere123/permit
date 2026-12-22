@@ -1,36 +1,36 @@
 {
   "departments": [
     {
-      "dept": "clerk",
-      "outcome": "PASSED",
-      "evidence": "Countersigned at 2026-12-22T05:18:13.281Z.",
-      "runId": "01MAE2Z5GZWWGP0DA3WV3SCMGT",
-      "createdAt": 1797916694221,
-      "batchId": "01MAE2Z9AX4G2RFXF4XEJHJG0Z"
-    },
-    {
       "dept": "seal",
       "outcome": "PASSED",
-      "evidence": "Form seal 508961b3be8e… matches the filed hash.",
-      "runId": "01MAE2Z5GZSAQM17YA0R16HRHW",
-      "createdAt": 1797916694308,
-      "batchId": "01MAE2Z9AX4G2RFXF4XEJHJG0Z"
+      "evidence": "Form seal a34824df3337… matches the filed hash.",
+      "runId": "01MAEAREJ2N83R0JH90GE3FP8H",
+      "createdAt": 1797924862731,
+      "batchId": "01MAEARJC64FAC2MW035ASKBXJ"
+    },
+    {
+      "dept": "clerk",
+      "outcome": "PASSED",
+      "evidence": "Countersigned at 2026-12-22T07:34:21.702Z.",
+      "runId": "01MAEAREJ2BDTXTEN5TY0V4S1T",
+      "createdAt": 1797924862791,
+      "batchId": "01MAEARJC64FAC2MW035ASKBXJ"
     },
     {
       "dept": "paper",
       "outcome": "PASSED",
       "evidence": "6 word(s), 30 of 200 characters used.",
-      "runId": "01MAE2Z5GZ8ZZ9N4CRD7T3NHA5",
-      "createdAt": 1797916694336,
-      "batchId": "01MAE2Z9AX4G2RFXF4XEJHJG0Z"
+      "runId": "01MAEAREJ2N12C4NAY5VEBS86D",
+      "createdAt": 1797924862819,
+      "batchId": "01MAEARJC64FAC2MW035ASKBXJ"
     }
   ],
   "batches": [
     {
-      "id": "01MAE2Z9AX4G2RFXF4XEJHJG0Z",
+      "id": "01MAEARJC64FAC2MW035ASKBXJ",
       "eventCount": 3,
       "newRows": 3,
-      "createdAt": 1797916698080
+      "createdAt": 1797924866560
     }
   ]
 }

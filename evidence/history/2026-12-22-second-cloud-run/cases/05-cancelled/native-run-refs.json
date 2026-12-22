@@ -1,0 +1,72 @@
+[
+  {
+    "runId": "01MAE2PFMQVJ30HKTABTC58E5B",
+    "functionId": "process-case",
+    "status": "CANCELLED",
+    "queuedAt": "2026-12-22T05:13:29.495Z",
+    "startedAt": "2026-12-22T05:13:29.588Z",
+    "endedAt": "2026-12-22T05:13:38.780Z",
+    "capturedAt": 1797916477405,
+    "spanCount": 15
+  },
+  {
+    "runId": "01MAE2PGNR8272AC3RYZC0KM8M",
+    "functionId": "photonic-audit",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:13:30.552Z",
+    "startedAt": "2026-12-22T05:13:30.624Z",
+    "endedAt": "2026-12-22T05:13:31.606Z",
+    "capturedAt": 1797916481797,
+    "spanCount": 1
+  },
+  {
+    "runId": "01MAE2PK4N1FFF5EM9SJZRDMED",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:13:33.077Z",
+    "startedAt": "2026-12-22T05:13:33.152Z",
+    "endedAt": "2026-12-22T05:13:33.801Z",
+    "capturedAt": 1797916498435,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2PK4N2WSQZVPV7MWZS4KH",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:13:33.077Z",
+    "startedAt": "2026-12-22T05:13:33.150Z",
+    "endedAt": "2026-12-22T05:13:33.541Z",
+    "capturedAt": 1797916486330,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2PK4NJ85XRNWM6JQ60TR7",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:13:33.077Z",
+    "startedAt": "2026-12-22T05:13:33.150Z",
+    "endedAt": "2026-12-22T05:13:33.707Z",
+    "capturedAt": 1797916494191,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2PK4NJBG44TDX5NFSG9VH",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:13:33.077Z",
+    "startedAt": "2026-12-22T05:13:33.154Z",
+    "endedAt": "2026-12-22T05:13:33.677Z",
+    "capturedAt": 1797916490749,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MAE2PPY3XEC6N2EZ5B4YS8CN",
+    "functionId": "stamp-ledger",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T05:13:36.963Z",
+    "startedAt": "2026-12-22T05:13:37.030Z",
+    "endedAt": "2026-12-22T05:13:37.501Z",
+    "capturedAt": 1797916502764,
+    "spanCount": 2
+  }
+]

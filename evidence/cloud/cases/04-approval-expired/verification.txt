@@ -4,6 +4,6 @@ ok   signature            Signed by the Department's published key.
 ok   form-seal            The application matches the hash it was filed under.
 ok   effect-count         0 lamp effect(s) recorded.
 ok   effect-consistency   No switch-off, and the verdict is EXPIRED.
-ok   scope-case           Expected case req_0e09317a2d717fdaa7c21444e5e28a11.
+ok   scope-case           Expected case req_867fc8e0e34613bb247df2a0ec4e46c0.
 
 VALID: Offline checks prove the receipt is unaltered and was signed by this Department's key. They cannot prove that the listed runs happened in Inngest Cloud; compare the run IDs there.

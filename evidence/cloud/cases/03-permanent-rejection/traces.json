@@ -1,6 +1,6 @@
 [
   {
-    "runId": "01MAE2N304RD9VV6KDEJ2CG2H3",
+    "runId": "01MAEAEBFDH0PMGNZD2EJ1AC0M",
     "functionId": "process-case",
     "status": "FAILED",
     "spans": [
@@ -8,22 +8,22 @@
         "name": "record-application",
         "type": "span",
         "status": "FAILED",
-        "startedAt": "2026-12-22T05:12:43.936Z",
-        "endedAt": "2026-12-22T05:12:44.187Z"
+        "startedAt": "2026-12-22T07:28:51.842Z",
+        "endedAt": "2026-12-22T07:28:52.103Z"
       },
       {
         "name": "Finalization",
         "type": "FINALIZATION",
         "status": "FAILED",
-        "startedAt": "2026-12-22T05:12:44.349Z",
-        "endedAt": "2026-12-22T05:12:44.403Z"
+        "startedAt": "2026-12-22T07:28:52.178Z",
+        "endedAt": "2026-12-22T07:28:52.244Z"
       },
       {
         "name": "Attempt 0",
         "type": "span",
         "status": "FAILED",
-        "startedAt": "2026-12-22T05:12:44.349Z",
-        "endedAt": "2026-12-22T05:12:44.403Z"
+        "startedAt": "2026-12-22T07:28:52.178Z",
+        "endedAt": "2026-12-22T07:28:52.244Z"
       }
     ]
   }

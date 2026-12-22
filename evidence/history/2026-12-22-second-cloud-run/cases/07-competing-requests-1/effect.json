@@ -1,0 +1,10 @@
+{
+  "lamp": {
+    "id": "lamp_6933ea502caf1da0",
+    "state": "OFF",
+    "version": 2
+  },
+  "effect": null,
+  "status": "SUPERSEDED",
+  "statusReason": "Another application switched this lamp off first."
+}

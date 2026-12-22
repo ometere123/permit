@@ -1,0 +1,19 @@
+{
+  "id": "req_a9cdad5ba8c4384055a84f420f392e47",
+  "caseNumber": "DI-392E47",
+  "reason": "I would like to sleep, please.",
+  "priority": "routine",
+  "fixtures": [
+    "absent-department"
+  ],
+  "formHash": "508961b3be8e10bb63251fe135b390230a5d7e65b0f59db02cd102e7ee9cbb21",
+  "draft": {
+    "id": "drf_bde495e366448457",
+    "revision": 1,
+    "preview": "skipped"
+  },
+  "lamp": {
+    "id": "lamp_11be9393b9dea807",
+    "expectedVersion": 1
+  }
+}

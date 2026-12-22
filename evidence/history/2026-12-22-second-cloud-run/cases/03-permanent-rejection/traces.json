@@ -1,0 +1,30 @@
+[
+  {
+    "runId": "01MAE2N304RD9VV6KDEJ2CG2H3",
+    "functionId": "process-case",
+    "status": "FAILED",
+    "spans": [
+      {
+        "name": "record-application",
+        "type": "span",
+        "status": "FAILED",
+        "startedAt": "2026-12-22T05:12:43.936Z",
+        "endedAt": "2026-12-22T05:12:44.187Z"
+      },
+      {
+        "name": "Finalization",
+        "type": "FINALIZATION",
+        "status": "FAILED",
+        "startedAt": "2026-12-22T05:12:44.349Z",
+        "endedAt": "2026-12-22T05:12:44.403Z"
+      },
+      {
+        "name": "Attempt 0",
+        "type": "span",
+        "status": "FAILED",
+        "startedAt": "2026-12-22T05:12:44.349Z",
+        "endedAt": "2026-12-22T05:12:44.403Z"
+      }
+    ]
+  }
+]

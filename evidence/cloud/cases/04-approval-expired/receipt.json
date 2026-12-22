@@ -7,7 +7,7 @@
     "cancellation": {
       "cancelledAt": null
     },
-    "caseNumber": "DI-E28A11",
+    "caseNumber": "DI-4E46C0",
     "departments": [],
     "effect": null,
     "effectCount": 0,
@@ -16,14 +16,14 @@
     ],
     "form": {
       "action": "switch-off",
-      "draftId": "drf_96daca97380ece2d",
+      "draftId": "drf_f13c1f0a4565d187",
       "draftRevision": 1,
       "expectedVersion": 1,
-      "hash": "b8baeb4bbe7bb80a6934a196efa28e6d5ff15e4cb54117fa032397403aa451a9",
-      "lampId": "lamp_fde8ff6c90eea9ef",
+      "hash": "59267652927db99c84d989b7e9e684455d714714e830e04ec6a2804d8552cb72",
+      "lampId": "lamp_db390a45a973f83e",
       "priority": "routine",
       "reason": "I would like to sleep, please.",
-      "requestId": "req_0e09317a2d717fdaa7c21444e5e28a11"
+      "requestId": "req_867fc8e0e34613bb247df2a0ec4e46c0"
     },
     "limits": [
       "The lamp is virtual. Nothing physical was switched.",
@@ -40,7 +40,7 @@
         "note": "Each stamp ran as its own saved step.",
         "observed": true,
         "runIds": [
-          "01MAE2NPR864TTYHBCHKJTM4SF"
+          "01MAEAEZAKYJ7MA8B5NKYX1RJR"
         ]
       },
       {
@@ -54,7 +54,7 @@
         "note": "The case called the Photonic Audit as a separate function and waited.",
         "observed": true,
         "runIds": [
-          "01MAE2NQMYTPR5X0JV0PHQ4R7A"
+          "01MAEAF0509ECMNZ2AFXE8EVSV"
         ]
       },
       {
@@ -80,7 +80,7 @@
         "note": "The audit started through a throttle that spaces starts.",
         "observed": true,
         "runIds": [
-          "01MAE2NQMYTPR5X0JV0PHQ4R7A"
+          "01MAEAF0509ECMNZ2AFXE8EVSV"
         ]
       },
       {
@@ -100,7 +100,7 @@
         "note": "Queued with the routine priority factor. Order only shows when files are waiting.",
         "observed": true,
         "runIds": [
-          "01MAE2NQMYTPR5X0JV0PHQ4R7A"
+          "01MAEAF0509ECMNZ2AFXE8EVSV"
         ]
       },
       {
@@ -116,89 +116,89 @@
         "runIds": []
       }
     ],
-    "requestId": "req_0e09317a2d717fdaa7c21444e5e28a11",
+    "requestId": "req_867fc8e0e34613bb247df2a0ec4e46c0",
     "runs": [
       {
         "functionId": "process-case",
         "nativeStatus": "COMPLETED",
-        "runId": "01MAE2NPR864TTYHBCHKJTM4SF"
+        "runId": "01MAEAEZAKYJ7MA8B5NKYX1RJR"
       },
       {
         "functionId": "photonic-audit",
         "nativeStatus": "COMPLETED",
-        "runId": "01MAE2NQMYTPR5X0JV0PHQ4R7A"
+        "runId": "01MAEAF0509ECMNZ2AFXE8EVSV"
       }
     ],
     "scope": {
-      "lampId": "lamp_fde8ff6c90eea9ef",
-      "sessionRef": "f89defaa476556e2"
+      "lampId": "lamp_db390a45a973f83e",
+      "sessionRef": "31b4872c1e434f98"
     },
     "status": "EXPIRED",
     "statusReason": "No countersignature arrived before the window shut.",
     "timestamps": {
-      "filedAt": 1797916383853,
-      "finishedAt": 1797916406572
+      "filedAt": 1797924551889,
+      "finishedAt": 1797924574398
     },
     "traceManifest": [
       {
         "attempt": 0,
         "functionId": "process-case",
-        "observedAt": 1797916384285,
-        "runId": "01MAE2NPR864TTYHBCHKJTM4SF",
-        "seq": 659,
+        "observedAt": 1797924552272,
+        "runId": "01MAEAEZAKYJ7MA8B5NKYX1RJR",
+        "seq": 1018,
         "status": "ok",
         "stepId": "record-application"
       },
       {
         "attempt": 0,
         "functionId": "process-case",
-        "observedAt": 1797916384579,
-        "runId": "01MAE2NPR864TTYHBCHKJTM4SF",
-        "seq": 660,
+        "observedAt": 1797924552543,
+        "runId": "01MAEAEZAKYJ7MA8B5NKYX1RJR",
+        "seq": 1019,
         "status": "ok",
         "stepId": "stamp-case-file"
       },
       {
         "attempt": 0,
         "functionId": "process-case",
-        "observedAt": 1797916384786,
-        "runId": "01MAE2NPR864TTYHBCHKJTM4SF",
-        "seq": 661,
+        "observedAt": 1797924552740,
+        "runId": "01MAEAEZAKYJ7MA8B5NKYX1RJR",
+        "seq": 1020,
         "status": "ok",
         "stepId": "press-stamp-ledger"
       },
       {
         "attempt": 0,
         "functionId": "photonic-audit",
-        "observedAt": 1797916385863,
-        "runId": "01MAE2NQMYTPR5X0JV0PHQ4R7A",
-        "seq": 662,
+        "observedAt": 1797924553822,
+        "runId": "01MAEAF0509ECMNZ2AFXE8EVSV",
+        "seq": 1022,
         "status": "ok",
         "stepId": "measure-the-glow"
       },
       {
         "attempt": 0,
         "functionId": "process-case",
-        "observedAt": 1797916386275,
-        "runId": "01MAE2NPR864TTYHBCHKJTM4SF",
-        "seq": 663,
+        "observedAt": 1797924554122,
+        "runId": "01MAEAEZAKYJ7MA8B5NKYX1RJR",
+        "seq": 1023,
         "status": "ok",
         "stepId": "open-countersignature-window"
       },
       {
         "attempt": 0,
         "functionId": "process-case",
-        "observedAt": 1797916406651,
-        "runId": "01MAE2NPR864TTYHBCHKJTM4SF",
-        "seq": 664,
+        "observedAt": 1797924574492,
+        "runId": "01MAEAEZAKYJ7MA8B5NKYX1RJR",
+        "seq": 1024,
         "status": "ok",
         "stepId": "expire-application"
       }
     ],
     "version": "permit.receipt.v1"
   },
-  "digest": "ce56835597c5aee6255bc4421dab70538af1b1d689d3cad4232393d866b3a60c",
-  "signature": "9d899051de1aee91bb40f9233d7d34f1d5d885c90ce44b08bc326cb89d641375336ec91baecead06e582a4cf275dd0fb71bd3553a4fed0fdbdb4784256f34f06",
+  "digest": "26bb39be7c832b55a4b384e72c3810efdf4195e89c2625455be090b877e834f6",
+  "signature": "f13c8056a954c7dbe5f457df126e99f5f38c9b74506618a7758b3262d158d87e415e0d4b8ed1c198334135ec19ec308a0b893c727eee70cffb32318f0c8f3600",
   "algorithm": "Ed25519",
   "keyId": "42f256dcedcacbd0"
 }

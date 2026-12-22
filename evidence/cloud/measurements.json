@@ -1,7 +1,7 @@
 {
   "source": {
     "target": "https://permit-illumination.vercel.app",
-    "ranAt": "2026-12-22T05:19:30.453Z",
+    "ranAt": "2026-12-22T07:35:39.939Z",
     "planned": 16,
     "scenarios": 16,
     "passed": 16,
@@ -12,13 +12,13 @@
   "ordinarySwitch": {
     "trials": 1000,
     "writes": 1000,
-    "meanMs": 0.0025563619999999787,
+    "meanMs": 0.0013766430000000014,
     "runs": 0,
     "workflowSteps": 0
   },
   "permit": {
-    "filingToDarkSeconds": 30.808,
-    "scenarioWallClockMs": 111781,
+    "filingToDarkSeconds": 32.375,
+    "scenarioWallClockMs": 114311,
     "runsFiled": 8,
     "stepSpansFiled": 35,
     "note": "Filing to dark includes a scripted countersignature. The scenario clock also waits for traces to be filed. Run and span counts exclude the Records Office run that does the filing."
@@ -31,23 +31,23 @@
     "throttle": {
       "limit": "1 start per 3s",
       "gapsMs": [
-        3041,
-        3024,
-        3079,
-        3027,
-        3123
+        3112,
+        3140,
+        3412,
+        3280,
+        2906
       ]
     },
     "priority": {
       "routineSentFirst": 5,
       "urgentSentLast": 1,
       "startOrder": [
-        "routine-3",
-        "urgent-6",
         "routine-1",
-        "routine-2",
+        "urgent-6",
         "routine-5",
-        "routine-4"
+        "routine-2",
+        "routine-4",
+        "routine-3"
       ]
     },
     "batching": {

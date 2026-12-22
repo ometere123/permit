@@ -1,0 +1,9 @@
+ok   version              Receipt version permit.receipt.v1.
+ok   digest               Contents match their digest.
+ok   signature            Signed by the Department's published key.
+ok   form-seal            The application matches the hash it was filed under.
+ok   effect-count         0 lamp effect(s) recorded.
+ok   effect-consistency   No switch-off, and the verdict is REJECTED.
+ok   scope-case           Expected case req_6e7ec591f208d5b54270559e1ca568af.
+
+VALID: Offline checks prove the receipt is unaltered and was signed by this Department's key. They cannot prove that the listed runs happened in Inngest Cloud; compare the run IDs there.

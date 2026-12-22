@@ -1,0 +1,108 @@
+{
+  "target": "https://permit-illumination.vercel.app",
+  "revision": "5ce4908261973f81cb94ab0458ca2db211cc8c63",
+  "operatorKey": false,
+  "requestId": "req_6912b56818f0e301f68c970ec4c0c537",
+  "lampId": "lamp_8c582704b7bbdbfa",
+  "reason": "I would like to sleep, please.",
+  "preview": {
+    "runId": "01MAEB64CEHFJFTYC7AQF8HTGK",
+    "revision": 4,
+    "saves": 4,
+    "readings": 1
+  },
+  "result": {
+    "status": "COMPLETED",
+    "lamp": "OFF",
+    "lampVersion": 2,
+    "effect": {
+      "requestId": "req_6912b56818f0e301f68c970ec4c0c537",
+      "lampId": "lamp_8c582704b7bbdbfa",
+      "beforeVersion": 1,
+      "afterVersion": 2,
+      "resultingState": "OFF",
+      "committedAt": 1797925346304,
+      "runId": "01MAEB75SDD1P5G7ZKJRN8PJ36"
+    }
+  },
+  "secondsFilingToDark": 32.708,
+  "receipt": {
+    "digest": "9846d2d33a016014105fcb943aab705d92a56c8360f4dc3f7b80837ec1267ba6",
+    "keyId": "42f256dcedcacbd0",
+    "valid": true
+  },
+  "timeline": [
+    {
+      "at": "2026-12-22T07:41:40.856Z",
+      "observed": "site revision 5ce4908261973f81cb94ab0458ca2db211cc8c63, Inngest connected, admitting true"
+    },
+    {
+      "at": "2026-12-22T07:41:43.502Z",
+      "observed": "desk opened as a guest; lamp ON"
+    },
+    {
+      "at": "2026-12-22T07:41:53.209Z",
+      "observed": "preview read revision 4 of 4, after 4 saves, run 01MAEB64CEHFJFTYC7AQF8HTGK"
+    },
+    {
+      "at": "2026-12-22T07:41:54.323Z",
+      "observed": "filed req_6912b56818f0e301f68c970ec4c0c537"
+    },
+    {
+      "at": "2026-12-22T07:41:57.836Z",
+      "observed": "waiting for countersignature; lamp ON"
+    },
+    {
+      "at": "2026-12-22T07:41:57.969Z",
+      "observed": "countersigned"
+    },
+    {
+      "at": "2026-12-22T07:42:27.034Z",
+      "observed": "lamp OFF"
+    },
+    {
+      "at": "2026-12-22T07:43:47.348Z",
+      "observed": "records filed: 8 runs with traces"
+    },
+    {
+      "at": "2026-12-22T07:43:47.654Z",
+      "observed": "receipt VALID"
+    },
+    {
+      "at": "2026-12-22T07:43:52.784Z",
+      "observed": "Inngest: preview-clerk 01MAEB64CEHFJFTYC7AQF8HTGK COMPLETED, 1 spans"
+    },
+    {
+      "at": "2026-12-22T07:43:57.584Z",
+      "observed": "Inngest: process-case 01MAEB676ZJTZ1EQ1AF9BRRZ4E COMPLETED, 23 spans"
+    },
+    {
+      "at": "2026-12-22T07:44:02.936Z",
+      "observed": "Inngest: photonic-audit 01MAEB6867Z8YDYM3RJ7863WQ5 COMPLETED, 1 spans"
+    },
+    {
+      "at": "2026-12-22T07:44:07.631Z",
+      "observed": "Inngest: department-office 01MAEB6CERJZ2996N2XMZD3B11 COMPLETED, 2 spans"
+    },
+    {
+      "at": "2026-12-22T07:44:12.265Z",
+      "observed": "Inngest: department-office 01MAEB6CERP5T1809F9TRQR4DE COMPLETED, 2 spans"
+    },
+    {
+      "at": "2026-12-22T07:44:17.041Z",
+      "observed": "Inngest: department-office 01MAEB6CERR2FXVZ31T26ZNS47 COMPLETED, 2 spans"
+    },
+    {
+      "at": "2026-12-22T07:44:21.501Z",
+      "observed": "Inngest: department-office 01MAEB6CERXRXWBQ7J9CV3XJ87 COMPLETED, 2 spans"
+    },
+    {
+      "at": "2026-12-22T07:44:26.264Z",
+      "observed": "Inngest: stamp-ledger 01MAEB6G9NA06QSZPMWERTFC3N COMPLETED, 2 spans"
+    },
+    {
+      "at": "2026-12-22T07:44:30.938Z",
+      "observed": "Inngest: pull-lever 01MAEB75SDD1P5G7ZKJRN8PJ36 COMPLETED, 1 spans"
+    }
+  ]
+}

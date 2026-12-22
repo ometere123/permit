@@ -1,19 +1,19 @@
 {
-  "id": "req_b8d8528d703eee1746ef551d6ca3beaa",
-  "caseNumber": "DI-A3BEAA",
+  "id": "req_254a901801c02de5e425271524939523",
+  "caseNumber": "DI-939523",
   "reason": "I would like to sleep, please.",
   "priority": "routine",
   "fixtures": [
     "stamp-outage"
   ],
-  "formHash": "7acb91ff3d95869e8e80fc14e21da7603ec0ed1a4dd7a56d21c8ab4d668f9578",
+  "formHash": "c0e175b04bd31970de97b99c289def1f829e67786b5aeab309a6eb6c7a2e370a",
   "draft": {
-    "id": "drf_682fa2ab2e364b85",
+    "id": "drf_98f74cebf53f939a",
     "revision": 1,
     "preview": "skipped"
   },
   "lamp": {
-    "id": "lamp_6e0d050f7e2b8d0a",
+    "id": "lamp_0a9fd5a661e216f1",
     "expectedVersion": 1
   }
 }

@@ -1,6 +1,6 @@
 [
   {
-    "runId": "01MAE2NPR864TTYHBCHKJTM4SF",
+    "runId": "01MAEAEZAKYJ7MA8B5NKYX1RJR",
     "functionId": "process-case",
     "status": "COMPLETED",
     "spans": [
@@ -8,62 +8,62 @@
         "name": "record-application",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:13:04.140Z",
-        "endedAt": "2026-12-22T05:13:04.312Z"
+        "startedAt": "2026-12-22T07:29:12.143Z",
+        "endedAt": "2026-12-22T07:29:12.299Z"
       },
       {
         "name": "stamp-case-file",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:13:04.401Z",
-        "endedAt": "2026-12-22T05:13:04.614Z"
+        "startedAt": "2026-12-22T07:29:12.400Z",
+        "endedAt": "2026-12-22T07:29:12.574Z"
       },
       {
         "name": "press-stamp-ledger",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:13:04.681Z",
-        "endedAt": "2026-12-22T05:13:04.820Z"
+        "startedAt": "2026-12-22T07:29:12.639Z",
+        "endedAt": "2026-12-22T07:29:12.770Z"
       },
       {
         "name": "call-photonic-audit",
         "type": "INVOKE",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:13:04.899Z",
-        "endedAt": "2026-12-22T05:13:06.001Z"
+        "startedAt": "2026-12-22T07:29:12.844Z",
+        "endedAt": "2026-12-22T07:29:13.962Z"
       },
       {
         "name": "open-countersignature-window",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:13:06.194Z",
-        "endedAt": "2026-12-22T05:13:06.311Z"
+        "startedAt": "2026-12-22T07:29:14.057Z",
+        "endedAt": "2026-12-22T07:29:14.149Z"
       },
       {
         "name": "await-countersignature-0",
         "type": "WAIT_FOR_EVENT",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:13:06.383Z",
-        "endedAt": "2026-12-22T05:13:26.388Z"
+        "startedAt": "2026-12-22T07:29:14.218Z",
+        "endedAt": "2026-12-22T07:29:34.222Z"
       },
       {
         "name": "check-countersignature-0",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:13:26.443Z",
-        "endedAt": "2026-12-22T05:13:26.490Z"
+        "startedAt": "2026-12-22T07:29:34.266Z",
+        "endedAt": "2026-12-22T07:29:34.321Z"
       },
       {
         "name": "expire-application",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:13:26.561Z",
-        "endedAt": "2026-12-22T05:13:26.685Z"
+        "startedAt": "2026-12-22T07:29:34.392Z",
+        "endedAt": "2026-12-22T07:29:34.530Z"
       }
     ]
   },
   {
-    "runId": "01MAE2NQMYTPR5X0JV0PHQ4R7A",
+    "runId": "01MAEAF0509ECMNZ2AFXE8EVSV",
     "functionId": "photonic-audit",
     "status": "COMPLETED",
     "spans": [
@@ -71,8 +71,8 @@
         "name": "measure-the-glow",
         "type": "RUN",
         "status": "COMPLETED",
-        "startedAt": "2026-12-22T05:13:05.057Z",
-        "endedAt": "2026-12-22T05:13:05.893Z"
+        "startedAt": "2026-12-22T07:29:12.999Z",
+        "endedAt": "2026-12-22T07:29:13.856Z"
       }
     ]
   }
