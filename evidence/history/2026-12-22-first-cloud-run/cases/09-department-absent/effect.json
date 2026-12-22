@@ -1,0 +1,10 @@
+{
+  "lamp": {
+    "id": "lamp_5c9d7757edf5683d",
+    "state": "ON",
+    "version": 1
+  },
+  "effect": null,
+  "status": "BLOCKED",
+  "statusReason": "A required department never filed its attestation."
+}

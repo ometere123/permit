@@ -1,0 +1,50 @@
+{
+  "departments": [
+    {
+      "dept": "seal",
+      "outcome": "PASSED",
+      "evidence": "Form seal 57c55d585fe8… matches the filed hash.",
+      "runId": "01MADYMKQB7KA5JDDB6RNMJCX0",
+      "createdAt": 1797912153993,
+      "batchId": "01MADYMQFQ12QKQY26ZT8X5MY6"
+    },
+    {
+      "dept": "energy",
+      "outcome": "PASSED",
+      "evidence": "Lamp is ON at version 1; the form expects version 1.",
+      "runId": "01MADYMKQBJYBVZTEBWAATY1KH",
+      "createdAt": 1797912154039,
+      "batchId": "01MADYMQFQ12QKQY26ZT8X5MY6"
+    },
+    {
+      "dept": "clerk",
+      "outcome": "PASSED",
+      "evidence": "Countersigned at 2026-12-22T04:02:33.142Z.",
+      "runId": "01MADYMKQBMHECZZ7PVJNKQB0Q",
+      "createdAt": 1797912154134,
+      "batchId": "01MADYMQFQ12QKQY26ZT8X5MY6"
+    },
+    {
+      "dept": "paper",
+      "outcome": "PASSED",
+      "evidence": "6 word(s), 30 of 200 characters used.",
+      "runId": "01MADYN06K48VN6FV03D3WR4NH",
+      "createdAt": 1797912166811,
+      "batchId": "01MADYN406PM489E1JX4AE6X0P"
+    }
+  ],
+  "batches": [
+    {
+      "id": "01MADYMQFQ12QKQY26ZT8X5MY6",
+      "eventCount": 3,
+      "newRows": 3,
+      "createdAt": 1797912157743
+    },
+    {
+      "id": "01MADYN406PM489E1JX4AE6X0P",
+      "eventCount": 1,
+      "newRows": 1,
+      "createdAt": 1797912170586
+    }
+  ]
+}

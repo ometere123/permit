@@ -1,0 +1,18 @@
+{
+  "lamp": {
+    "id": "lamp_7d08128620f00795",
+    "state": "OFF",
+    "version": 2
+  },
+  "effect": {
+    "requestId": "req_0c9a81b1207bff8ee634938c1b313aff",
+    "lampId": "lamp_7d08128620f00795",
+    "beforeVersion": 1,
+    "afterVersion": 2,
+    "resultingState": "OFF",
+    "committedAt": 1797911866516,
+    "runId": "01MADYBSZ0XSGXT2BS9DFK2CDN"
+  },
+  "status": "COMPLETED",
+  "statusReason": "The lamp is off."
+}

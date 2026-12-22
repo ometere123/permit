@@ -330,12 +330,19 @@ for (const name of names) {
   results[name] = { ...r.outcome, passed, error, ms: Date.now() - started };
   console.log(`${passed ? "PASS" : "FAIL"} ${name} (${Math.round((Date.now() - started) / 1000)}s)${error ? ` — ${error}` : ""}`);
   for (const c of r.outcome.checks.filter((c) => !c.passed)) console.log(`     ✗ ${c.name}: ${JSON.stringify(c.observed).slice(0, 600)}`);
+  // Saved as it goes, so an interrupted run still says how far it got.
+  save();
 }
-const all = Object.values(results);
-const summary = { target: target.base, ranAt: new Date().toISOString(), scenarios: all.length, passed: all.filter((r) => r.passed).length, checks: all.flatMap((r) => r.checks).length, checksPassed: all.flatMap((r) => r.checks).filter((c) => c.passed).length };
+const summary = save();
 console.log(JSON.stringify(summary));
-if (values.out) {
-  mkdirSync(values.out, { recursive: true });
-  writeFileSync(`${values.out}/scenarios.json`, `${JSON.stringify({ summary, results }, null, 2)}\n`);
+process.exit(summary.passed === summary.scenarios && summary.scenarios === names.length ? 0 : 1);
+
+function save() {
+  const all = Object.values(results);
+  const summary = { target: target.base, ranAt: new Date().toISOString(), planned: names.length, scenarios: all.length, passed: all.filter((r) => r.passed).length, checks: all.flatMap((r) => r.checks).length, checksPassed: all.flatMap((r) => r.checks).filter((c) => c.passed).length };
+  if (values.out) {
+    mkdirSync(values.out, { recursive: true });
+    writeFileSync(`${values.out}/scenarios.json`, `${JSON.stringify({ summary, results }, null, 2)}\n`);
+  }
+  return summary;
 }
-process.exit(summary.passed === summary.scenarios ? 0 : 1);

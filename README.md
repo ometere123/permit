@@ -1,6 +1,7 @@
 # PERMIT — Department of Illumination
 
-**To switch off one virtual light bulb, you will need a permit.**
+**To switch off one light bulb, you need a permit, four departments and a
+mandatory pause in case you have feelings about it.**
 
 PERMIT is a fictional government department that turns a single click into a real
 durable workflow: a sealed application, a photometric audit, your countersignature,
@@ -15,7 +16,8 @@ from the stress desk.
 | | |
 |---|---|
 | Public site | https://permit-illumination.vercel.app |
-| Status of the live workflow | See [EVIDENCE.md](EVIDENCE.md). It states what has and has not been observed in Inngest Cloud. |
+| Recorded walkthrough | [public/demo/permit-demo.mp4](public/demo/permit-demo.mp4), a little over two minutes, captions on screen |
+| Live workflow | Runs in Inngest Cloud. [EVIDENCE.md](EVIDENCE.md) says what was observed there; [PROOF.md](evidence/cloud/PROOF.md) points at a run for each primitive |
 | Licence | [MIT](LICENSE) |
 
 ## The twelve primitives
@@ -115,7 +117,9 @@ http://localhost:8288.
 |---|---|
 | `npm test` | Unit, ledger transaction, race and authorisation tests (real SQLite through Miniflare) |
 | `npm run test:e2e` | Browser journeys, accessibility, phone layout and API refusals against the local stack |
-| `npm run scenarios` | Fifteen end-to-end scenarios against a running site (`--base`, `--only`, `--out`) |
+| `npm run scenarios` | Sixteen end-to-end scenarios against a running site (`--base`, `--only`, `--out`) |
+| `npm run evidence` | Publish a run's cases as exhibits and save their public bundles and proof matrix |
+| `npm run demo` | Record the walkthrough and screenshots from a live site |
 | `npm run verify -- receipt.json` | Check a downloaded receipt offline |
 | `npm run lint`, `npm run typecheck`, `npm run build` | The usual gates |
 | `npm run deploy:ledger` | Create or update the D1 database and Worker ([OPERATIONS.md](OPERATIONS.md)) |

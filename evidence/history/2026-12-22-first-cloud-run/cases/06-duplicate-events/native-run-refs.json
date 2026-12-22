@@ -1,0 +1,92 @@
+[
+  {
+    "runId": "01MADYHJB84P0GHQQZRB0QQ8EZ",
+    "functionId": "process-case",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T04:00:54.120Z",
+    "startedAt": "2026-12-22T04:00:54.358Z",
+    "endedAt": "2026-12-22T04:01:37.012Z",
+    "capturedAt": 1797912192706,
+    "spanCount": 25
+  },
+  {
+    "runId": "01MADYHKHJKQMNZRC6E51S5S5P",
+    "functionId": "photonic-audit",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T04:00:55.346Z",
+    "startedAt": "2026-12-22T04:00:55.431Z",
+    "endedAt": "2026-12-22T04:00:56.778Z",
+    "capturedAt": 1797912196902,
+    "spanCount": 1
+  },
+  {
+    "runId": "01MADYHWHY7STAHYG422BNHNE6",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T04:01:04.574Z",
+    "startedAt": "2026-12-22T04:01:04.662Z",
+    "endedAt": "2026-12-22T04:01:05.390Z",
+    "capturedAt": 1797912209496,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MADYHWHY9DCR39MWKSP5K1Q7",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T04:01:04.574Z",
+    "startedAt": "2026-12-22T04:01:04.652Z",
+    "endedAt": "2026-12-22T04:01:05.097Z",
+    "capturedAt": 1797912201124,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MADYHWHYD5W3WHJJ3Y98728W",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T04:01:04.574Z",
+    "startedAt": "2026-12-22T04:01:09.157Z",
+    "endedAt": "2026-12-22T04:01:09.831Z",
+    "capturedAt": 1797912217902,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MADYHWHYN7W2WZS4960SQPVX",
+    "functionId": "department-office",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T04:01:04.574Z",
+    "startedAt": "2026-12-22T04:01:04.657Z",
+    "endedAt": "2026-12-22T04:01:05.251Z",
+    "capturedAt": 1797912205316,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MADYJ0D0EYPWTV82331Z3DP2",
+    "functionId": "stamp-ledger",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T04:01:08.512Z",
+    "startedAt": "2026-12-22T04:01:08.682Z",
+    "endedAt": "2026-12-22T04:01:09.234Z",
+    "capturedAt": 1797912213684,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MADYJ518P2FYYR0NT0NHJXJ4",
+    "functionId": "stamp-ledger",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T04:01:13.256Z",
+    "startedAt": "2026-12-22T04:01:13.366Z",
+    "endedAt": "2026-12-22T04:01:13.838Z",
+    "capturedAt": 1797912222100,
+    "spanCount": 2
+  },
+  {
+    "runId": "01MADYJTR5RNH8BTZH3F0WGS72",
+    "functionId": "pull-lever",
+    "status": "COMPLETED",
+    "queuedAt": "2026-12-22T04:01:35.493Z",
+    "startedAt": "2026-12-22T04:01:35.537Z",
+    "endedAt": "2026-12-22T04:01:36.895Z",
+    "capturedAt": 1797912226295,
+    "spanCount": 1
+  }
+]

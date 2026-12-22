@@ -48,24 +48,57 @@ older key no longer verify against the new one.
 
 ## Checking health
 
-`GET /api/status` reports today's public sessions, case and drill counts, the
-last execution usage read from Inngest, whether new work is admitted and the
-deployed revision.
+`GET /api/status` reports whether Inngest and the ledger answer, today's public
+desks, cases and drills, today's spend against the daily allowance, the usage
+last read from Inngest, whether new work is admitted (`closed` is `day` or
+`month` when not) and the deployed revision.
 
 ## Free-tier budget
 
+Measured on 22 December 2026 from Inngest account usage
+([executions.json](evidence/cloud/executions.json)):
+
+| What | Executions | Charged by the ledger |
+|---|---|---|
+| One case that completes | 51 | 65 |
+| Debounce drill | 2 | 5 |
+| Priority and throttle drill | 12 | 20 |
+| Batching drill | 6 | 15 |
+| Both writers on six cases | 72 | 80 |
+
 | Limit | Allowance | How PERMIT stays inside |
 |---|---|---|
-| Inngest executions | 50,000 a month | Estimate under 80 per case; new work pauses at 25,000 |
-| Inngest concurrent steps | 5 | Short steps; waits and sleeps hold no step |
-| Inngest batching | 5 events / 30 s | Batch of 5 / 3 s |
+| Inngest executions | 50,000 a calendar month | 4,000 public a day; hard stop at 45,000 |
+| Inngest concurrent steps | 5 | Audits throttled to 20 a minute; one Records clerk at a time |
+| Inngest event batching | 5 events / 30 s | Batch of 5 / 3 s |
 | Inngest trace retention | 24 hours | The Records Office copies traces into D1 as cases end |
-| Vercel Hobby | non-commercial, 100 deployments a day | Manual releases |
-| D1 free | 5 GB, daily read and write limits; 10 databases an account | Small rows, bounded visitors |
+| Vercel Hobby | non-commercial; 100 deployments a day, shared by the whole account | Manual releases |
+| D1 free | daily read and write limits shared by the account | Small rows, bounded visitors |
+
+**Capacity to the judging livestream.** About 61 cases a day at the default
+allowance. From 22 to 29 December the public can spend at most 32,000, which
+with the roughly 4,000 used in building leaves more than 9,000 below the hard
+stop. The month's figure resets on 1 January. Spending the whole allowance on
+one day does not borrow from the next.
+
+To change a figure, edit `vars` in `worker/wrangler.jsonc` and run
+`deploy:ledger`. No web deployment is needed.
 
 Nothing here requires a payment method. Do not upgrade a plan to work around a
 limit: pause admission instead. Verify limits on the providers' pricing pages
 before relying on them; they change.
+
+## For the livestream
+
+On 29 December, check `GET /api/status` beforehand. If `closed` is `day`, raise
+`PUBLIC_EXECUTIONS_PER_DAY` (ceiling 6,000) and redeploy the ledger, or present
+with the operator key, which does not draw on the public's day.
+
+## Saved copy of the exhibits
+
+`npm run evidence` writes `shared/snapshot.json`: the public exhibits and their
+signed receipts. The site serves it, labelled with its date, only when the
+ledger cannot answer. It reaches production with the next web deployment.
 
 ## Recovery
 
@@ -76,3 +109,4 @@ before relying on them; they change.
 | Cases sit at SUBMITTED | Functions not synced | Sync again, check the Inngest app list |
 | Ledger refuses the site | OIDC vars do not match team or project | Re-run `deploy:ledger` with the right names |
 | Lamp will not switch | A condition is missing | The case page names it; this is intended |
+| Deployment refused, `api-deployments-free-per-day` | The account's 100 a day are used, by any project | Wait for the window to roll; do not upgrade |

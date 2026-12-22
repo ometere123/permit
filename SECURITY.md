@@ -36,13 +36,29 @@ beyond a short reason a visitor types, and it controls no physical device.
 
 ## Abuse and cost limits
 
-Set in [shared/domain.ts](shared/domain.ts) and enforced in the ledger:
+Defaults and ceilings are in [shared/limits.ts](shared/limits.ts); the live
+figures are `vars` in [worker/wrangler.jsonc](worker/wrangler.jsonc). All are
+enforced in the ledger, inside the transaction that admits the work.
 
-* 40 public sessions a day, 8 per address per hour
-* 3 cases and 6 drills per desk; 150 public cases and 200 public drills in total
-* 80 draft edits per desk; 60 writes a minute per address
-* New work pauses at 25,000 Inngest executions in the month
-* Drills are fixed scripts: a visitor chooses which, never how much
+| Fence | Figure |
+|---|---|
+| Public desks per UTC day | 400 (ceiling 2,000) |
+| Desks per address per hour | 8 |
+| Executions the public may start per UTC day | 4,000 (ceiling 6,000) |
+| One address's share of that | 1,000 |
+| Month's hard stop for the public | 45,000 of 50,000 |
+| Month's hard stop for the owner's runs | 48,000 |
+| Per desk | 3 cases, 6 drills, 40 draft edits |
+| Writes per address per minute | 60 |
+
+A case is charged 65 executions and a drill 5 to 80, rounded up from measured
+costs. The monthly stop uses Inngest's reported usage plus everything admitted
+since that report, so it holds when the report is late or missing. A setting
+that is missing or malformed falls back to its default, and none can exceed its
+ceiling. Drills are fixed scripts: a visitor chooses which, never how much.
+
+When an allowance is spent the site says which, and when it reopens. Exhibits,
+receipts, the recording and the guide do not depend on any of these allowances.
 
 Addresses are not stored. A salted daily hash is used for rate limits.
 

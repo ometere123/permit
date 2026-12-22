@@ -1,0 +1,93 @@
+[
+  {
+    "runId": "01MADYE8BDD4DK54XJCSQ2884X",
+    "functionId": "process-case",
+    "status": "CANCELLED",
+    "spans": [
+      {
+        "name": "press-stamp-ledger",
+        "type": "RUN",
+        "status": "FAILED",
+        "startedAt": "2026-12-22T03:59:06.209Z",
+        "endedAt": "2026-12-22T03:59:06.333Z"
+      },
+      {
+        "name": "press-stamp-ledger",
+        "type": "RUN",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T03:59:05.630Z",
+        "endedAt": "2026-12-22T03:59:08.346Z"
+      },
+      {
+        "name": "Attempt 0",
+        "type": "RUN",
+        "status": "FAILED",
+        "startedAt": "2026-12-22T03:59:05.630Z",
+        "endedAt": "2026-12-22T03:59:06.358Z"
+      },
+      {
+        "name": "Attempt 1",
+        "type": "RUN",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T03:59:08.003Z",
+        "endedAt": "2026-12-22T03:59:08.346Z"
+      },
+      {
+        "name": "record-application",
+        "type": "RUN",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T03:59:05.684Z",
+        "endedAt": "2026-12-22T03:59:05.893Z"
+      },
+      {
+        "name": "stamp-case-file",
+        "type": "RUN",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T03:59:05.952Z",
+        "endedAt": "2026-12-22T03:59:06.145Z"
+      },
+      {
+        "name": "press-stamp-ledger",
+        "type": "RUN",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T03:59:08.118Z",
+        "endedAt": "2026-12-22T03:59:08.342Z"
+      },
+      {
+        "name": "call-photonic-audit",
+        "type": "INVOKE",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T03:59:08.423Z",
+        "endedAt": "2026-12-22T03:59:09.464Z"
+      },
+      {
+        "name": "open-countersignature-window",
+        "type": "RUN",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T03:59:09.514Z",
+        "endedAt": "2026-12-22T03:59:11.516Z"
+      },
+      {
+        "name": "open-countersignature-window",
+        "type": "RUN",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T03:59:09.554Z",
+        "endedAt": "2026-12-22T03:59:09.682Z"
+      }
+    ]
+  },
+  {
+    "runId": "01MADYEB4AER89RYTNCEWT8GMM",
+    "functionId": "photonic-audit",
+    "status": "COMPLETED",
+    "spans": [
+      {
+        "name": "measure-the-glow",
+        "type": "RUN",
+        "status": "COMPLETED",
+        "startedAt": "2026-12-22T03:59:08.507Z",
+        "endedAt": "2026-12-22T03:59:09.357Z"
+      }
+    ]
+  }
+]
