@@ -67,7 +67,8 @@ export const TIMINGS = {
   coolingSeconds: 20,
   longCoolingSeconds: 90,
   leverMillis: 1000,
-  slowLeverMillis: 4000,
+  // Longer than two cases drift apart on their way to the lever, so they collide.
+  slowLeverMillis: 15_000,
   sessionHours: 48,
   caseDeadlineSeconds: 1200,
 } as const;

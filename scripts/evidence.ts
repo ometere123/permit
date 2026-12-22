@@ -120,7 +120,7 @@ if (process.env.INNGEST_SIGNING_KEY) {
   console.log("experiment scores saved");
 
   // Drills belong to no case, so Inngest is asked about their runs directly.
-  const drills = JSON.parse(readFileSync(`${from}/drills/scenarios.json`, "utf8")) as { results: Record<string, { notes: { marks?: { label: string; runId: string }[] } }> };
+  const drills = run as unknown as { results: Record<string, { notes: { marks?: { label: string; runId: string }[] } }> };
   const runs: Record<string, unknown>[] = [];
   for (const [drill, outcome] of Object.entries(drills.results)) {
     for (const runId of new Set((outcome.notes.marks ?? []).map((m) => m.runId))) {
@@ -143,7 +143,7 @@ if (process.env.INNGEST_SIGNING_KEY) {
       });
     }
   }
-  json(`${from}/drills/native-runs.json`, runs);
+  json(`${from}/drill-runs.json`, runs);
   console.log(`${runs.filter((r) => !r.unavailable).length}/${runs.length} drill runs confirmed by Inngest`);
 }
 if (index.some((c) => !c.receiptValid)) process.exit(1);

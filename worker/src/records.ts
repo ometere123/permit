@@ -124,8 +124,11 @@ export async function publish(env: Env, args: StoreArgs<"publish">): Promise<nul
   if (!env.OPERATOR_KEY || !(await safeEqual(env.OPERATOR_KEY, args.operatorKey ?? ""))) {
     throw new StoreError("forbidden", "Only the Department's operator can publish exhibits.");
   }
-  const changed = await run(env.DB, "UPDATE requests SET exhibit_title = ? WHERE id = ?", String(args.title).slice(0, 80), args.requestId);
+  const title = String(args.title).slice(0, 80);
+  const changed = await run(env.DB, "UPDATE requests SET exhibit_title = ? WHERE id = ?", title, args.requestId);
   if (changed !== 1) throw new StoreError("not_found", "Unknown case.");
+  // One case per title: a newer capture takes the older one off display.
+  await run(env.DB, "UPDATE requests SET exhibit_title = NULL WHERE exhibit_title = ? AND id != ?", title, args.requestId);
   return null;
 }
 

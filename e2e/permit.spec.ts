@@ -2,6 +2,8 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { STATUS_WORDS } from "../app/_ui/status";
+import type { CaseStatus } from "../shared/domain";
 
 const audit = async (page: Page) => {
   const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
@@ -130,6 +132,17 @@ test("the guide says where the workflow runs, and the desks survive a refresh @p
   await expect(page.getByRole("heading", { name: "The stress desk" })).toBeVisible();
   await noSideScroll(page);
   await audit(page);
+});
+
+test("every published exhibit says plainly how its case ended @phone", async ({ page }) => {
+  const exhibits = (await (await page.request.get("/api/exhibits")).json()) as { id: string; status: CaseStatus }[];
+  test.skip(exhibits.length === 0, "nothing has been published on this ledger");
+  for (const exhibit of exhibits) {
+    await page.goto(`/exhibits/${exhibit.id}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(STATUS_WORDS[exhibit.status].line);
+    await noSideScroll(page);
+    await audit(page);
+  }
 });
 
 test("guide, exhibits and unknown pages are sound @phone", async ({ page }) => {

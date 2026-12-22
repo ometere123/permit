@@ -214,6 +214,18 @@ export const SCENARIOS: Record<string, (r: Recorder) => Promise<void>> = {
     } else {
       r.check("lever pulls did not overlap", false, pulls);
     }
+    // The key only does something if the second run had to wait, so show that it did.
+    const filed = await Promise.all(
+      [first, second].map((id) => guest.until(id, (v) => v.nativeRuns.some((n) => n.functionId === "pull-lever"), "the lever run on file", 180)),
+    );
+    const levers = filed.map((v) => v.nativeRuns.find((n) => n.functionId === "pull-lever")!).sort((x, y) => (x.startedAt ?? "").localeCompare(y.startedAt ?? ""));
+    const queuedAt = Math.max(...levers.map((l) => Date.parse(l.queuedAt!)));
+    r.check("the second lever run was queued while the first lever was in motion", pulls.length === 2 && queuedAt < pulls[0]!.endedAt, {
+      secondQueuedAt: queuedAt,
+      firstPull: pulls[0],
+      secondPull: pulls[1],
+    });
+    r.outcome.notes.secondLeverWaitedMs = pulls.length === 2 ? pulls[1]!.startedAt - queuedAt : null;
   },
 
   async "lost-department"(r) {
