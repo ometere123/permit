@@ -1,0 +1,39 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { api } from "./api";
+
+/** Opens a new desk: a guest session with its own lamp, switched on. */
+export function ApplyButton({ children = "Apply to switch it off", fresh = false }: { children?: string; fresh?: boolean }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+
+  const open = async () => {
+    setBusy(true);
+    setProblem(null);
+    try {
+      const existing = window.localStorage.getItem("permit:desk");
+      if (existing && !fresh) {
+        const desk = await api(`/api/session/${existing}`).then(() => existing, () => null);
+        if (desk) return router.push(`/desk/${desk}`);
+      }
+      const session = await api<{ sessionId: string }>("/api/session", {});
+      window.localStorage.setItem("permit:desk", session.sessionId);
+      router.push(`/desk/${session.sessionId}`);
+    } catch (e) {
+      setProblem((e as Error).message);
+      setBusy(false);
+    }
+  };
+
+  return (
+    <span className="apply">
+      <button type="button" className="button button-primary" onClick={open} disabled={busy}>
+        {busy ? "Fetching you a desk…" : children}
+      </button>
+      {problem ? <span role="alert" className="problem">{problem}</span> : null}
+    </span>
+  );
+}

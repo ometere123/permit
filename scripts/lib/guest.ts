@@ -8,6 +8,7 @@ export class Guest {
   sessionId = "";
   private token = "";
   revision = 0;
+  draftId = "";
   private target: Target;
   private constructor(target: Target) {
     this.target = target;
@@ -18,6 +19,7 @@ export class Guest {
     const session = await guest.expect<{ sessionId: string; token: string }>(201, "POST", "/api/session", {});
     guest.sessionId = session.sessionId;
     guest.token = session.token;
+    guest.draftId = (await guest.desk()).draft.id;
     return guest;
   }
 
@@ -53,7 +55,7 @@ export class Guest {
 
   async write(reason: string) {
     this.revision += 1;
-    return this.expect<DraftView>(200, "POST", "/api/drafts", { sessionId: this.sessionId, revision: this.revision, reason });
+    return this.expect<DraftView>(200, "POST", `/api/drafts/${this.draftId}/edit`, { sessionId: this.sessionId, revision: this.revision, reason });
   }
 
   async file(options: { fixtures?: Fixture[]; priority?: Priority } = {}) {
@@ -90,14 +92,14 @@ export class Guest {
     this.expect<SignedReceipt>(200, "GET", `/api/requests/${requestId}/receipt?desk=${this.sessionId}`);
 
   async drill(kind: DrillKind, requestId?: string) {
-    const { drillId } = await this.expect<{ drillId: string }>(201, "POST", "/api/drills", { sessionId: this.sessionId, kind, requestId });
+    const { drillId } = await this.expect<{ drillId: string }>(201, "POST", "/api/stress", { sessionId: this.sessionId, kind, requestId });
     return drillId;
   }
 
   async drillResult(drillId: string, done: (drill: DrillView) => boolean, seconds = 90) {
     const deadline = Date.now() + seconds * 1000;
     for (;;) {
-      const all = await this.expect<DrillView[]>(200, "GET", `/api/drills?desk=${this.sessionId}`);
+      const all = await this.expect<DrillView[]>(200, "GET", `/api/stress?desk=${this.sessionId}`);
       const drill = all.find((d) => d.id === drillId)!;
       if (done(drill)) return drill;
       if (Date.now() > deadline) throw new Error(`timed out on drill ${drill.kind}; ${drill.marks.length} marks`);

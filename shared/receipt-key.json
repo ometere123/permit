@@ -1,0 +1,8 @@
+{
+  "keyId": "42f256dcedcacbd0",
+  "publicKey": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "cA5mVxfKLIrusf9AiJ3WmCvE1EPsOU8vZrdq0k9hI84"
+  }
+}

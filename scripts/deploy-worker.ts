@@ -11,6 +11,7 @@
 import { execFileSync } from "node:child_process";
 import { generateKeyPairSync, randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { canonical, sha256 } from "../shared/canonical";
 
 const API = "https://api.cloudflare.com/client/v4";
 const NAME = "permit-ledger";
@@ -75,9 +76,14 @@ const existing = await cf<Array<{ name: string }>>(`/accounts/${account}/workers
 const have = new Set(existing.map((s) => s.name));
 const secrets: Record<string, string> = {};
 // The signing key is made once; replacing it would orphan issued receipts.
-if (!have.has("RECEIPT_KEY")) {
+// Its public half is committed so anyone can verify a receipt offline.
+if (!have.has("RECEIPT_KEY") || !existsSync("shared/receipt-key.json")) {
   const { privateKey } = generateKeyPairSync("ed25519");
-  secrets.RECEIPT_KEY = JSON.stringify(privateKey.export({ format: "jwk" }));
+  const jwk = privateKey.export({ format: "jwk" });
+  secrets.RECEIPT_KEY = JSON.stringify(jwk);
+  const publicKey = { kty: "OKP", crv: "Ed25519", x: jwk.x! };
+  const keyId = (await sha256(canonical(publicKey))).slice(0, 16);
+  writeFileSync("shared/receipt-key.json", `${JSON.stringify({ keyId, publicKey }, null, 2)}\n`);
 }
 mkdirSync(".local", { recursive: true });
 if (!have.has("OPERATOR_KEY") || !existsSync(".local/operator-key")) {

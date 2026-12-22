@@ -29,7 +29,7 @@ export function writeNotice(variant: NoticeVariant, facts: NoticeFacts): string 
     return [
       `THE ILLUMINATION GAZETTE. Be it known that, under file ${facts.caseRef},`,
       `the lamp is currently ${facts.lampState} and a petition to switch it OFF has been received.`,
-      `Stated reason: “${facts.reason}”.`,
+      `Stated reason: “${facts.reason}”${/[.!?…]$/.test(facts.reason) ? "" : "."}`,
       signature,
     ].join(" ");
   }

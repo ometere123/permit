@@ -83,12 +83,14 @@ export function provePrimitives(input: {
     {
       id: "debounce",
       observed: previewRunId !== null,
-      note: previewRunId !== null ? "A burst of typing produced one preview for the final revision." : "Not run: the preview was skipped.",
+      note: previewRunId !== null ? "The preview clerk waited for the typing to stop, then read only the latest draft." : "Not run: the preview was skipped.",
       runIds: previewRunId ? [previewRunId] : [],
     },
     proof("fan-out", attested, "One event per department started separate runs.", "Not run: the departments were never convened."),
     proof("priority", audit,
-      priority === "urgent" ? "Queued in the urgent tray (priority factor applied)." : "Queued with the routine priority factor.",
+      priority === "urgent"
+        ? "Queued in the urgent tray (priority factor applied). Order only shows when files are waiting."
+        : "Queued with the routine priority factor. Order only shows when files are waiting.",
       "Not run: the audit was never reached."),
     {
       id: "batching",
