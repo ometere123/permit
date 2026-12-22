@@ -54,7 +54,7 @@ export const FIXTURES = [
 export type Fixture = (typeof FIXTURES)[number];
 
 /** Drills exercise one native control without opening a case. */
-export const DRILLS = ["debounce-burst", "queue-priority", "batch-flood", "notice-bench"] as const;
+export const DRILLS = ["debounce-burst", "queue-priority", "batch-flood", "notice-bench", "replay-filing"] as const;
 export type DrillKind = (typeof DRILLS)[number];
 
 export type Priority = "routine" | "urgent";

@@ -13,3 +13,6 @@ playwright-report/
 .vercel/
 coverage/
 .local/
+
+# Written at deploy time
+worker/wrangler.deploy.json

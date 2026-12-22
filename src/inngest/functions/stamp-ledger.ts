@@ -18,6 +18,17 @@ export const stampLedger = inngest.createFunction(
 
     const batch = await step.run("write-ledger-batch", async () => {
       const written = await store("reconcileBatch", { batchId: runId, entries });
+      // Drill stamps belong to no case; record what each batch held instead.
+      for (const e of entries.filter((entry) => entry.requestId.startsWith("drl_"))) {
+        await store("drillMark", {
+          drillId: e.requestId,
+          label: e.attestationId,
+          runId,
+          functionId: "stamp-ledger",
+          sentAt: Date.now(),
+          detail: { eventsInBatch: written.eventCount },
+        });
+      }
       for (const requestId of cases) {
         await file({ requestId, runId, attempt, functionId: "stamp-ledger" }, "write-ledger-batch", "ok", {
           eventsInBatch: written.eventCount,

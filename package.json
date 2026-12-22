@@ -13,7 +13,9 @@
     "start": "next start -p 3000",
     "test": "vitest run",
     "typecheck": "tsc --noEmit && tsc -p worker/tsconfig.json",
-    "dev:store": "tsx scripts/dev-store.ts"
+    "dev:store": "tsx scripts/dev-store.ts",
+    "scenarios": "tsx scripts/scenarios.ts",
+    "deploy:ledger": "tsx scripts/deploy-worker.ts"
   },
   "dependencies": {
     "@vercel/oidc": "^3.8.10",
