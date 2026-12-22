@@ -33,7 +33,8 @@ export function ApplyButton({
       const session = await api<{ sessionId: string }>("/api/session", {});
       window.localStorage.setItem("permit:desk", session.sessionId);
       window.dispatchEvent(new Event("permit:preference"));
-      router.push(`/${to}/${session.sessionId}`);
+      // The stress desk looks the same on a new desk, so it is told to say so.
+      router.push(`/${to}/${session.sessionId}${to === "control" ? "?fresh=1" : ""}`);
       // Same page, new desk: the button stays mounted on the way there.
       setBusy(false);
     } catch (e) {

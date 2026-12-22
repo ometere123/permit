@@ -46,7 +46,7 @@ const LAB_DRILLS: Array<{ kind: Exclude<DrillKind, "replay-filing">; title: stri
 
 const timestamp = () => Date.now();
 
-export function ControlDesk({ sessionId }: { sessionId: string }) {
+export function ControlDesk({ sessionId, fresh }: { sessionId: string; fresh: boolean }) {
   const router = useRouter();
   const [watch, setWatch] = useState(() => Date.now());
   const [busy, setBusy] = useState<string | null>(null);
@@ -147,6 +147,11 @@ export function ControlDesk({ sessionId }: { sessionId: string }) {
         <ApplyButton fresh to="control">
           Open a fresh desk
         </ApplyButton>
+        {fresh && !cases.length && !drills.data?.length ? (
+          <p className="opened" role="status">
+            <strong>Fresh desk opened.</strong> Your lamp is on again, and nothing has been filed here yet.
+          </p>
+        ) : null}
         {problem ? <p role="alert" className="problem">{problem}</p> : null}
       </header>
 

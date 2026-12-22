@@ -1005,7 +1005,8 @@ dialog.dossier::backdrop {
 }
 
 /* While you were away */
-.away {
+.away,
+.opened {
   margin-top: 0.75rem;
   border-left: 4px solid var(--amber);
   padding: 0.35rem 0 0.35rem 0.75rem;

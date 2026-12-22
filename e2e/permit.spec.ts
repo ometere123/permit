@@ -153,6 +153,7 @@ test("two applications for one lamp end in one switch-off, and the desk says so"
   const spent = page.url();
   await page.locator("li", { hasText: "Jam the stamp press" }).getByRole("button", { name: "Needs a fresh desk" }).click();
   await expect(page).not.toHaveURL(spent);
+  await expect(page.getByText("Fresh desk opened.")).toBeInViewport();
   await expect(page.getByRole("heading", { name: "The stress desk" })).toBeVisible();
   await expect(page.locator("li", { hasText: "Jam the stamp press" }).getByRole("button", { name: "File it" })).toBeEnabled();
 });
