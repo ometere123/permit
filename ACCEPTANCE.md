@@ -28,7 +28,7 @@ Shorthand: *store* = `tests/store/store.test.ts`; *scenario x* = scenario `x` in
 | P-02 | Guest session without signup; distinct session and lamp ids | Verified | `worker/src/visitor.ts` | store "isolated sessions"; every scenario opens one | — |
 | P-03 | Preview emits real draft edits; debounce coalesces | Verified | `app/desk/[session]/desk.tsx`, `preview-clerk.ts` | scenario debounce: 6 edits, 1 Cloud run, revision 6 | — |
 | P-04 | Form hash, version, request id persisted | Verified | `worker/src/workflow.ts`, `0002_immutability.sql` | store "freezes the application"; case 01 `request.json` | — |
-| P-05 | Case functions genuinely registered in Inngest | Verified | `src/inngest/functions/`, `app/api/inngest/route.ts` | Sync accepted; native runs and traces from all 8 functions | — |
+| P-05 | Case functions genuinely registered in Inngest | Verified | `src/inngest/functions/`, `app/api/inngest/route.ts` | Sync accepted; native runs recorded for 7 of the 8 functions. The eighth, `records-clerk`, filed those records and sealed the receipts | The records clerk's own run ID is not captured |
 | P-06 | Successful step preserved after a later failure | Verified | `process-case.ts` | scenario retry, case 02: press failed then succeeded, earlier steps once, case completed | — |
 | P-07 | NonRetriableError, no retries or effect | Verified | `process-case.ts` | case 03: run failed after one attempt, lamp unchanged; scenario already-off | — |
 | P-08 | `step.invoke` child trace and parent result | Verified | `photonic-audit.ts` | case 01 trace: `call-photonic-audit`, type INVOKE | — |
