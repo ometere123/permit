@@ -2,7 +2,7 @@ import { H, W, drawOn, setData } from "./motion.js";
 import { SHOW, crisp } from "./scenes.js";
 const Q = new URLSearchParams(location.search), w = +(Q.get("w") ?? W), k = w / W, fonts = ["850 40px 'Fraunces Variable'", "600 40px 'Instrument Sans Variable'", "400 40px 'Courier Prime'", "700 40px 'Courier Prime'"];
 await Promise.all(fonts.map((f) => document.fonts.load(f)));
-const pic = async (n) => { const i = new Image(); i.src = `/media/${n}.png`; await i.decode(); return createImageBitmap(i); }, img = Object.fromEntries(await Promise.all(["landing"].map(async (n) => [n, await pic(n)])));
+const pic = async (n) => { const i = new Image(); i.src = `/media/${n}.png`; await i.decode(); return createImageBitmap(i); }, img = Object.fromEntries(await Promise.all(["landing", "ceremony"].map(async (n) => [n, await pic(n)])));
 // Footage frames are fetched when a drawing asks for one: it throws, waits, and draws again.
 const held = new Map(), wanted = {}; setData(await (await fetch("/media/cues.json")).json(), (path) => { const b = held.get(path); if (b) { held.delete(path); held.set(path, b); return b; } throw Object.assign(wanted, { path }); });
 const load = async (path) => { const b = await createImageBitmap(await (await fetch(`/media/${path}`)).blob()); held.set(path, b); while (held.size > 5) { const [k0, b0] = held.entries().next().value; held.delete(k0); b0.close(); } };

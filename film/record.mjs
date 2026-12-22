@@ -1,6 +1,6 @@
 // Films the live site as an ordinary guest. Every frame is a real screenshot with
 // the time it was taken; clicks are logged so the edit can draw the pointer.
-//   node record.mjs <landing|hero|jam|race|lost|blank> [--base https://…]
+//   node record.mjs <landing|dark|hero|jam|race|lost|blank> [--base https://…]
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -22,6 +22,7 @@ const stress = async () => { const d = await desk(); await page.goto(d.replace("
 const CASE = { x: 40, y: 70, width: 1200, height: 1180 };
 
 const takes = {
+  async dark() { await page.setViewportSize({ width: 1600, height: 900 }); await desk(); await page.getByLabel("State your reason for wanting darkness").pressSequentially("I am the bulb. I would like to sleep, please.", { delay: 40 }); await page.getByText(/Stated reason/).waitFor(); await button("File application").click(); await button("Countersign").click({ timeout: 60000 }); const night = page.getByRole("dialog", { name: "Goodnight." }); await night.waitFor({ timeout: 110000 }); await button("Back to the case file").click(); await page.getByRole("link", { name: "Open the signed receipt" }).waitFor({ timeout: 90000 }); await button("Watch the lights-out").click(); await night.getByRole("link", { name: "Read the signed receipt" }).waitFor(); await page.waitForTimeout(2500); await page.screenshot({ path: `${out}/../ceremony.png` }); console.log(await night.innerText()); },
   async landing() { await page.setViewportSize({ width: 1280, height: 720 }); await page.goto("/"); await button("Apply to switch it off").waitFor(); await page.waitForTimeout(1500); await page.screenshot({ path: `${out}/../landing.png` }); },
   async hero() {
     await desk(); start("form", { x: 540, y: 90, width: 660, height: 640 }); await film(0.6);
