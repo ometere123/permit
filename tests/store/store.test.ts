@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { COSTS, limits, SETTINGS } from "../../shared/limits";
 import { verifyReceipt } from "../../shared/receipt";
 import { harness } from "./harness";
 
@@ -341,5 +342,125 @@ describe("nothing reaches the lever early", () => {
       h.db.prepare("UPDATE lamps SET state = 'OFF', version = 2, last_commit_request = ?, updated_at = ? WHERE id = ?").bind(requestId, Date.now(), lampId).run(),
     ).rejects.toThrow(/finished case/);
     expect(await lamp(lampId)).toBe("ON");
+  });
+});
+
+describe("admission limits", () => {
+  /** A ledger with small allowances, and visitors who are not the owner. */
+  async function small(vars: Record<string, string>) {
+    const ledger = await harness(vars);
+    const visitor = async (addressKey = ledger.address()) => {
+      const s = await ledger.call("createSession", { addressKey });
+      const actor = { sessionId: s.sessionId, token: s.token };
+      await ledger.call("editDraft", { actor, revision: 1, reason: "Lights out.", addressKey });
+      const file = (key?: string) => ledger.call("createCase", { actor, revision: 1, priority: "routine", fixtures: [], addressKey, key });
+      return { actor, addressKey, file, lampId: s.lampId };
+    };
+    return { ...ledger, visitor };
+  }
+  const refused = { code: "budget_exhausted" };
+
+  it("clamps every setting, and ignores nonsense", () => {
+    expect(limits({ PUBLIC_EXECUTIONS_PER_DAY: 1e12 }).PUBLIC_EXECUTIONS_PER_DAY).toBe(SETTINGS.PUBLIC_EXECUTIONS_PER_DAY.ceiling);
+    for (const nonsense of ["unlimited", "-1", "", "1.5", undefined]) {
+      expect(limits({ PUBLIC_EXECUTION_CUTOFF: nonsense }).PUBLIC_EXECUTION_CUTOFF).toBe(SETTINGS.PUBLIC_EXECUTION_CUTOFF.fallback);
+    }
+    expect(limits({ PUBLIC_SESSIONS_PER_DAY: "0" }).PUBLIC_SESSIONS_PER_DAY).toBe(0);
+  });
+
+  it("admits exactly the day's allowance when visitors arrive together", async () => {
+    const h2 = await small({ PUBLIC_EXECUTIONS_PER_DAY: String(3 * COSTS.case) });
+    try {
+      const visitors = [];
+      for (let i = 0; i < 10; i++) visitors.push(await h2.visitor());
+      const results = await Promise.allSettled(visitors.map((v) => v.file()));
+      expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(3);
+      expect(results.filter((r) => r.status === "rejected").map((r) => (r as PromiseRejectedResult).reason.code)).toEqual(Array(7).fill("budget_exhausted"));
+      expect(await h2.call("health", {})).toMatchObject({ admitting: false, closed: "day", publicCases: 3, allowance: { spentToday: 3 * COSTS.case } });
+      // The owner's runs are not part of the public's day.
+      const owner = await h2.open();
+      await h2.file(owner.actor);
+    } finally {
+      await h2.mf.dispose();
+    }
+  });
+
+  it("gives the allowance back the next day", async () => {
+    const h2 = await small({ PUBLIC_EXECUTIONS_PER_DAY: String(COSTS.case) });
+    try {
+      await (await h2.visitor()).file();
+      const late = await h2.visitor();
+      await expect(late.file()).rejects.toMatchObject(refused);
+      const today = new Date().toISOString().slice(0, 10);
+      await h2.db.prepare("UPDATE counters SET key = replace(key, ?, '2000-01-01')").bind(today).run();
+      await late.file();
+    } finally {
+      await h2.mf.dispose();
+    }
+  });
+
+  it("keeps one address from taking the whole day", async () => {
+    const h2 = await small({ EXECUTIONS_PER_ADDRESS_PER_DAY: String(COSTS.case) });
+    try {
+      const greedy = await h2.visitor("one-busy-address");
+      await greedy.file();
+      await expect(greedy.file()).rejects.toMatchObject(refused);
+      await (await h2.visitor()).file();
+    } finally {
+      await h2.mf.dispose();
+    }
+  });
+
+  it("stops at the month's cutoff, even between usage reports", async () => {
+    const h2 = await small({ PUBLIC_EXECUTION_CUTOFF: String(1000 + 2 * COSTS.case) });
+    try {
+      await h2.call("health", { usage: { executions: 1000, limit: 50_000 } });
+      await (await h2.visitor()).file();
+      await (await h2.visitor()).file();
+      const third = await h2.visitor();
+      await expect(third.file()).rejects.toMatchObject(refused);
+      // An unmoved figure does not forgive what was admitted after it.
+      await h2.call("health", { usage: { executions: 1000, limit: 50_000 } });
+      await expect(third.file()).rejects.toMatchObject(refused);
+      await h2.call("health", { usage: { executions: 1000 + 2 * COSTS.case, limit: 50_000 } });
+      await expect(third.file()).rejects.toMatchObject(refused);
+      expect(await h2.call("health", {})).toMatchObject({ admitting: false, closed: "month" });
+      // The provider's own limit binds whatever the settings say.
+      await h2.call("health", { usage: { executions: 990, limit: 1000 } });
+      const owner = await h2.open();
+      await expect(h2.file(owner.actor)).rejects.toMatchObject(refused);
+    } finally {
+      await h2.mf.dispose();
+    }
+  });
+
+  it("charges drills to the same day", async () => {
+    const h2 = await small({ PUBLIC_EXECUTIONS_PER_DAY: String(COSTS["notice-bench"]) });
+    try {
+      const v = await h2.visitor();
+      const drill = () => h2.call("createDrill", { actor: v.actor, kind: "notice-bench", detail: {}, addressKey: v.addressKey });
+      await drill();
+      await expect(drill()).rejects.toMatchObject(refused);
+      await expect(v.file()).rejects.toMatchObject(refused);
+    } finally {
+      await h2.mf.dispose();
+    }
+  });
+
+  it("keeps exhibits and receipts readable when nothing more can start", async () => {
+    const h2 = await small({ PUBLIC_EXECUTION_CUTOFF: "0", OPERATOR_EXECUTION_CUTOFF: "48000" });
+    try {
+      const owner = await h2.open();
+      const filed = await h2.file(owner.actor);
+      await h2.call("cancel", { actor: owner.actor, requestId: filed.requestId, addressKey: h2.address() });
+      await h2.call("sealReceipt", { requestId: filed.requestId });
+      await h2.call("publish", { operatorKey: "local-operator-key", requestId: filed.requestId, title: "Withdrawn" });
+      await expect((await h2.visitor()).file()).rejects.toMatchObject(refused);
+      expect(await h2.call("exhibits", {})).toHaveLength(1);
+      expect((await h2.call("exhibit", { requestId: filed.requestId })).status).toBe("CANCELED");
+      expect((await h2.call("receipt", { requestId: filed.requestId })).digest).toMatch(/^[0-9a-f]{64}$/);
+    } finally {
+      await h2.mf.dispose();
+    }
   });
 });

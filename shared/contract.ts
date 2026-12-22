@@ -5,6 +5,18 @@ import type { JournalEntry, PrimitiveProof } from "./primitives";
 /** Who is asking. The store checks the token against the session on every call. */
 export type Actor = { sessionId: string; token: string };
 
+/** What the ledger holds and whether it can take another case. Public figures only. */
+export type HealthView = {
+  publicSessionsToday: number;
+  publicCases: number;
+  publicDrills: number;
+  lastUsage: { executions: number; limit: number; at: number } | null;
+  admitting: boolean;
+  /** Which allowance is spent, when one is. */
+  closed: "day" | "month" | null;
+  allowance: { spentToday: number; perDay: number; monthlyCutoff: number; reopensAt: number };
+};
+
 export type LampView = { id: string; state: "ON" | "OFF"; version: number };
 
 export type DraftView = {
@@ -107,6 +119,8 @@ export type CaseView = {
   primitives: PrimitiveProof[];
   receiptSealed: boolean;
   feedback: boolean | null;
+  /** Set only on the committed copy served when the ledger cannot answer. */
+  savedAt?: number;
 };
 
 export type DrillMark = {
@@ -143,6 +157,7 @@ export type Exhibit = {
   status: CaseStatus;
   createdAt: number;
   observed: number;
+  savedAt?: number;
 };
 
 export type Verdict =
@@ -160,7 +175,7 @@ export type ValidatedCase = {
 export type StoreOps = {
   createSession: [{ addressKey: string; operatorKey?: string }, { sessionId: string; token: string; lampId: string; expiresAt: number }];
   desk: [{ actor: Actor }, DeskView];
-  editDraft: [{ actor: Actor; revision: number; reason: string; addressKey: string }, DraftView];
+  editDraft: [{ actor: Actor; revision: number; reason: string; addressKey: string }, DraftView & { announce: boolean }];
   createCase: [{ actor: Actor; revision: number; priority: Priority; fixtures: Fixture[]; addressKey: string; operatorKey?: string; key?: string }, { requestId: string; lampId: string; formHash: string; priority: Priority; repeated: boolean }];
   caseView: [{ actor: Actor; requestId: string }, CaseView];
   approve: [{ actor: Actor; requestId: string; nonce: string; addressKey: string }, { approved: true; nonceHash: string; repeated: boolean }];
@@ -198,7 +213,7 @@ export type StoreOps = {
   exhibits: [Record<string, never>, Exhibit[]];
   exhibit: [{ requestId: string }, CaseView];
   publish: [{ operatorKey: string; requestId: string; title: string }, null];
-  health: [{ usage?: { executions: number; limit: number } }, { publicSessionsToday: number; publicCases: number; publicDrills: number; lastUsage: { executions: number; limit: number; at: number } | null; admitting: boolean }];
+  health: [{ usage?: { executions: number; limit: number } }, HealthView];
 };
 
 export type StoreOp = keyof StoreOps;

@@ -43,6 +43,10 @@ export default function Guide() {
           <li>Open the receipt and try to forge it.</li>
           <li>Go to the stress desk and jam the press, or withdraw a case while it sleeps.</li>
         </ol>
+        <p>
+          No time, or no allowance left today? <a href="/demo/permit-demo.mp4">Watch the recorded walkthrough</a> (MP4, a
+          little over two minutes, no sound, captions on screen) or <Link href="/exhibits">read the finished cases</Link>.
+        </p>
         <ApplyButton />
       </section>
 

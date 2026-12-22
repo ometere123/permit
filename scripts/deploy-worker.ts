@@ -51,6 +51,7 @@ const config = JSON.parse(
 ) as Record<string, unknown> & { d1_databases: Array<Record<string, string>> };
 config.d1_databases[0]!.database_id = database.uuid;
 config.vars = {
+  ...(config.vars as Record<string, unknown> | undefined),
   OIDC_ISSUER: `https://oidc.vercel.com/${team}`,
   OIDC_AUDIENCE: `https://vercel.com/${team}`,
   OIDC_SUBJECT: `owner:${team}:project:${project}:environment:production`,

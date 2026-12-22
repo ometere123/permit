@@ -97,7 +97,17 @@ export const SCENARIOS: Record<string, (r: Recorder) => Promise<void>> = {
     r.check("then succeeded on a later attempt", steps(view, "press-stamp-ledger")[0]!.attempt > steps(view, "press-stamp-ledger", "failed")[0]!.attempt, steps(view, "press-stamp-ledger"));
     r.check("earlier step not re-run", steps(view, "stamp-case-file").length === 1 && steps(view, "record-application").length === 1, "one journal entry each");
     r.check("two stamps, no duplicate", (steps(view, "press-stamp-ledger")[0]!.detail as { stampsOnFile: number }).stampsOnFile === 2, steps(view, "press-stamp-ledger")[0]!.detail);
-    await guest.withdraw(id);
+
+    // Recovery is only shown if the case then goes all the way.
+    await guest.countersign(id);
+    const done = await guest.until(id, finished, "completion", 150);
+    r.check("the case then completed", done.status === "COMPLETED", done.status);
+    r.check("exactly one OFF transition", done.lamp.state === "OFF" && done.lamp.version === 2 && done.effect?.beforeVersion === 1 && done.effect.afterVersion === 2, { lamp: done.lamp, effect: done.effect });
+    const once = Object.fromEntries(["record-application", "stamp-case-file", "press-stamp-ledger"].map((s) => [s, steps(done, s).length]));
+    r.check("no completed step ran again", Object.values(once).every((n) => n === 1), once);
+    const filed = await guest.until(id, (v) => v.receiptSealed && v.nativeRuns.length >= 6 && v.nativeRuns.every((n) => n.spans.length > 0), "the records office and its traces", 240);
+    const main = filed.nativeRuns.find((n) => n.functionId === "process-case");
+    r.check("Inngest reports the retried run completed", main?.status === "COMPLETED", { runId: main?.runId, status: main?.status });
   },
 
   async invalid(r) {
@@ -201,6 +211,8 @@ export const SCENARIOS: Record<string, (r: Recorder) => Promise<void>> = {
     const guest = await ready(r);
     const first = await r.file(guest, { fixtures: ["slow-lever"] });
     const second = await r.file(guest, { fixtures: ["slow-lever"] });
+    // Sign both together, as the stress desk does, so they travel side by side.
+    await Promise.all([first, second].map((id) => guest.until(id, (v) => v.approval.nonce !== null, "both windows", 90)));
     await Promise.all([guest.countersign(first), guest.countersign(second)]);
     const a = await guest.until(first, finished, "first case", 150);
     const b = await guest.until(second, finished, "second case", 150);

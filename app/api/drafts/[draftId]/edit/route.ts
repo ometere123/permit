@@ -16,13 +16,13 @@ export const POST = handle(async (req, { params }: Context) => {
   }
   const desk = await store("desk", { actor: who });
   if (desk.draft.id !== draftId) throw new Refusal(404, "not_found", "No such draft on your desk.");
-  const draft = await store("editDraft", {
+  const { announce, ...draft } = await store("editDraft", {
     actor: who,
     revision: integer(input.revision),
     reason: input.reason,
     addressKey: addressKey(req),
   });
-  if (draft.reason.trim()) {
+  if (announce && draft.reason.trim()) {
     await inngest.send({
       ...draftEdited.create({ draftId: draft.id, revision: draft.revision, reason: draft.reason }),
       id: `draft:${draft.id}:${draft.revision}`,

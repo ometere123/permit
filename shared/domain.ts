@@ -73,15 +73,11 @@ export const TIMINGS = {
   caseDeadlineSeconds: 1200,
 } as const;
 
+/** Per-desk and per-minute limits. Daily and monthly allowances are in limits.ts. */
 export const BUDGET = {
-  publicSessionsPerDay: 40,
-  sessionsPerAddressPerHour: 8,
   casesPerSession: 3,
   drillsPerSession: 6,
-  editsPerSession: 80,
-  publicCasesTotal: 150,
-  publicDrillsTotal: 200,
-  executionPause: 25_000,
+  editsPerSession: 40,
   writesPerAddressPerMinute: 60,
 } as const;
 

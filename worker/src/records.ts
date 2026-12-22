@@ -1,11 +1,13 @@
 /** Reading the record, filing native evidence and issuing signed receipts. */
 import { canonical, sha256 } from "../../shared/canonical";
 import type { AttestationView, BatchView, CaseView, Exhibit, NativeRun, NoticeView, SignedReceipt, StoreArgs, StoreResult } from "../../shared/contract";
-import { BUDGET, caseNumber, type Department, type Fixture, isTerminal } from "../../shared/domain";
+import { caseNumber, type Department, type Fixture, isTerminal } from "../../shared/domain";
+import { COSTS, limits, nextUtcDay, utcDay } from "../../shared/limits";
 import { type JournalEntry, provePrimitives } from "../../shared/primitives";
 import { RECEIPT_LIMITS, RECEIPT_VERSION } from "../../shared/receipt";
 import { safeEqual } from "./auth";
 import { all, type Env, now, one, receiptKey, run, signDigest, spent, StoreError } from "./db";
+import { dayKey, monthRoom, readUsage, UNREPORTED } from "./budget";
 import { session } from "./visitor";
 import { effectOf, request, type RequestRow } from "./workflow";
 
@@ -245,22 +247,32 @@ export async function publicKey(env: Env): Promise<StoreResult<"receiptKey">> {
 
 export async function health(env: Env, a: StoreArgs<"health">): Promise<StoreResult<"health">> {
   if (a.usage) {
+    const before = await readUsage(env);
     await run(env.DB, "INSERT OR REPLACE INTO meta (key, value) VALUES ('usage', ?)", JSON.stringify({ executions: a.usage.executions, limit: a.usage.limit, at: now() }));
+    // Only a figure that has moved can be taken to include what we admitted.
+    if (before?.executions !== a.usage.executions) await run(env.DB, "DELETE FROM counters WHERE key = ?", UNREPORTED);
   }
-  const usage = await one<{ value: string }>(env.DB, "SELECT value FROM meta WHERE key = 'usage'");
-  const lastUsage = usage ? (JSON.parse(usage.value) as { executions: number; limit: number; at: number }) : null;
-  const day = new Date().toISOString().slice(0, 10);
-  const publicSessionsToday = await spent(env.DB, `sessions:public:${day}`);
-  const publicCases = await spent(env.DB, "cases:public");
-  const publicDrills = await spent(env.DB, "drills:public");
+  const at = now();
+  const set = limits(env);
+  const lastUsage = await readUsage(env);
+  const publicSessionsToday = await spent(env.DB, `sessions:public:${utcDay(at)}`);
+  const publicCases = await spent(env.DB, `cases:public:${utcDay(at)}`);
+  const publicDrills = await spent(env.DB, `drills:public:${utcDay(at)}`);
+  const spentToday = await spent(env.DB, dayKey(at));
+  const monthSpent = monthRoom(env, lastUsage, false) - (await spent(env.DB, UNREPORTED)) < COSTS.case;
+  const daySpent = spentToday + COSTS.case > set.PUBLIC_EXECUTIONS_PER_DAY || publicSessionsToday >= set.PUBLIC_SESSIONS_PER_DAY;
   return {
     publicSessionsToday,
     publicCases,
     publicDrills,
     lastUsage,
-    admitting:
-      publicCases < BUDGET.publicCasesTotal &&
-      publicSessionsToday < BUDGET.publicSessionsPerDay &&
-      (!lastUsage || lastUsage.executions < Math.min(BUDGET.executionPause, lastUsage.limit)),
+    admitting: !monthSpent && !daySpent,
+    closed: monthSpent ? "month" : daySpent ? "day" : null,
+    allowance: {
+      spentToday,
+      perDay: set.PUBLIC_EXECUTIONS_PER_DAY,
+      monthlyCutoff: set.PUBLIC_EXECUTION_CUTOFF,
+      reopensAt: nextUtcDay(at),
+    },
   };
 }

@@ -21,7 +21,7 @@ const from = values.from!;
 /** scenario → folder and the title each of its cases is published under. */
 const EXHIBITS: Record<string, { folder: string; titles: string[] }> = {
   success: { folder: "01-success", titles: ["An ordinary bedtime, fully authorised"] },
-  retry: { folder: "02-native-retry", titles: ["The stamp press jams once"] },
+  retry: { folder: "02-native-retry", titles: ["The stamp press jams once, and the case completes anyway"] },
   invalid: { folder: "03-permanent-rejection", titles: ["A form that should never have been filed"] },
   expiry: { folder: "04-approval-expired", titles: ["Nobody countersigned in time"] },
   cancel: { folder: "05-cancelled", titles: ["Withdrawn during the cooling-off"] },
@@ -31,7 +31,8 @@ const EXHIBITS: Record<string, { folder: string; titles: string[] }> = {
   "absent-department": { folder: "09-department-absent", titles: ["A department never turns up"] },
 };
 
-const run = JSON.parse(readFileSync(`${from}/scenarios.json`, "utf8")) as { summary: unknown; results: Record<string, { cases: string[] }> };
+type Result = { cases: string[]; notes: Record<string, unknown>; checks: { name: string; passed: boolean; observed: unknown }[] };
+const run = JSON.parse(readFileSync(`${from}/scenarios.json`, "utf8")) as { summary: unknown; results: Record<string, Result> };
 const get = async <T>(path: string): Promise<T> => {
   const res = await fetch(`${base}${path}`, { headers: { accept: "application/json" } });
   if (!res.ok) throw new Error(`${res.status} for ${path}`);
@@ -42,6 +43,7 @@ const json = (file: string, value: unknown) => writeFileSync(file, `${JSON.strin
 const status = await get<{ revision: string | null; connection: string }>("/api/status");
 const key = await get<{ publicKey: JsonWebKey; keyId: string }>("/api/receipt-key");
 const index: Record<string, unknown>[] = [];
+const views = new Map<string, { view: CaseView; dir: string }>();
 
 for (const [scenario, exhibit] of Object.entries(EXHIBITS)) {
   const cases = run.results[scenario]?.cases ?? [];
@@ -64,6 +66,7 @@ for (const [scenario, exhibit] of Object.entries(EXHIBITS)) {
     const report = await verifyReceipt(signed, key.publicKey, { requestId: id });
     const dir = `${from}/cases/${exhibit.folder}${exhibit.titles.length > 1 ? `-${i + 1}` : ""}`;
     mkdirSync(dir, { recursive: true });
+    views.set(`${scenario}:${i}`, { view, dir: dir.slice(from.length + 1) });
     json(`${dir}/request.json`, {
       id,
       caseNumber: view.caseNumber,
@@ -103,6 +106,49 @@ for (const [scenario, exhibit] of Object.entries(EXHIBITS)) {
 }
 
 json(`${from}/index.json`, { target: base, revision: status.revision, connection: status.connection, receiptKeyId: key.keyId, capturedAt: new Date().toISOString(), cases: index });
+
+// Contention: what Inngest says about the two lever runs, beside what the lever recorded.
+const levers = [0, 1].map((i) => views.get(`compete:${i}`)).filter((c) => c !== undefined);
+if (levers.length === 2) {
+  const pulls = levers.map(({ view, dir }) => {
+    const native = view.nativeRuns.find((n) => n.functionId === "pull-lever")!;
+    const step = view.journal.find((j) => j.stepId === "throw-the-lever" && j.status === "ok")!.detail as { startedAt: number; endedAt: number };
+    const iso = (at: number) => new Date(at).toISOString();
+    return { case: dir, lamp: view.lamp.id, runId: native.runId, queuedAt: native.queuedAt!, leverStartedAt: iso(step.startedAt), leverEndedAt: iso(step.endedAt), outcome: view.status, effect: view.effect };
+  });
+  pulls.sort((a, b) => a.leverStartedAt.localeCompare(b.leverStartedAt));
+  const [first, second] = pulls as [(typeof pulls)[number], (typeof pulls)[number]];
+  json(`${from}/concurrency.json`, {
+    key: "event.data.lampId",
+    limit: 1,
+    sameLamp: first.lamp === second.lamp,
+    secondQueuedBeforeFirstFinished: Date.parse(second.queuedAt) < Date.parse(first.leverEndedAt),
+    secondWaitedMs: Date.parse(second.leverStartedAt) - Date.parse(second.queuedAt),
+    pullsOverlapped: Date.parse(second.leverStartedAt) < Date.parse(first.leverEndedAt),
+    effects: pulls.filter((p) => p.effect).length,
+    pulls,
+  });
+}
+
+// Every case on public display, not only the ones published just now.
+const shown = await get<{ id: string; title: string; status: string }[]>("/api/exhibits");
+const audited = [];
+const copy = { capturedAt: Date.now(), exhibits: shown, views: {} as Record<string, CaseView>, receipts: {} as Record<string, SignedReceipt> };
+for (const e of shown) {
+  const view = await get<CaseView>(`/api/exhibits/${e.id}`);
+  const signed = await get<SignedReceipt>(`/api/requests/${e.id}/receipt`);
+  const report = await verifyReceipt(signed, key.publicKey, { requestId: e.id });
+  const body = signed.receipt as { status?: string };
+  audited.push({ id: e.id, title: e.title, status: view.status, receiptValid: report.valid, receiptAgrees: body.status === view.status, redacted: view.sessionId === "redacted" && view.approval.nonce === null, nativeRuns: view.nativeRuns.length, untraced: view.nativeRuns.filter((n) => n.spans.length === 0).length });
+  copy.views[e.id] = view;
+  copy.receipts[e.id] = signed;
+}
+json(`${from}/exhibit-audit.json`, audited);
+// Served by the site only when the live ledger cannot answer.
+writeFileSync("shared/snapshot.json", `${JSON.stringify(copy)}
+`);
+const unsound = audited.filter((a) => !a.receiptValid || !a.receiptAgrees || !a.redacted || a.untraced > 0);
+console.log(`${audited.length - unsound.length}/${audited.length} public exhibits sound`);
 
 if (process.env.INNGEST_SIGNING_KEY) {
   const experiments: Record<string, unknown> = {};
@@ -146,4 +192,38 @@ if (process.env.INNGEST_SIGNING_KEY) {
   json(`${from}/drill-runs.json`, runs);
   console.log(`${runs.filter((r) => !r.unavailable).length}/${runs.length} drill runs confirmed by Inngest`);
 }
-if (index.some((c) => !c.receiptValid)) process.exit(1);
+// The twelve-primitive proof matrix, written from what was just captured.
+const where = (name: string) => views.get(name);
+const spanOf = (name: string, stepName: string) => {
+  const c = where(name);
+  const found = c?.view.nativeRuns.flatMap((n) => n.spans.map((s) => ({ ...s, runId: n.runId }))).find((s) => s.name === stepName);
+  return c && found ? `\`${found.name}\` (${found.type}) in run \`${found.runId}\`, [${c.dir}](${c.dir}/traces.json)` : "**not captured**";
+};
+const runOf = (name: string, functionId: string) => where(name)?.view.nativeRuns.find((n) => n.functionId === functionId);
+const notes = (scenario: string) => run.results[scenario]?.notes ?? {};
+const markRuns = (scenario: string) => [...new Set(((notes(scenario).marks ?? []) as { runId: string }[]).map((m) => `\`${m.runId}\``))];
+const retried = where("retry:0")?.view.journal.filter((j) => j.stepId === "press-stamp-ledger") ?? [];
+const rejected = runOf("invalid:0", "process-case");
+const cancelled = runOf("cancel:0", "process-case");
+const race = levers.length === 2 ? (JSON.parse(readFileSync(`${from}/concurrency.json`, "utf8")) as { secondWaitedMs: number; effects: number; pulls: { runId: string }[] }) : null;
+const gaps = (notes("priority").gapsMs ?? []) as number[];
+const order = (notes("priority").startOrder ?? []) as string[];
+const rows: [string, string, string][] = [
+  ["1 Durable steps", `The stamp press failed on attempt ${retried[0]?.attempt} and succeeded on attempt ${retried[1]?.attempt}; the case then ${where("retry:0")?.view.status}. No earlier step ran again.`, `run \`${retried[0]?.runId}\`, [event ledger](${where("retry:0")?.dir}/event-ledger.ndjson)`],
+  ["2 Fail fast", `A blank form ended the run ${rejected?.status} after one attempt, with no retries.`, `run \`${rejected?.runId}\`, [trace](${where("invalid:0")?.dir}/traces.json)`],
+  ["3 Invoke", "The case called the Photonic Audit and waited for its answer.", spanOf("success:0", "call-photonic-audit")],
+  ["4 Wait for event", "The case stopped until this applicant countersigned.", spanOf("success:0", "await-countersignature-0")],
+  ["5 Sleep and cancel", `Withdrawn during the cooling-off: run ${cancelled?.status}, lever never ran.`, `run \`${cancelled?.runId}\`, [trace](${where("cancel:0")?.dir}/traces.json)`],
+  ["6 Concurrency keys", `Two cases, one lamp: the second lever run waited ${race ? (race.secondWaitedMs / 1000).toFixed(1) : "?"} s behind the first; ${race?.effects} effect.`, `runs ${race?.pulls.map((p) => `\`${p.runId}\``).join(", ")}, [concurrency.json](concurrency.json)`],
+  ["7 Throttling", `Six audits started ${Math.min(...gaps)}–${Math.max(...gaps)} ms apart under a limit of one per 3 s.`, `[drill-runs.json](drill-runs.json)`],
+  ["8 Debounce", "Six draft edits opened one preview run, which read revision 6.", `run ${markRuns("debounce").join(", ")}`],
+  ["9 Fan-out", "One event per department, each starting its own run.", spanOf("success:0", "fan-out-departments")],
+  ["10 Priority", `The urgent file, sent sixth, started number ${order.indexOf("urgent-6") + 1}.`, `[drill-runs.json](drill-runs.json)`],
+  ["11 Batching", `Twelve stamps were written in batches of ${((notes("batch").batchSizes ?? []) as number[]).join(", ")}.`, `runs ${markRuns("batch").join(", ")}`],
+  ["12 Agent evals", "A writer chosen by experiment; its notice scored in Inngest.", `${spanOf("success:0", "notice-style")}; [experiments.json](experiments.json)`],
+];
+writeFileSync(
+  `${from}/PROOF.md`,
+  `# Twelve primitives, twelve proof pointers\n\nGenerated by \`npm run evidence\` from revision \`${status.revision}\` on ${new Date().toISOString()}.\nRun IDs are Inngest Cloud's. The free plan keeps a trace for 24 hours; the copies linked here are what was read from it.\n\n| Primitive | What was observed | Proof |\n|---|---|---|\n${rows.map((r) => `| ${r.join(" | ")} |`).join("\n")}\n`,
+);
+if (unsound.length || index.some((c) => !c.receiptValid)) process.exit(1);

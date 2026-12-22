@@ -2,7 +2,9 @@
 import { canonical, formHash, randomHex, sha256 } from "../../shared/canonical";
 import type { Actor, CaseSummary, DeskView, DraftView, DrillView, StoreArgs, StoreResult } from "../../shared/contract";
 import { BUDGET, type CaseStatus, type Fixture, type Priority, REASON_MAX, TIMINGS } from "../../shared/domain";
+import { COSTS, limits, utcDay } from "../../shared/limits";
 import { safeEqual } from "./auth";
+import { charge, monthRoom, readUsage, UNREPORTED } from "./budget";
 import { all, type Env, NOT_TERMINAL, now, one, run, StoreError, take } from "./db";
 
 type SessionRow = { id: string; token_hash: string; lamp_id: string; draft_id: string; operator: number; expires_at: number };
@@ -24,13 +26,6 @@ async function writeRate(env: Env, addressKey: string) {
   if (!(await take(env.DB, `writes:${addressKey}:${minute}`, BUDGET.writesPerAddressPerMinute, now() + 120_000))) {
     throw new StoreError("rate_limited", "Too many requests from this address. The clerk needs a minute.");
   }
-}
-
-async function admitting(env: Env) {
-  const usage = await one<{ value: string }>(env.DB, "SELECT value FROM meta WHERE key = 'usage'");
-  if (!usage) return true;
-  const { executions, limit } = JSON.parse(usage.value) as { executions: number; limit: number };
-  return executions < Math.min(BUDGET.executionPause, limit);
 }
 
 /** Removes a few expired sessions each time a new one is made. Exhibits are kept. */
@@ -72,12 +67,12 @@ export async function createSession(env: Env, args: StoreArgs<"createSession">):
   if (!operator) {
     const at = now();
     const hour = Math.floor(at / 3_600_000);
-    const day = new Date(at).toISOString().slice(0, 10);
-    if (!(await take(env.DB, `sessions:addr:${args.addressKey}:${hour}`, BUDGET.sessionsPerAddressPerHour, at + 7_200_000))) {
+    const set = limits(env);
+    if (!(await take(env.DB, `sessions:addr:${args.addressKey}:${hour}`, set.SESSIONS_PER_ADDRESS_PER_HOUR, at + 7_200_000))) {
       throw new StoreError("rate_limited", "This address has opened several desks already. Try again within the hour.");
     }
-    if (!(await take(env.DB, `sessions:public:${day}`, BUDGET.publicSessionsPerDay, at + 172_800_000))) {
-      throw new StoreError("budget_exhausted", "The Department has seen its visitor allowance for today. The public exhibits remain open.");
+    if (set.PUBLIC_SESSIONS_PER_DAY < 1 || !(await take(env.DB, `sessions:public:${utcDay(at)}`, set.PUBLIC_SESSIONS_PER_DAY, at + 172_800_000))) {
+      throw new StoreError("budget_exhausted", "The Department has seen all of today's visitors. It reopens at 00:00 UTC. The public exhibits remain open.");
     }
   }
   await sweep(env);
@@ -132,14 +127,18 @@ export async function desk(env: Env, { actor }: StoreArgs<"desk">): Promise<Desk
   };
 }
 
-export async function editDraft(env: Env, args: StoreArgs<"editDraft">): Promise<DraftView> {
+export async function editDraft(env: Env, args: StoreArgs<"editDraft">): Promise<DraftView & { announce: boolean }> {
   const s = await session(env, args.actor);
   await writeRate(env, args.addressKey);
   if (typeof args.reason !== "string" || args.reason.length > REASON_MAX) {
     throw new StoreError("invalid", `The reason must be at most ${REASON_MAX} characters.`);
   }
   const current = await readDraft(env, s.draft_id);
-  if (args.revision === current.revision && args.reason === current.reason) return draftView(current);
+  // The preview clerk is only told while the month still has room for it.
+  const room = monthRoom(env, await readUsage(env), s.operator === 1);
+  const unreported = (await one<{ value: number }>(env.DB, "SELECT value FROM counters WHERE key = ?", UNREPORTED))?.value ?? 0;
+  const announce = unreported + COSTS.preview <= room;
+  if (args.revision === current.revision && args.reason === current.reason) return { ...draftView(current), announce };
   if (args.revision !== current.revision + 1) {
     throw new StoreError("conflict", `Stale draft revision. The desk holds revision ${current.revision}.`);
   }
@@ -155,7 +154,7 @@ export async function editDraft(env: Env, args: StoreArgs<"editDraft">): Promise
     s.draft_id,
   );
   if (changed !== 1) throw new StoreError("conflict", "Another edit arrived first.");
-  return draftView(await readDraft(env, s.draft_id));
+  return { ...draftView(await readDraft(env, s.draft_id)), announce };
 }
 
 type Filed = { id: string; lamp_id: string; form_hash: string; priority: Priority };
@@ -189,10 +188,6 @@ export async function createCase(env: Env, args: StoreArgs<"createCase">): Promi
   const draft = await readDraft(env, s.draft_id);
   if (args.revision !== draft.revision) throw new StoreError("conflict", `Stale draft revision. The desk holds revision ${draft.revision}.`);
   if (!draft.reason.trim() && !fixtures.includes("invalid-form")) throw new StoreError("invalid", "State a reason before filing.");
-  if (!(await admitting(env))) {
-    throw new StoreError("budget_exhausted", "New cases are paused to stay inside the free execution allowance. The public exhibits remain open.");
-  }
-
   let lampId = s.lamp_id;
   if (fixtures.includes("already-off")) {
     // A real lamp that is really off: the broom cupboard's.
@@ -215,10 +210,13 @@ export async function createCase(env: Env, args: StoreArgs<"createCase">): Promi
   });
   const previewed = draft.preview_revision === draft.revision && draft.revision > 0;
   const at = now();
-  const pool = `cases:${s.operator ? "operator" : "public"}`;
+  const operator = s.operator === 1;
+  const pool = operator ? "cases:operator" : `cases:public:${utcDay(at)}`;
+  const budget = await charge(env, { cost: COSTS.case, operator, addressKey: args.addressKey });
   const db = env.DB;
-  // One transaction: the key is claimed, both limits are checked and the case
-  // is filed together, so simultaneous submissions cannot slip past either.
+  // One transaction: the key is claimed, the desk limit and the budget are
+  // checked and the case is filed together, so simultaneous submissions cannot
+  // slip past any of them.
   await db.batch([
     db.prepare("INSERT OR IGNORE INTO submissions (session_id, key, request_id) VALUES (?,?,?)").bind(s.id, key, requestId),
     db.prepare(
@@ -227,16 +225,17 @@ export async function createCase(env: Env, args: StoreArgs<"createCase">): Promi
        SELECT ?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,'SUBMITTED',?13,?14,?14
        WHERE EXISTS (SELECT 1 FROM submissions WHERE session_id = ?2 AND key = ?15 AND request_id = ?1)
          AND (SELECT COUNT(*) FROM requests WHERE session_id = ?2) < ?16
-         AND COALESCE((SELECT value FROM counters WHERE key = ?17), 0) < ?18`,
+         AND ${budget.fits}`,
     ).bind(
       requestId, s.id, lampId, draft.id, draft.revision, reason, hash, lamp.version, priority, canonical(fixtures),
       previewed ? "previewed" : "skipped", previewed ? draft.preview_run_id : null,
-      at + TIMINGS.caseDeadlineSeconds * 1000, at, key, BUDGET.casesPerSession, pool, BUDGET.publicCasesTotal,
+      at + TIMINGS.caseDeadlineSeconds * 1000, at, key, BUDGET.casesPerSession,
     ),
     db.prepare(
-      `INSERT INTO counters (key, value) SELECT ?1, 1 WHERE EXISTS (SELECT 1 FROM requests WHERE id = ?2)
+      `INSERT INTO counters (key, value, expires_at) SELECT ?1, 1, ?3 WHERE EXISTS (SELECT 1 FROM requests WHERE id = ?2)
        ON CONFLICT (key) DO UPDATE SET value = value + 1`,
-    ).bind(pool, requestId),
+    ).bind(pool, requestId, operator ? null : at + 172_800_000),
+    ...budget.record("requests", requestId),
     db.prepare(
       "DELETE FROM submissions WHERE session_id = ?1 AND key = ?2 AND request_id = ?3 AND NOT EXISTS (SELECT 1 FROM requests WHERE id = ?3)",
     ).bind(s.id, key, requestId),
@@ -249,7 +248,7 @@ export async function createCase(env: Env, args: StoreArgs<"createCase">): Promi
     "budget_exhausted",
     (count?.n ?? 0) >= BUDGET.casesPerSession
       ? `A desk may file ${BUDGET.casesPerSession} cases. Open a new desk to file more.`
-      : "The Department's case allowance is spent. The public exhibits remain open.",
+      : `${(await budget.refusal()) ?? "The case could not be filed."} The public exhibits remain open.`,
   );
 }
 
@@ -316,7 +315,8 @@ export async function feedback(env: Env, args: StoreArgs<"feedback">): Promise<S
 export async function createDrill(env: Env, args: StoreArgs<"createDrill">): Promise<StoreResult<"createDrill">> {
   const s = await session(env, args.actor);
   await writeRate(env, args.addressKey);
-  if (!(await admitting(env))) throw new StoreError("budget_exhausted", "Drills are paused to protect the free execution allowance.");
+  const operator = s.operator === 1;
+  const budget = await charge(env, { cost: COSTS[args.kind], operator, addressKey: args.addressKey });
   const drillId = `drl_${randomHex(10)}`;
   const db = env.DB;
   await db.batch([
@@ -324,15 +324,16 @@ export async function createDrill(env: Env, args: StoreArgs<"createDrill">): Pro
       `INSERT INTO drills (id, session_id, kind, detail, created_at)
        SELECT ?1,?2,?3,?4,?5
        WHERE (SELECT COUNT(*) FROM drills WHERE session_id = ?2) < ?6
-         AND (?7 = 1 OR COALESCE((SELECT value FROM counters WHERE key = 'drills:public'), 0) < ?8)`,
-    ).bind(drillId, s.id, args.kind, canonical(args.detail), now(), BUDGET.drillsPerSession, s.operator, BUDGET.publicDrillsTotal),
+         AND ${budget.fits}`,
+    ).bind(drillId, s.id, args.kind, canonical(args.detail), now(), BUDGET.drillsPerSession),
     db.prepare(
-      `INSERT INTO counters (key, value) SELECT 'drills:public', 1 WHERE ?1 = 0 AND EXISTS (SELECT 1 FROM drills WHERE id = ?2)
+      `INSERT INTO counters (key, value, expires_at) SELECT ?1, 1, ?3 WHERE EXISTS (SELECT 1 FROM drills WHERE id = ?2)
        ON CONFLICT (key) DO UPDATE SET value = value + 1`,
-    ).bind(s.operator, drillId),
+    ).bind(operator ? "drills:operator" : `drills:public:${utcDay(now())}`, drillId, operator ? null : now() + 172_800_000),
+    ...budget.record("drills", drillId),
   ]);
   if (!(await one(env.DB, "SELECT 1 FROM drills WHERE id = ?", drillId))) {
-    throw new StoreError("budget_exhausted", "This desk, or the public allowance, has no drills left.");
+    throw new StoreError("budget_exhausted", (await budget.refusal()) ?? "This desk has no drills left. Open a new desk for more.");
   }
   return { drillId };
 }

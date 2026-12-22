@@ -5,6 +5,16 @@
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": true },
+  // Public admission, explained and clamped in shared/limits.ts. Change a figure
+  // here and run `npm run deploy:ledger`; no web deployment is needed.
+  "vars": {
+    "PUBLIC_SESSIONS_PER_DAY": 400,
+    "SESSIONS_PER_ADDRESS_PER_HOUR": 8,
+    "PUBLIC_EXECUTIONS_PER_DAY": 4000,
+    "EXECUTIONS_PER_ADDRESS_PER_DAY": 1000,
+    "PUBLIC_EXECUTION_CUTOFF": 45000,
+    "OPERATOR_EXECUTION_CUTOFF": 48000
+  },
   // The database id is written by scripts/deploy-worker.ts at deploy time.
   "d1_databases": [{ "binding": "DB", "database_name": "permit-ledger", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }]
 }

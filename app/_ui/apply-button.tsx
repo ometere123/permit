@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { api } from "./api";
@@ -34,7 +35,11 @@ export function ApplyButton({ children = "Apply to switch it off", fresh = false
       <button type="button" className="button button-primary" onClick={open} disabled={busy}>
         {busy ? "Fetching you a desk…" : children}
       </button>
-      {problem ? <span role="alert" className="problem">{problem}</span> : null}
+      {problem ? (
+        <span role="alert" className="problem">
+          {problem} <Link href="/exhibits">Read a finished case</Link> or <a href="/demo/permit-demo.mp4">watch the recording</a>.
+        </span>
+      ) : null}
     </span>
   );
 }

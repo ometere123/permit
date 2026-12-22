@@ -1,6 +1,8 @@
+import { after } from "next/server";
 import { DRILL_PLAN, runDrill } from "@/src/server/drills";
 import { actor, addressKey, body, handle, id, Refusal, reply } from "@/src/server/http";
 import { store } from "@/src/server/store";
+import { reportUsage } from "@/src/server/usage";
 import { DRILLS, type DrillKind } from "@/shared/domain";
 
 export const maxDuration = 30;
@@ -24,5 +26,6 @@ export const POST = handle(async (req) => {
     detail: { ...DRILL_PLAN[kind], ...(replay ? { requestId: replay.id } : {}) },
   });
   await runDrill(kind, drillId, replay);
+  after(reportUsage);
   return reply({ drillId }, 201);
 });

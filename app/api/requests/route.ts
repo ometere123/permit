@@ -1,7 +1,9 @@
+import { after } from "next/server";
 import { inngest } from "@/src/inngest/client";
 import { caseRequested } from "@/src/inngest/events";
 import { actor, addressKey, body, handle, integer, operatorKey, Refusal, reply } from "@/src/server/http";
 import { store } from "@/src/server/store";
+import { reportUsage } from "@/src/server/usage";
 import { FIXTURES, type Fixture } from "@/shared/domain";
 
 /** Files an application: an immutable form first, then the event that starts its case. */
@@ -32,5 +34,6 @@ export const POST = handle(async (req) => {
     await store("dispatchFailed", { requestId: filed.requestId, message: "The filing event could not be delivered to Inngest." });
     throw error;
   }
+  after(reportUsage);
   return reply(filed, 201);
 });

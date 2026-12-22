@@ -1,5 +1,6 @@
 "use client";
 
+import { SavedCopy } from "./saved-copy";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api, useRecord } from "./api";
@@ -83,6 +84,7 @@ export function CaseRoom({ requestId, desk }: { requestId: string; desk?: string
             {desk ? "" : " · public exhibit, read only"}
           </p>
           <h1 aria-live="polite">{words.line}</h1>
+          {view.savedAt ? <SavedCopy at={view.savedAt} /> : null}
           {view.statusReason && words.tone === "refused" ? <p className="reason">{view.statusReason}</p> : null}
         </div>
         <p className="stopwatch">

@@ -1,0 +1,17 @@
+{
+  "measuredAt": "2026-12-22T04:38:50Z",
+  "revision": "efab56af7b13d648d44a1dd475a68e740d2c09c6",
+  "scenario": "success",
+  "executionsBefore": 1203,
+  "executionsAfter": 1254,
+  "executionsPerCase": 51,
+  "note": "Inngest account usage, read with nothing else running, before and after one case including its Records Office run.",
+  "drills": {
+    "method": "account usage before and after running one drill alone, after it had settled",
+    "debounce-burst": 2,
+    "queue-priority": 12,
+    "batch-flood": 6,
+    "notice-bench": 72,
+    "measuredAt": "2026-12-22"
+  }
+}

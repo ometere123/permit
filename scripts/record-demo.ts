@@ -3,7 +3,7 @@
  * the screenshots. Nothing is staged: every screen is what the browser showed.
  * The captions along the bottom are added by this script.
  *
- *   npm run demo -- --base https://… [--video docs/demo] [--shots docs/screenshots]
+ *   npm run demo -- --base https://… [--video public/demo] [--shots docs/screenshots]
  *
  * Writes <video>/permit-demo.mp4 (needs ffmpeg) and PNG screenshots.
  */
@@ -17,7 +17,7 @@ import { chromium, devices, type Page } from "@playwright/test";
 const { values } = parseArgs({
   options: {
     base: { type: "string", default: "http://localhost:3000" },
-    video: { type: "string", default: "docs/demo" },
+    video: { type: "string", default: "public/demo" },
     shots: { type: "string", default: "docs/screenshots" },
   },
 });
