@@ -7,31 +7,38 @@ For whoever picks this up next. Deadline: **23 December, 11:59 p.m. ET**
 
 | Area | State |
 |---|---|
-| Workflow (9 functions, 12 primitives) | Built. Exercised against the local Inngest dev server |
-| Ledger Worker and D1 | Deployed to Cloudflare. Unauthenticated calls answer 401 |
-| Site (six pages and exhibits) | Deployed once to https://permit-illumination.vercel.app |
-| Live workflow in Inngest Cloud | **Not connected.** See the blocker |
+| Workflow (8 functions, 12 primitives) | Running in Inngest Cloud through the deployed app |
+| Ledger Worker and D1 | Deployed, with the daily refilling allowances |
+| Site | https://permit-illumination.vercel.app serves `efab56a`; `main` is ahead |
+| Evidence | Captured from production: [EVIDENCE.md](EVIDENCE.md), [ACCEPTANCE.md](ACCEPTANCE.md) |
 | Tests | Unit, ledger, browser, accessibility and API refusal tests; CI in `.github/workflows/ci.yml` |
 
-## Blocker (needs the owner)
+## One thing outstanding: deploy `main`
 
-Add `INNGEST_EVENT_KEY` and `INNGEST_SIGNING_KEY` to the Vercel project for
-**Production**:
-Vercel dashboard → project `permit-illumination` → Settings → Environment Variables.
+On 22 December Vercel refused a deployment: the account's free plan allows 100 a
+day and they were used up, mostly by other projects on the same account that
+deploy on every push. Do not upgrade and do not work around it.
 
-Until then `/api/inngest` returns 500 and filing a case cannot start a run.
+When it is accepted:
 
-## Then, in order
-
-1. Create one production deployment of `main` (auto-deploy is off on purpose).
+1. Create **one** production deployment of `main`.
 2. `curl -X PUT https://permit-illumination.vercel.app/api/inngest`
-3. `npm run scenarios -- --base https://permit-illumination.vercel.app --out evidence/cloud`
-   with `PERMIT_OPERATOR_KEY` set from `.local/operator-key` (or redeploy the
-   ledger to rotate it).
-4. Confirm the experiment and scores appear in Inngest Cloud.
-5. Publish a few finished cases as exhibits (`POST /api/exhibits`).
-6. Update EVIDENCE.md and ACCEPTANCE.md from what was observed.
-7. Record the walkthrough; screenshots from the live site.
+3. `GET /api/status`: `revision` must be the deployed commit.
+4. With `PERMIT_OPERATOR_KEY` from `.local/operator-key`:
+   `npm run scenarios -- --base https://permit-illumination.vercel.app --out evidence/cloud`
+5. `npm run evidence -- --base … --from evidence/cloud`, `npm run measure -- evidence/cloud`
+6. `PERMIT_BASE_URL=… npx playwright test --trace off` and `npm run race -- --base … --out evidence/cloud`
+7. Check `/demo/permit-demo.mp4` answers and the guide links to it. Re-record with
+   `npm run demo -- --base …` only if the recording no longer matches.
+8. Update the revision in EVIDENCE.md and ACCEPTANCE.md.
+
+If it cannot be deployed in time, submit as it stands: production at `efab56a`
+passed everything in EVIDENCE.md.
+
+## The owner's part
+
+See "Before pressing submit" in [docs/SUBMISSION.md](docs/SUBMISSION.md). Ask
+Inngest about eligibility from Nigeria; it is not published.
 
 ## Rules to keep
 
