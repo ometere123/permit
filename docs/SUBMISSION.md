@@ -1,6 +1,8 @@
 # Submission pack
 
-The entry is submitted by its owner. Nothing here has been submitted.
+The owner reports the form submitted on 22 December 2026. It cannot be edited, so
+the deployed URL, the repository, the film's address and length, and every claim
+in the pitch stay as written below.
 
 ## Competition facts (checked 22 December 2026)
 
@@ -15,28 +17,10 @@ and the [raffle rules](https://www.inngest.com/12-days-of-workflows/raffle-rules
 | Requirements | All twelve primitives; "one simple thing, in the most complicated way you can make work"; deployed where it can be tried, code in a public GitHub repo; "Make it weird!" |
 | Course repository | The page also says "Start from the course repo". It is not among the four rules above. PERMIT was written new, not forked from it |
 | Form fields | Name, email, company, LinkedIn profile, deployed URL, GitHub repo URL, pitch, and "My workflow uses all twelve primitives" |
-| **Eligibility from Nigeria** | **Unresolved.** The competition page states no eligibility or country terms for the build-a-thon. The raffle rules (US residents only) say the build-a-thon "is a skill-based contest with its own terms", but those terms are not published on the pages read |
+| Eligibility from Nigeria | Confirmed by the owner. The published pages: The competition page states no eligibility or country terms for the build-a-thon. The raffle rules (US residents only) say the build-a-thon "is a skill-based contest with its own terms", but those terms are not published on the pages read |
 | Judging criteria, originality, ownership, prize tax | **Unresolved.** Not published for the build-a-thon |
 
-### Ask the organizer
-
-Email **hello@inngest.com**, the address printed in Inngest's raffle rules and
-terms. Inngest's [Discord](https://www.inngest.com/discord) is a second route.
-Send it before submitting; the deadline is close.
-
-> Subject: 12 Days of Workflows build-a-thon: eligibility from Nigeria
->
-> Hello,
->
-> I plan to enter the build-a-thon and I live in Nigeria. Your raffle rules say
-> the build-a-thon has its own terms, but I could not find them.
->
-> 1. Can a resident of Nigeria enter and receive a prize?
-> 2. Where are the build-a-thon's terms and judging criteria?
->
-> Thank you.
-
-## The form
+## The form, as submitted
 
 It is on the [competition page](https://www.inngest.com/12-days-of-workflows#build-a-thon).
 Every field is required, and LinkedIn accepts only a linkedin.com link.
@@ -69,7 +53,7 @@ The form has no field for these. The pitch links the film; the README links the 
 
 **Pitch — why is it weird, and why does it work?**
 
-The form allows 500 characters; this is about 460. Paste it as it is.
+The form allows 500 characters; this is about 460.
 
 ```text
 To switch off one light bulb, you need a permit, four departments and a mandatory pause in case you have feelings about it.
@@ -87,16 +71,16 @@ if asked.
 1. Front page: the bulb is on. Press **Apply to switch it off**.
 2. Type a reason and watch the preview clerk wait for you to stop.
 3. File, then countersign when asked.
-4. Watch the seals ink; the bulb goes dark at the end.
+4. Watch the seals ink, then the lights-out. Press any seal to read its file.
 5. Open the receipt, then try one of the forgery buttons.
 6. On the stress desk, jam the stamp press or run **File both**.
 
 No allowance or no time: the [film](../public/demo/permit-demo.mp4) and the
 [public exhibits](https://permit-illumination.vercel.app/exhibits).
 
-## Before pressing submit
+## Until judging ends
 
-- [ ] Ask about eligibility (above).
-- [ ] Open the site once and switch off a lamp.
-- [ ] Optional: screenshot a few runs in your Inngest dashboard. The free plan keeps traces for 24 hours.
-- [ ] Fill in name, email, company and LinkedIn yourself, tick the box, and press submit before 05:59 Lagos time on 24 December.
+- Keep the site, the repository and `/demo/permit-demo.mp4` where they are.
+- Inngest keeps traces for 24 hours on the free plan: screenshot a few runs in
+  your dashboard if you want to show them live on 29 December.
+- Check `GET /api/status` before the livestream (see [OPERATIONS.md](../OPERATIONS.md)).

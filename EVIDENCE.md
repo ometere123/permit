@@ -6,36 +6,38 @@ What has been observed, where, and what has not. Updated 22 December 2026.
 
 | Piece | Revision |
 |---|---|
-| Site and `/api/inngest` (Vercel) | `b4e6f1a` |
-| Ledger Worker and D1 (Cloudflare) | `3ad575a` |
+| Site and `/api/inngest` (Vercel) | `98ef72d` |
+| Ledger Worker and D1 (Cloudflare) | `7d3e215` |
 
 [revisions.json](evidence/cloud/revisions.json) records how each was checked
 against the provider. Later commits add records and documents only.
 
 ## Which run saw which revision
 
-Not everything was rerun for every change, so each record keeps the revision it
-was taken on. All times are 22 December, UTC.
+Each record keeps the revision it was taken on. All times are 22 December, UTC.
+Everything run here was automated; no figure below comes from a human visitor.
 
 | Record | Time | Site | Ledger |
 |---|---|---|---|
-| Scenario suite: 16 of 16 scenarios, 60 of 60 checks ([scenarios.json](evidence/cloud/scenarios.json)) | 07:35 | `5ce4908` | `151f14f` |
-| The exhibits, case bundles, contention, drill and experiment records from that suite | 07:40 | `5ce4908` | `151f14f` |
-| One guest application, start to finish ([guest-journey](evidence/cloud/guest-journey)) | 08:02 | `be2e410` | `3ad575a` |
+| Scenario suite: 16 of 16 scenarios, 60 of 60 checks ([release](evidence/cloud/release/scenarios.json)) | 16:23 | `bdc08ee` | `7d3e215` |
+| One guest application, start to finish ([release/guest-journey](evidence/cloud/release/guest-journey)) | 16:30 | `bdc08ee` | `7d3e215` |
+| Browser tests: 18 of 18, desktop and Pixel 7 ([browser.json](evidence/cloud/browser.json)) | 16:42 | `98ef72d` | `7d3e215` |
+| The published exhibits, case bundles, contention, drill and experiment records | 07:40 | `5ce4908` | `151f14f` |
 | What one preview is charged ([preview-charge.json](evidence/cloud/preview-charge.json)) | 08:05 | `be2e410` | `3ad575a` |
-| Browser tests: 17 of 17, desktop and Pixel 7 ([browser.json](evidence/cloud/browser.json)) | 08:06 | `be2e410` | `3ad575a` |
-| Fail-fast and debounce again: 6 of 6 checks ([regression-final](evidence/cloud/regression-final/scenarios.json)) | 08:27 | `be2e410` | `3ad575a` |
 | Withdrawal racing the lever: 8 of 8 consistent ([race.json](evidence/cloud/race.json)) | 07:00 | `efab56a` | `151f14f` |
 | Per-address desk limit ([rate-limits.json](evidence/cloud/rate-limits.json)) | 06:49 | `efab56a` | `151f14f` |
 
-Between `be2e410` and `b4e6f1a` the site changed only the film and the line in
-the guide that describes it. Between `5ce4908` and `be2e410` it changed only the
-landing page's layout on phones and the saved copy of the exhibits. Between
-`151f14f` and `3ad575a` the ledger changed only how a preview is charged.
+Between `bdc08ee` and `98ef72d` the site changed only where the countersignature
+button sits on a phone. Between `5ce4908` and `7d3e215` the workflow gained three
+early exits for cases the ledger has already closed, and the site gained recovery
+from unconfirmed sends, the seal files and the lights-out screen. The faults
+behind the recovery are injected in
+[dispatch.test.ts](tests/store/dispatch.test.ts), against the real route handlers
+and ledger; they have not been provoked in production.
 
 ## One guest, start to finish
 
-A real browser on the public site, with no account and no operator key
+An automated browser on the public site, with no account and no operator key
 ([journey.json](evidence/cloud/guest-journey/journey.json),
 `npm run journey`):
 

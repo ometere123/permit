@@ -1,34 +1,32 @@
 {
-  "checkedAt": "2026-12-22T12:27:39Z",
-  "github": {
-    "repository": "https://github.com/ometere123/permit",
-    "branch": "main",
-    "commitDeployedToTheSite": "b4e6f1aa885e61855541c922e2903abe7612985d",
-    "commitDeployedToTheLedger": "3ad575a6f4ce2fc845449d45f19fb35284946f77",
-    "ci": "success on both commits (GitHub Actions)",
-    "how": "GitHub REST API. Commits after these add records and documents; see git log."
-  },
-  "vercel": {
-    "deployment": "dpl_AaeuHKR5kLdbjud21XiGpxMTQvBS",
-    "state": "READY",
-    "target": "production",
-    "gitCommit": "b4e6f1aa885e61855541c922e2903abe7612985d",
-    "alias": "permit-illumination.vercel.app",
-    "siteReports": "b4e6f1aa885e61855541c922e2903abe7612985d",
-    "how": "Vercel's API for the deployment and its commit; GET /api/status for what is served. Pushes made no deployment of their own."
-  },
-  "cloudflare": {
-    "worker": "permit-ledger",
-    "deploymentCreatedAt": "2026-12-22T07:38:33Z",
-    "version": "ba1d3415",
-    "traffic": 100,
-    "bundleSha256": "0455e85c050c115179e3b8d8cef2321a176c787805ca22e8edc2fb17ae0f88fa",
-    "matchesBuildOf": "3ad575a6f4ce2fc845449d45f19fb35284946f77",
-    "how": "The script downloaded from Cloudflare's API is byte for byte what wrangler builds from that commit. worker/ and shared/*.ts did not change between it and b4e6f1a.",
-    "checkedAt": "2026-12-22T08:27:00Z"
-  },
-  "inngest": {
-    "sync": "PUT /api/inngest after the site deployment: Successfully registered",
-    "reportedBySite": "connected"
-  }
+ "checkedAt": "2026-12-22T16:50:48Z",
+ "github": {
+  "repository": "https://github.com/ometere123/permit",
+  "branch": "main",
+  "commitDeployedToTheSite": "98ef72df4a587537577b1a1f31b510127fb6da55",
+  "commitDeployedToTheLedger": "7d3e215ac92f8db2657349b28ab049eeb6860a94",
+  "ci": "success on 98ef72d (GitHub Actions)",
+  "how": "GitHub REST API. Commits after these add records and documents; see git log."
+ },
+ "vercel": {
+  "deployment": "dpl_GuMXqcUn72WCoBnJj9GUcXEaRwhE",
+  "state": "READY",
+  "target": "production",
+  "gitCommit": "98ef72df4a587537577b1a1f31b510127fb6da55",
+  "alias": "permit-illumination.vercel.app",
+  "siteReports": "98ef72df4a587537577b1a1f31b510127fb6da55",
+  "how": "Vercel's API for the deployment and its commit; GET /api/status for what is served. Pushes made no deployment of their own."
+ },
+ "cloudflare": {
+  "worker": "permit-ledger",
+  "deploymentCreatedAt": "2026-12-22T13:07:43Z",
+  "version": "4ffd41e8",
+  "traffic": 100,
+  "how": "Cloudflare's deployments API, after `npm run deploy:ledger` from 7d3e215. worker/ and shared/ have not changed since. The bundle was not downloaded and compared this time.",
+  "checkedAt": "2026-12-22T16:50:48Z"
+ },
+ "inngest": {
+  "sync": "PUT /api/inngest after the site deployment: Successfully registered",
+  "reportedBySite": "connected"
+ }
 }

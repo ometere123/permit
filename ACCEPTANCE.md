@@ -8,19 +8,17 @@ December 2026.
 * **Verified** — checked where the criterion asks for it.
 * **Owner** — prepared; the last step is deliberately the owner's.
 
-**Count:** 43 verified, 1 with the owner (P-44). Limits on what each check shows
+**Count:** 43 verified, 1 the owner's (P-44). Limits on what each check shows
 are in the last column.
 
-**Revision:** the deployed site is `b4e6f1a`, the ledger `3ad575a`. The scenario
-suite ran on `5ce4908`/`151f14f`; the browser tests, a guest's application and
-the fail-fast and debounce scenarios ran on `be2e410`/`3ad575a`; since then the
-site changed only the film and the guide's line about it. P-13's race and
-P-28's address limit were measured on `efab56a`/`151f14f`. The full table is in
+**Revision:** the deployed site is `98ef72d`, the ledger `7d3e215`. The scenario
+suite (16 of 16) and a guest's application ran on `bdc08ee`/`7d3e215`, the
+browser tests (18 of 18) on `98ef72d`. P-13's race and P-28's address limit were
+measured on `efab56a`/`151f14f`. The full table is in
 [EVIDENCE.md](EVIDENCE.md).
 
-**Engineering is complete; the entry is not submitted.** What remains is the
-owner's: ask about eligibility from Nigeria (unresolved), fill in the form and
-send it.
+**The owner reports the entry submitted** and eligibility confirmed. Neither was
+checked here.
 
 Shorthand: *store* = `tests/store/store.test.ts`; *scenario x* = scenario `x` in
 [evidence/cloud/scenarios.json](evidence/cloud/scenarios.json); *browser* =
@@ -80,4 +78,4 @@ Shorthand: *store* = `tests/store/store.test.ts`; *scenario x* = scenario `x` in
 | P-41 | Baseline comparison and cap measurements with denominators | Verified | `scripts/measure.ts` | [measurements.json](evidence/cloud/measurements.json), [executions.json](evidence/cloud/executions.json) | — |
 | P-42 | No secrets; no billed infrastructure or real effects | Verified | `.gitignore` | Scan of files and history found no key; all services free tier; lamps virtual | An account name is in the history of one commit (`49d593c`), since removed from the files |
 | P-43 | Demo, twelve proof pointers, deployed URL and repo | Verified | `public/demo/`, [PROOF.md](evidence/cloud/PROOF.md) | 2 min 32 s film; its app footage was recorded from the public site, and speeded waits are labelled; a run for each primitive | Footage recorded on `be2e410`, desktop layout |
-| P-44 | Pitch and form content; geography, terms, cutoff verified or unresolved | Owner | [docs/SUBMISSION.md](docs/SUBMISSION.md) | Cutoff verified; Nigerian eligibility and terms marked unresolved; contact route given | The owner asks, reviews and submits |
+| P-44 | Pitch and form content; geography, terms, cutoff verified or unresolved | Owner | [docs/SUBMISSION.md](docs/SUBMISSION.md) | Cutoff verified; eligibility confirmed and form submitted, both as the owner reports | Not independently checkable |

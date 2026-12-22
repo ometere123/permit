@@ -8,18 +8,18 @@ For whoever picks this up next. Deadline: **23 December, 11:59 p.m. ET**
 | Area | State |
 |---|---|
 | Workflow (8 functions, 12 primitives) | Running in Inngest Cloud through the deployed app |
-| Ledger Worker and D1 | Deployed from `3ad575a` |
-| Site | https://permit-illumination.vercel.app serves `b4e6f1a` |
+| Ledger Worker and D1 | Deployed from `7d3e215` |
+| Site | https://permit-illumination.vercel.app serves `98ef72d` |
 | Evidence | Captured from production: [EVIDENCE.md](EVIDENCE.md), [ACCEPTANCE.md](ACCEPTANCE.md) |
-| Tests | Unit, ledger, browser, accessibility and API refusal tests; CI in `.github/workflows/ci.yml` |
-| Submission | **Not submitted.** The owner does that: [docs/SUBMISSION.md](docs/SUBMISSION.md) |
+| Tests | Unit, ledger, fault-injection, browser, accessibility and API refusal tests; CI in `.github/workflows/ci.yml` |
+| Submission | Submitted by the owner, as the owner reports; the form cannot be edited: [docs/SUBMISSION.md](docs/SUBMISSION.md) |
 
-No engineering work is outstanding.
+Keep the deployed address, the repository, `/demo/permit-demo.mp4` (2 min 32 s)
+and every claim in the pitch true until judging ends.
 
 ## The owner's part
 
-See "Before pressing submit" in [docs/SUBMISSION.md](docs/SUBMISSION.md). Ask
-Inngest about eligibility from Nigeria; it is not published.
+See "Until judging ends" in [docs/SUBMISSION.md](docs/SUBMISSION.md).
 
 ## If something has to change
 
