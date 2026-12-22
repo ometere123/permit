@@ -4,7 +4,7 @@ import type { Actor, CaseSummary, DeskView, DraftView, DrillView, StoreArgs, Sto
 import { BUDGET, type CaseStatus, type Fixture, type Priority, REASON_MAX, TIMINGS } from "../../shared/domain";
 import { COSTS, limits, utcDay } from "../../shared/limits";
 import { safeEqual } from "./auth";
-import { charge, monthRoom, readUsage, UNREPORTED } from "./budget";
+import { charge, reservePreview } from "./budget";
 import { all, type Env, NOT_TERMINAL, now, one, run, StoreError, take } from "./db";
 
 type SessionRow = { id: string; token_hash: string; lamp_id: string; draft_id: string; operator: number; expires_at: number };
@@ -92,7 +92,7 @@ export async function createSession(env: Env, args: StoreArgs<"createSession">):
   return { sessionId, token, lampId, expiresAt };
 }
 
-type DraftRow = { id: string; revision: number; reason: string; preview_revision: number; preview_text: string | null; preview_run_id: string | null; edits: number; previews: number };
+type DraftRow = { id: string; revision: number; reason: string; preview_revision: number; preview_text: string | null; preview_run_id: string | null; edits: number; previews: number; updated_at: number };
 
 const draftView = (d: DraftRow): DraftView => ({
   id: d.id,
@@ -134,11 +134,8 @@ export async function editDraft(env: Env, args: StoreArgs<"editDraft">): Promise
     throw new StoreError("invalid", `The reason must be at most ${REASON_MAX} characters.`);
   }
   const current = await readDraft(env, s.draft_id);
-  // The preview clerk is only told while the month still has room for it.
-  const room = monthRoom(env, await readUsage(env), s.operator === 1);
-  const unreported = (await one<{ value: number }>(env.DB, "SELECT value FROM counters WHERE key = ?", UNREPORTED))?.value ?? 0;
-  const announce = unreported + COSTS.preview <= room;
-  if (args.revision === current.revision && args.reason === current.reason) return { ...draftView(current), announce };
+  // A repeat of the last save: the clerk was told, or refused, the first time.
+  if (args.revision === current.revision && args.reason === current.reason) return { ...draftView(current), announce: false };
   if (args.revision !== current.revision + 1) {
     throw new StoreError("conflict", `Stale draft revision. The desk holds revision ${current.revision}.`);
   }
@@ -154,6 +151,10 @@ export async function editDraft(env: Env, args: StoreArgs<"editDraft">): Promise
     s.draft_id,
   );
   if (changed !== 1) throw new StoreError("conflict", "Another edit arrived first.");
+  // The preview clerk is only told when the allowances have room for the run it would open.
+  const announce =
+    args.reason.trim() !== "" &&
+    (await reservePreview(env, { draftId: s.draft_id, lastEditAt: current.updated_at, operator: s.operator === 1, addressKey: args.addressKey }));
   return { ...draftView(await readDraft(env, s.draft_id)), announce };
 }
 

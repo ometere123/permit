@@ -37,6 +37,7 @@ export function limits(env: object): Limits {
 /** Executions charged when something is admitted, rounded up from what was measured. */
 export const COSTS = {
   case: 65,
+  /** One debounced preview run, reserved when the edit that opens it is saved. */
   preview: 3,
   "debounce-burst": 5,
   "queue-priority": 20,

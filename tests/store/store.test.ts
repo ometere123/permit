@@ -369,14 +369,15 @@ describe("admission limits", () => {
   });
 
   it("admits exactly the day's allowance when visitors arrive together", async () => {
-    const h2 = await small({ PUBLIC_EXECUTIONS_PER_DAY: String(3 * COSTS.case) });
+    // Ten desks each save one draft, so ten previews are paid for first.
+    const h2 = await small({ PUBLIC_EXECUTIONS_PER_DAY: String(10 * COSTS.preview + 3 * COSTS.case) });
     try {
       const visitors = [];
       for (let i = 0; i < 10; i++) visitors.push(await h2.visitor());
       const results = await Promise.allSettled(visitors.map((v) => v.file()));
       expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(3);
       expect(results.filter((r) => r.status === "rejected").map((r) => (r as PromiseRejectedResult).reason.code)).toEqual(Array(7).fill("budget_exhausted"));
-      expect(await h2.call("health", {})).toMatchObject({ admitting: false, closed: "day", publicCases: 3, allowance: { spentToday: 3 * COSTS.case } });
+      expect(await h2.call("health", {})).toMatchObject({ admitting: false, closed: "day", publicCases: 3, allowance: { spentToday: 10 * COSTS.preview + 3 * COSTS.case } });
       // The owner's runs are not part of the public's day.
       const owner = await h2.open();
       await h2.file(owner.actor);
@@ -386,7 +387,7 @@ describe("admission limits", () => {
   });
 
   it("gives the allowance back the next day", async () => {
-    const h2 = await small({ PUBLIC_EXECUTIONS_PER_DAY: String(COSTS.case) });
+    const h2 = await small({ PUBLIC_EXECUTIONS_PER_DAY: String(COSTS.case + 2 * COSTS.preview) });
     try {
       await (await h2.visitor()).file();
       const late = await h2.visitor();
@@ -400,7 +401,7 @@ describe("admission limits", () => {
   });
 
   it("keeps one address from taking the whole day", async () => {
-    const h2 = await small({ EXECUTIONS_PER_ADDRESS_PER_DAY: String(COSTS.case) });
+    const h2 = await small({ EXECUTIONS_PER_ADDRESS_PER_DAY: String(COSTS.case + COSTS.preview) });
     try {
       const greedy = await h2.visitor("one-busy-address");
       await greedy.file();
@@ -412,7 +413,7 @@ describe("admission limits", () => {
   });
 
   it("stops at the month's cutoff, even between usage reports", async () => {
-    const h2 = await small({ PUBLIC_EXECUTION_CUTOFF: String(1000 + 2 * COSTS.case) });
+    const h2 = await small({ PUBLIC_EXECUTION_CUTOFF: String(1000 + 2 * (COSTS.case + COSTS.preview)) });
     try {
       await h2.call("health", { usage: { executions: 1000, limit: 50_000 } });
       await (await h2.visitor()).file();
@@ -435,13 +436,62 @@ describe("admission limits", () => {
   });
 
   it("charges drills to the same day", async () => {
-    const h2 = await small({ PUBLIC_EXECUTIONS_PER_DAY: String(COSTS["notice-bench"]) });
+    const h2 = await small({ PUBLIC_EXECUTIONS_PER_DAY: String(COSTS["notice-bench"] + COSTS.preview) });
     try {
       const v = await h2.visitor();
       const drill = () => h2.call("createDrill", { actor: v.actor, kind: "notice-bench", detail: {}, addressKey: v.addressKey });
       await drill();
       await expect(drill()).rejects.toMatchObject(refused);
       await expect(v.file()).rejects.toMatchObject(refused);
+    } finally {
+      await h2.mf.dispose();
+    }
+  });
+
+  it("pays for a preview before it runs, once per debounce window, and stops when the day is spent", async () => {
+    const h2 = await harness({ PUBLIC_EXECUTIONS_PER_DAY: String(2 * COSTS.preview) });
+    try {
+      const addressKey = h2.address();
+      const s = await h2.call("createSession", { addressKey });
+      const actor = { sessionId: s.sessionId, token: s.token };
+      let revision = 0;
+      const type = (reason: string) => h2.call("editDraft", { actor, revision: ++revision, reason, addressKey });
+      const quiet = () => h2.db.prepare("UPDATE drafts SET updated_at = updated_at - 2000").run();
+      const today = async () => (await h2.call("health", {})).allowance.spentToday;
+
+      expect((await type("   ")).announce).toBe(false);
+      expect(await today()).toBe(0);
+      await quiet();
+      expect((await type("I")).announce).toBe(true);
+      expect((await type("I wo")).announce).toBe(true);
+      expect(await today()).toBe(COSTS.preview);
+      await quiet();
+      expect((await type("I would")).announce).toBe(true);
+      expect(await today()).toBe(2 * COSTS.preview);
+      await quiet();
+      const refusedPreview = await type("I would like to sleep.");
+      expect(refusedPreview).toMatchObject({ announce: false, revision, reason: "I would like to sleep." });
+      expect(await today()).toBe(2 * COSTS.preview);
+      // A repeated save neither announces nor pays again, and the run itself costs nothing more.
+      expect((await h2.call("editDraft", { actor, revision, reason: "I would like to sleep.", addressKey })).announce).toBe(false);
+      await h2.call("writePreview", { draftId: refusedPreview.id, revision: 2, text: "Heard.", runId: "run-p" });
+      expect(await today()).toBe(2 * COSTS.preview);
+    } finally {
+      await h2.mf.dispose();
+    }
+  });
+
+  it("announces only as many previews as fit when desks type at once", async () => {
+    const h2 = await harness({ PUBLIC_EXECUTIONS_PER_DAY: String(3 * COSTS.preview) });
+    try {
+      const desks = [];
+      for (let i = 0; i < 10; i++) {
+        const addressKey = h2.address();
+        const s = await h2.call("createSession", { addressKey });
+        desks.push({ actor: { sessionId: s.sessionId, token: s.token }, addressKey });
+      }
+      const saved = await Promise.all(desks.map((d) => h2.call("editDraft", { actor: d.actor, revision: 1, reason: "Now.", addressKey: d.addressKey })));
+      expect(saved.filter((r) => r.announce)).toHaveLength(3);
     } finally {
       await h2.mf.dispose();
     }

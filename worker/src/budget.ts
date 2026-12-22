@@ -5,8 +5,8 @@
  * usage plus everything admitted since that report, so it still holds when the
  * report is late or missing.
  */
-import { limits, utcDay } from "../../shared/limits";
-import { type Env, now, one, run } from "./db";
+import { COSTS, limits, utcDay } from "../../shared/limits";
+import { type Env, now, one } from "./db";
 
 export type Usage = { executions: number; limit: number; at: number };
 
@@ -73,11 +73,27 @@ export async function charge(env: Env, { cost, operator, addressKey }: Charge) {
   };
 }
 
-/** Work that has already happened, such as a preview: counted, never refused. */
-export async function spend(env: Env, cost: number, operator: boolean) {
+/** Just inside the preview clerk's debounce (2 s quiet, 10 s at most), so a charge is never missed. */
+const PREVIEW_QUIET_MS = 1_500;
+const PREVIEW_WINDOW_MS = 9_000;
+
+/**
+ * Pays, in advance, for the preview run an edit is about to open. Edits the same
+ * debounce window will swallow are already paid for. False when the day, the
+ * address or the month has no room: the draft is still saved, the clerk is not told.
+ */
+export async function reservePreview(env: Env, a: { draftId: string; lastEditAt: number; operator: boolean; addressKey: string }) {
   const at = now();
-  const keys: Array<[string, number | null]> = operator ? [[UNREPORTED, null]] : [[UNREPORTED, null], [dayKey(at), at + 172_800_000]];
-  for (const [key, expires] of keys) {
-    await run(env.DB, "INSERT INTO counters (key, value, expires_at) VALUES (?1,?2,?3) ON CONFLICT (key) DO UPDATE SET value = value + ?2", key, cost, expires);
-  }
+  const window = `preview:since:${a.draftId}`;
+  const since = (await one<{ value: number }>(env.DB, "SELECT value FROM counters WHERE key = ?", window))?.value ?? 0;
+  if (since && at - a.lastEditAt < PREVIEW_QUIET_MS && at - since < PREVIEW_WINDOW_MS) return true;
+  const budget = await charge(env, { cost: COSTS.preview, operator: a.operator, addressKey: a.addressKey });
+  const [opened] = await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO counters (key, value, expires_at) SELECT ?1, ?2, ?3 WHERE ${budget.fits}
+       ON CONFLICT (key) DO UPDATE SET value = ?2, expires_at = ?3`,
+    ).bind(window, at, at + 172_800_000),
+    ...budget.record(`(SELECT key AS id FROM counters WHERE value = ${at})`, window),
+  ]);
+  return opened!.meta.changes === 1;
 }

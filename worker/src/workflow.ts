@@ -2,10 +2,8 @@
 import { formHash, randomHex } from "../../shared/canonical";
 import type { BatchView, EffectView, NoticeView, StoreArgs, StoreResult, Verdict } from "../../shared/contract";
 import { type CaseStatus, caseNumber, DEPARTMENTS, type Department, type Fixture, isTerminal, type Priority, REASON_MAX, TIMINGS } from "../../shared/domain";
-import { COSTS } from "../../shared/limits";
 import { type NoticeVerdict, scoreNotice } from "../../shared/notice";
 import { all, type Env, NOT_TERMINAL, now, one, run, StoreError, take } from "./db";
-import { spend } from "./budget";
 import { nonceHash } from "./visitor";
 
 export type RequestRow = {
@@ -356,8 +354,6 @@ export async function commit(env: Env, a: StoreArgs<"commit">): Promise<Verdict>
 }
 
 export async function writePreview(env: Env, a: StoreArgs<"writePreview">): Promise<null> {
-  const draft = await one<{ operator: number }>(env.DB, "SELECT s.operator FROM drafts d JOIN sessions s ON s.id = d.session_id WHERE d.id = ?", a.draftId);
-  if (draft) await spend(env, COSTS.preview, draft.operator === 1);
   await run(
     env.DB,
     `UPDATE drafts SET previews = previews + 1,
