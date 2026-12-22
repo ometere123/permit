@@ -20,6 +20,7 @@
     "dev:local": "INNGEST_DEV=1 PERMIT_STORE_URL=http://127.0.0.1:8787 PERMIT_STORE_TOKEN=local-dev-token next dev -p 3000",
     "verify": "tsx scripts/verify.ts",
     "evidence": "tsx scripts/evidence.ts",
+    "demo": "tsx scripts/record-demo.ts",
     "lint": "eslint .",
     "test:e2e": "playwright test --trace off",
     "measure": "tsx scripts/measure.ts"
