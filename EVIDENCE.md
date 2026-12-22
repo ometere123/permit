@@ -6,7 +6,7 @@ What has been observed, where, and what has not. Updated 22 December 2026.
 
 | Piece | Revision |
 |---|---|
-| Site and `/api/inngest` (Vercel) | `98ef72d` |
+| Site and `/api/inngest` (Vercel) | `d6221fb` |
 | Ledger Worker and D1 (Cloudflare) | `7d3e215` |
 
 [revisions.json](evidence/cloud/revisions.json) records how each was checked
@@ -19,48 +19,41 @@ Everything run here was automated; no figure below comes from a human visitor.
 
 | Record | Time | Site | Ledger |
 |---|---|---|---|
-| Scenario suite: 16 of 16 scenarios, 60 of 60 checks ([release](evidence/cloud/release/scenarios.json)) | 16:23 | `bdc08ee` | `7d3e215` |
-| One guest application, start to finish ([release/guest-journey](evidence/cloud/release/guest-journey)) | 16:30 | `bdc08ee` | `7d3e215` |
-| Browser tests: 18 of 18, desktop and Pixel 7 ([browser.json](evidence/cloud/browser.json)) | 16:42 | `98ef72d` | `7d3e215` |
-| The published exhibits, case bundles, contention, drill and experiment records | 07:40 | `5ce4908` | `151f14f` |
+| Scenario suite: 16 of 16 scenarios, 60 of 60 checks ([scenarios.json](evidence/cloud/scenarios.json)) | 17:16 | `0991fff` | `7d3e215` |
+| Published exhibits, case bundles, contention, drill, experiment and [function registry](evidence/cloud/functions.json) records | 17:18 | `0991fff` | `7d3e215` |
+| One guest application, start to finish ([release/guest-journey](evidence/cloud/release/guest-journey)) | 17:23 | `d6221fb` | `7d3e215` |
+| Browser tests: 19 of 19, desktop and Pixel 7 ([browser.json](evidence/cloud/browser.json)) | 17:23 | `d6221fb` | `7d3e215` |
 | What one preview is charged ([preview-charge.json](evidence/cloud/preview-charge.json)) | 08:05 | `be2e410` | `3ad575a` |
 | Withdrawal racing the lever: 8 of 8 consistent ([race.json](evidence/cloud/race.json)) | 07:00 | `efab56a` | `151f14f` |
 | Per-address desk limit ([rate-limits.json](evidence/cloud/rate-limits.json)) | 06:49 | `efab56a` | `151f14f` |
 
-Between `bdc08ee` and `98ef72d` the site changed only where the countersignature
-button sits on a phone. Between `5ce4908` and `7d3e215` the workflow gained three
-early exits for cases the ledger has already closed, and the site gained recovery
-from unconfirmed sends, the seal files and the lights-out screen. The faults
-behind the recovery are injected in
+`0991fff` to `d6221fb` adds these records and the saved copy of the exhibits that
+the site serves if the ledger cannot answer; no workflow or page code differs.
+The faults behind recovery from unconfirmed sends are injected in
 [dispatch.test.ts](tests/store/dispatch.test.ts), against the real route handlers
 and ledger; they have not been provoked in production.
 
 ## One guest, start to finish
 
 An automated browser on the public site, with no account and no operator key
-([journey.json](evidence/cloud/guest-journey/journey.json),
-`npm run journey`):
+([release/guest-journey](evidence/cloud/release/guest-journey),
+`npm run journey`): a reason typed and previewed, the application filed and
+countersigned, the lamp off, the runs read back from Inngest's API and the signed
+receipt verified.
 
-* typed a reason in 4 saves; the preview clerk read it once
-* filed, countersigned, and the lamp went off 33 s after filing
-* 10 runs across 7 functions, all completed, each read back from Inngest's API
-  ([inngest-runs.json](evidence/cloud/guest-journey/inngest-runs.json))
-* the production database holds one effect, lamp version 1 to 2, four
-  departments and four ledger rows
-  ([database-readback.json](evidence/cloud/guest-journey/database-readback.json))
-* the signed receipt passes the project's verifier and a separate Python check
-  that shares no code with it, and an altered copy is rejected
-  ([independent-verification.txt](evidence/cloud/guest-journey/independent-verification.txt))
-
-The screenshots `01` to `05` beside them are what the guest saw.
+An [earlier guest journey](evidence/cloud/guest-journey) on `5ce4908` also has a
+[database read-back](evidence/cloud/guest-journey/database-readback.json) and a
+[second verifier](evidence/cloud/guest-journey/independent-verification.txt)
+that shares no code with the project's.
 
 ## The twelve primitives
 
 [PROOF.md](evidence/cloud/PROOF.md) is generated from the suite's captured data
 and points at one native run or record for each. The guest journey shows eleven
 of them in one case; fail-fast cannot fire on a valid form, and has its own run
-in the 08:27 regression. Eight of the eight functions have a captured run: seven
-in the suite, the Records Office in the guest journey.
+in [cases/03-permanent-rejection](evidence/cloud/cases/03-permanent-rejection).
+Eight of the eight functions have a captured run: seven in the suite, the
+Records Office in the guest journey.
 
 ## Two claims worth checking closely
 
@@ -70,7 +63,7 @@ fails on its first try and succeeds on its second. The earlier steps each ran
 once, the case completes, and the lamp goes from version 1 to 2 exactly once.
 
 **Two cases, one lamp.** [concurrency.json](evidence/cloud/concurrency.json): the
-second lever run was queued while the first was in motion and started 15.2 s
+second lever run was queued while the first was in motion and started 17.6 s
 after being queued, once the first had finished. One case completed, the other
 was superseded, and there is one effect.
 
@@ -122,14 +115,14 @@ deterministic templates, not a language model.
 | Writes that turn the lamp off | 1 | 1, after everything else |
 | Workflow runs | 0 | 8 filed, plus the Records Office |
 | Step spans | 0 | 35 |
-| Inngest executions | 0 | 51 |
-| Filing to dark | about 0.001 ms (mean of 1,000 local writes) | about 32 s, including a scripted countersignature |
+| Inngest executions (measured on `efab56a`) | 0 | 51 |
+| Filing to dark | about 0.001 ms (mean of 1,000 local writes) | about 35 s, including a scripted countersignature |
 
 The ordinary switch is faster. That is the joke.
 
 The priority drill sent five routine files and then one urgent one; the urgent
 file started second. Under the throttle of one start every three seconds, the
-gaps between starts were 2906 to 3412 ms, about 3.2 s on average: they are timed
+gaps between starts were 3012 to 3301 ms: they are timed
 inside the step, so delivery jitter moves single gaps either side of 3 s.
 
 ## Older runs, kept as they were
@@ -146,13 +139,14 @@ inside the step, so delivery jitter moves single gaps either side of 3 s.
 
 * No screenshots of the Inngest dashboard: it needs the owner's login. Run IDs and
   traces here were read through Inngest's API. The free plan keeps a trace for 24
-  hours, so dashboard views of these runs must be taken before about 07:30 UTC on
+  hours, so dashboard views of these runs must be taken before about 17:00 UTC on
   23 December, or from a new application.
 * A signature shows a receipt came from this ledger unaltered. It cannot by
   itself prove the listed runs happened in Inngest Cloud.
 * Priority was observed once per drill run; it only reorders runs that are waiting.
 * The status line's "unreachable" state is tested in code, not seen in production.
-* The film’s app footage was recorded on `be2e410` by ordinary guests, in the desktop layout.
+* The film’s app footage was recorded on `be2e410` by ordinary guests, in the desktop layout;
+  its lights-out screen was filmed later, on `7d3e215`.
   Speeded waits are labelled on screen. The jam, the race, the lost file and the blank form
   are stress desk drills. The cartoon scenes are illustration, not evidence.
 * No tests with people, and no physical phone.

@@ -4,7 +4,7 @@ ok   signature            Signed by the Department's published key.
 ok   form-seal            The application matches the hash it was filed under.
 ok   effect-count         1 lamp effect(s) recorded.
 ok   effect-consistency   The switch-off follows one approval, four reconciled departments and no withdrawal.
-ok   scope-case           Expected case req_326b7eef023356374d4b98c3b94a6841.
-ok   scope-lamp           Expected lamp lamp_0cd0cb05a48e7a47.
+ok   scope-case           Expected case req_bd08e7ce82e72c4ebacad38e73a68fce.
+ok   scope-lamp           Expected lamp lamp_e10354ba96b520fd.
 
 VALID: Offline checks prove the receipt is unaltered and was signed by this Department's key. They cannot prove that the listed runs happened in Inngest Cloud; compare the run IDs there.

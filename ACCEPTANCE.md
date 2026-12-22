@@ -11,10 +11,10 @@ December 2026.
 **Count:** 43 verified, 1 the owner's (P-44). Limits on what each check shows
 are in the last column.
 
-**Revision:** the deployed site is `98ef72d`, the ledger `7d3e215`. The scenario
-suite (16 of 16) and a guest's application ran on `bdc08ee`/`7d3e215`, the
-browser tests (18 of 18) on `98ef72d`. P-13's race and P-28's address limit were
-measured on `efab56a`/`151f14f`. The full table is in
+**Revision:** the deployed site is `d6221fb`, the ledger `7d3e215`. The scenario
+suite (16 of 16) and the Cloud records were taken on `0991fff`, a guest's
+application and the browser tests on `d6221fb`. P-13's race and P-28's address
+limit were measured on `efab56a`/`151f14f`. The full table is in
 [EVIDENCE.md](EVIDENCE.md).
 
 **The entry has been submitted.**
@@ -42,7 +42,7 @@ Shorthand: *store* = `tests/store/store.test.ts`; *scenario x* = scenario `x` in
 | P-11 | Native sleep before commit | Verified | `process-case.ts` | case 01 trace: `ceremonial-cooling-off`, type SLEEP | — |
 | P-12 | `cancelOn` terminates a waiting case | Verified | `process-case.ts` | case 05: run CANCELLED, lever never ran | — |
 | P-13 | Cancel/commit race resolved by conditional state | Verified | `worker/src/visitor.ts`, `workflow.ts` | [race.json](evidence/cloud/race.json): 8 of 8 consistent, both sides won some; store "cancel against commit" | 8 trials, not an exhaustive interleaving |
-| P-14 | Concurrency key per lamp; single OFF | Verified | `pull-lever.ts` | [concurrency.json](evidence/cloud/concurrency.json): second run waited 15.2 s behind the first; one effect | — |
+| P-14 | Concurrency key per lamp; single OFF | Verified | `pull-lever.ts` | [concurrency.json](evidence/cloud/concurrency.json): second run waited 17.6 s behind the first; one effect | — |
 | P-15 | Throttle measured from actual runs | Verified | `photonic-audit.ts` | gaps 2906–3412 ms, mean about 3.2 s, for 1 start per 3 s | — |
 | P-16 | Debounce count measured; no fake preview | Verified | `preview-clerk.ts` | 6 to 1; the preview shown is the one the run wrote | — |
 | P-17 | Distinct department events, deduplicated | Verified | `department-office.ts` | case 01: 4 departments, 4 runs; scenario duplicate; store "records each attestation once" | — |

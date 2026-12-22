@@ -1,20 +1,20 @@
 {
- "checkedAt": "2026-12-22T16:50:48Z",
+ "checkedAt": "2026-12-22T17:34:34Z",
  "github": {
   "repository": "https://github.com/ometere123/permit",
   "branch": "main",
-  "commitDeployedToTheSite": "98ef72df4a587537577b1a1f31b510127fb6da55",
+  "commitDeployedToTheSite": "d6221fb5f9b5499c53cd161832897fcd8f7cf7b2",
   "commitDeployedToTheLedger": "7d3e215ac92f8db2657349b28ab049eeb6860a94",
-  "ci": "success on 98ef72d (GitHub Actions)",
+  "ci": "success on d6221fb (GitHub Actions)",
   "how": "GitHub REST API. Commits after these add records and documents; see git log."
  },
  "vercel": {
-  "deployment": "dpl_GuMXqcUn72WCoBnJj9GUcXEaRwhE",
+  "deployment": "dpl_14G6xXER265wcWkPWs48vD9tW2J1",
   "state": "READY",
   "target": "production",
-  "gitCommit": "98ef72df4a587537577b1a1f31b510127fb6da55",
+  "gitCommit": "d6221fb5f9b5499c53cd161832897fcd8f7cf7b2",
   "alias": "permit-illumination.vercel.app",
-  "siteReports": "98ef72df4a587537577b1a1f31b510127fb6da55",
+  "siteReports": "d6221fb5f9b5499c53cd161832897fcd8f7cf7b2",
   "how": "Vercel's API for the deployment and its commit; GET /api/status for what is served. Pushes made no deployment of their own."
  },
  "cloudflare": {
@@ -23,7 +23,7 @@
   "version": "4ffd41e8",
   "traffic": 100,
   "how": "Cloudflare's deployments API, after `npm run deploy:ledger` from 7d3e215. worker/ and shared/ have not changed since. The bundle was not downloaded and compared this time.",
-  "checkedAt": "2026-12-22T16:50:48Z"
+  "checkedAt": "2026-12-22T17:34:34Z"
  },
  "inngest": {
   "sync": "PUT /api/inngest after the site deployment: Successfully registered",
