@@ -21,6 +21,7 @@ export function ApplyButton({ children = "Apply to switch it off", fresh = false
       }
       const session = await api<{ sessionId: string }>("/api/session", {});
       window.localStorage.setItem("permit:desk", session.sessionId);
+      window.dispatchEvent(new Event("permit:preference"));
       router.push(`/desk/${session.sessionId}`);
     } catch (e) {
       setProblem((e as Error).message);

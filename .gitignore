@@ -16,3 +16,6 @@ coverage/
 
 # Written at deploy time
 worker/wrangler.deploy.json
+
+# Written by `next dev`
+AGENTS.md

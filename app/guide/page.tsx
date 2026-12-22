@@ -113,7 +113,7 @@ export default function Guide() {
       <section aria-labelledby="dev">
         <h2 id="dev">For developers</h2>
         <p>Run the whole Department on your machine, or replay the scenarios against this one:</p>
-        <pre>{`git clone https://github.com/ometere123/permit && cd permit && npm ci
+        <pre tabIndex={0} aria-label="Commands to run PERMIT locally">{`git clone https://github.com/ometere123/permit && cd permit && npm ci
 npm run dev:store      # the ledger (local D1)
 npm run dev:inngest    # Inngest Dev Server
 npm run dev:local      # the app on http://localhost:3000

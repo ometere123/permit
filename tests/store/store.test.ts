@@ -192,19 +192,20 @@ describe("receipts", () => {
     expect((await verifyReceipt(signed, publicKey, { requestId, lampId })).valid).toBe(true);
     expect((await verifyReceipt(signed, publicKey, { requestId: "req_other" })).valid).toBe(false);
 
-    const tamper = (change: (r: Record<string, any>) => void) => {
+    type Forged = { effect: { runId: string; afterVersion: number }; scope: { lampId: string }; form: { draftRevision: number; reason: string }; effectCount: number; status: string };
+    const tamper = (change: (r: Forged) => unknown) => {
       const copy = structuredClone(signed);
-      change(copy.receipt as Record<string, any>);
+      change(copy.receipt as unknown as Forged);
       return verifyReceipt(copy, publicKey);
     };
     for (const change of [
-      (r: any) => (r.effect.runId = "run-forged"),
-      (r: any) => (r.scope.lampId = "lamp_forged"),
-      (r: any) => (r.form.draftRevision += 1),
-      (r: any) => (r.effectCount = 2),
-      (r: any) => (r.effect.afterVersion = 9),
-      (r: any) => (r.form.reason = "something else"),
-      (r: any) => (r.status = "CANCELED"),
+      (r: Forged) => (r.effect.runId = "run-forged"),
+      (r: Forged) => (r.scope.lampId = "lamp_forged"),
+      (r: Forged) => (r.form.draftRevision += 1),
+      (r: Forged) => (r.effectCount = 2),
+      (r: Forged) => (r.effect.afterVersion = 9),
+      (r: Forged) => (r.form.reason = "something else"),
+      (r: Forged) => (r.status = "CANCELED"),
     ]) {
       expect((await tamper(change)).valid).toBe(false);
     }

@@ -27,6 +27,8 @@ const LAB_DRILLS: Array<{ kind: Exclude<DrillKind, "replay-filing">; title: stri
   { kind: "notice-bench", title: "Examine both notice writers", shows: "Agent evals", expect: "Six declared reasons, two writers, every score kept." },
 ];
 
+const timestamp = () => Date.now();
+
 export function ControlDesk({ sessionId }: { sessionId: string }) {
   const router = useRouter();
   const [watch, setWatch] = useState(() => Date.now());
@@ -45,7 +47,7 @@ export function ControlDesk({ sessionId }: { sessionId: string }) {
       setProblem((e as Error).message);
     }
     setBusy(null);
-    setWatch(Date.now());
+    setWatch(timestamp());
   };
 
   /** A drill case needs a reason on the form, as any case does. */

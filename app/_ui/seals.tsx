@@ -26,20 +26,24 @@ export const SEAL_NAMES: Record<PrimitiveId, string> = {
  */
 export function SealRing({ on, proofs }: { on: boolean; proofs?: PrimitiveProof[] }) {
   const observed = new Set(proofs?.filter((p) => p.observed).map((p) => p.id));
-  const known = useRef<Set<PrimitiveId> | null>(null);
-  const [fresh, setFresh] = useState<Set<PrimitiveId>>(new Set());
-  const key = [...observed].join();
+  const known = useRef<Set<string> | null>(null);
+  const [fresh, setFresh] = useState<Set<string>>(new Set());
+  // A plain string, so the effect runs only when the inked set changes.
+  const inked = proofs ? [...observed].join(",") : null;
 
   useEffect(() => {
-    if (!proofs) return;
+    if (inked === null) return;
+    const now = inked ? inked.split(",") : [];
     // Seals already inked when the page opens do not stamp again.
-    const added = known.current ? [...observed].filter((id) => !known.current!.has(id)) : [];
-    known.current = new Set(observed);
-    if (added.length) {
+    const added = known.current ? now.filter((id) => !known.current!.has(id)) : [];
+    known.current = new Set(now);
+    if (!added.length) return;
+    const timer = setTimeout(() => {
       setFresh(new Set(added));
       thunk();
-    }
-  }, [key, proofs !== undefined]);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [inked]);
 
   return (
     <figure className="ring">

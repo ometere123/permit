@@ -1,0 +1,117 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, type Page, test } from "@playwright/test";
+
+const audit = async (page: Page) => {
+  const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+  expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" | ")}`)).toEqual([]);
+};
+const noSideScroll = async (page: Page) =>
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+
+async function openDesk(page: Page) {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Apply to switch it off" }).click();
+  await page.waitForURL(/\/desk\/ses_/);
+}
+
+async function fileApplication(page: Page, reason: string) {
+  await page.getByLabel("State your reason for wanting darkness").pressSequentially(reason, { delay: 60 });
+  await expect(page.getByText(`Stated reason: “${reason}`)).toBeVisible();
+  await page.getByRole("button", { name: "File application" }).click();
+  await page.waitForURL(/\/case\/req_/);
+}
+
+test("the task is obvious and the lamp starts lit @phone", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("you will need a permit");
+  await expect(page.getByRole("img", { name: "The light bulb is on" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Apply to switch it off" })).toBeInViewport();
+  await noSideScroll(page);
+  await audit(page);
+});
+
+test("a guest switches the lamp off and checks the receipt @phone", async ({ page }) => {
+  await openDesk(page);
+  await expect(page.getByRole("heading", { name: "Your lamp is on." })).toBeVisible();
+  await audit(page);
+  await fileApplication(page, "I would like to sleep, please.");
+
+  const sign = page.getByRole("button", { name: "Countersign", exact: true });
+  await expect(sign).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole("img", { name: "The light bulb is on" })).toBeVisible();
+  await noSideScroll(page);
+  await audit(page);
+  await sign.click();
+
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("The lamp is off. Goodnight.", { timeout: 90_000 });
+  await expect(page.getByRole("img", { name: "The light bulb is off" })).toBeVisible();
+  await expect(page.getByText("11 of 12 seals inked")).toBeVisible();
+  await audit(page);
+
+  // Refresh keeps the same observed state.
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("The lamp is off. Goodnight.");
+
+  await page.getByRole("link", { name: "Open the signed receipt" }).click();
+  await expect(page.getByText("Signature and contents verified.")).toBeVisible({ timeout: 60_000 });
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download receipt" }).click();
+  expect((await download).suggestedFilename()).toMatch(/^permit-DI-[0-9A-F]{6}\.json$/);
+  await page.getByRole("button", { name: "Claim a second switch-off" }).click();
+  await expect(page.getByText(/Claim a second switch-off: rejected/)).toBeVisible();
+  await noSideScroll(page);
+  await audit(page);
+});
+
+test("withdrawing during the cooling-off keeps the lamp on", async ({ page }) => {
+  await openDesk(page);
+  const control = page.url().replace("/desk/", "/control/");
+  await page.goto(control);
+  await audit(page);
+  await page.locator("li", { hasText: "Change your mind" }).getByRole("button", { name: "File it" }).click();
+  await page.waitForURL(/\/case\/req_/);
+  await page.getByRole("button", { name: "Countersign", exact: true }).click({ timeout: 60_000 });
+  await expect(page.getByText(/of mandatory reflection remain/)).toBeVisible({ timeout: 60_000 });
+  await page.getByRole("button", { name: "Withdraw application" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("You withdrew it. The lamp stays on.");
+  await expect(page.getByRole("img", { name: "The light bulb is on" })).toBeVisible();
+});
+
+test("the whole counter works from a keyboard", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to the counter" })).toBeFocused();
+  const apply = page.getByRole("button", { name: "Apply to switch it off" });
+  for (let i = 0; i < 12 && !(await apply.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
+  await expect(apply).toBeFocused();
+  await page.keyboard.press("Enter");
+  await page.waitForURL(/\/desk\/ses_/);
+});
+
+test("reduced motion stops the machinery", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openDesk(page);
+  await fileApplication(page, "Quietly, please.");
+  const active = page.locator('.stages li[data-state="active"] .stage-mark').first();
+  await expect(active).toBeVisible();
+  expect(await active.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+});
+
+test("another visitor cannot open someone else's case", async ({ page, browser }) => {
+  await openDesk(page);
+  await fileApplication(page, "Private darkness.");
+  const stranger = await (await browser.newContext()).newPage();
+  await stranger.goto(page.url());
+  await expect(stranger.getByRole("heading", { name: "This case file is not available." })).toBeVisible();
+});
+
+test("guide, exhibits and unknown pages are sound @phone", async ({ page }) => {
+  for (const path of ["/guide", "/exhibits"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await noSideScroll(page);
+    await audit(page);
+  }
+  const missing = await page.goto("/no-such-counter");
+  expect(missing?.status()).toBe(404);
+});

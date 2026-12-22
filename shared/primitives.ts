@@ -71,7 +71,7 @@ export function provePrimitives(input: {
       retried.length > 0
         ? `The stamp press failed ${retried.length} time(s) and was retried; earlier stamps were not repeated.`
         : "Each stamp ran as its own saved step.",
-      "No stamp step was recorded."),
+      "Not run: no stamp step was recorded."),
     proof("fail-fast", rejected, "The application was refused once, permanently, with no retries.", "Not run: the application was valid."),
     proof("invoke", audit, "The case called the Photonic Audit as a separate function and waited.", "Not run: the audit was never reached."),
     proof("wait-for-event", approval, "The case paused until this applicant's countersignature arrived.", "Not run: no countersignature was accepted."),

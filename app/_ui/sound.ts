@@ -7,6 +7,7 @@ export const soundOn = () => typeof window !== "undefined" && window.localStorag
 
 export function setSound(on: boolean) {
   window.localStorage.setItem("permit:sound", on ? "on" : "off");
+  window.dispatchEvent(new Event("permit:preference"));
   if (on) thunk();
 }
 

@@ -176,7 +176,7 @@ export function Receipt({ requestId, desk }: { requestId: string; desk?: string 
           )}
         </p>
         <p className="hint">Offline, from a clone of the repository:</p>
-        <pre>npm run verify -- permit-{body.caseNumber}.json</pre>
+        <pre tabIndex={0} aria-label="Offline verification command">npm run verify -- permit-{body.caseNumber}.json</pre>
       </section>
     </div>
   );

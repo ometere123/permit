@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  # The whole product on a clean machine: ledger, site and Inngest dev server.
+  # No account or secret is used, so this also proves a fresh clone works.
+  end-to-end:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PERMIT_OPERATOR_KEY: local-operator-key
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Start the local stack
+        run: |
+          mkdir -p .local
+          npm run dev:store > .local/store.log 2>&1 &
+          npm run dev:local > .local/site.log 2>&1 &
+          npm run dev:inngest > .local/inngest.log 2>&1 &
+          for url in http://localhost:3000/api/status http://localhost:8288; do
+            for i in $(seq 1 90); do curl -sf -o /dev/null "$url" && break; sleep 2; done
+            curl -sf -o /dev/null "$url"
+          done
+          curl -sf -X PUT http://localhost:3000/api/inngest
+      - run: npm run test:e2e
+      - run: npm run scenarios -- --out test-results/scenarios
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: end-to-end-results
+          path: |
+            test-results/
+            .local/*.log
+          retention-days: 14

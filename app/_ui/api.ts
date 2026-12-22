@@ -36,7 +36,9 @@ export function useRecord<T>(path: string | null, settled: (data: T) => boolean,
   const [error, setError] = useState<ApiError | null>(null);
   const [round, setRound] = useState(0);
   const done = useRef(settled);
-  done.current = settled;
+  useEffect(() => {
+    done.current = settled;
+  });
 
   useEffect(() => {
     if (!path) return;

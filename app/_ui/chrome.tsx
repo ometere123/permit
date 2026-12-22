@@ -2,19 +2,24 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { setSound, soundOn } from "./sound";
+
+/** Re-reads a browser preference when the page changes or it is edited. */
+const subscribe = (changed: () => void) => {
+  window.addEventListener("storage", changed);
+  window.addEventListener("permit:preference", changed);
+  return () => {
+    window.removeEventListener("storage", changed);
+    window.removeEventListener("permit:preference", changed);
+  };
+};
 
 /** The signboard over every counter. */
 export function Signboard() {
   const path = usePathname();
-  const [desk, setDesk] = useState<string | null>(null);
-  const [sound, setSoundState] = useState(false);
-
-  useEffect(() => {
-    setDesk(window.localStorage.getItem("permit:desk"));
-    setSoundState(soundOn());
-  }, [path]);
+  const desk = useSyncExternalStore(subscribe, () => window.localStorage.getItem("permit:desk"), () => null);
+  const sound = useSyncExternalStore(subscribe, soundOn, () => false);
 
   const link = (href: string, label: string, match: string) => (
     <Link href={href} aria-current={path.startsWith(match) ? "page" : undefined}>
@@ -45,10 +50,7 @@ export function Signboard() {
           type="button"
           className="sound"
           aria-pressed={sound}
-          onClick={() => {
-            setSound(!sound);
-            setSoundState(!sound);
-          }}
+          onClick={() => setSound(!sound)}
         >
           Stamp sound {sound ? "on" : "off"}
         </button>

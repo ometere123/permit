@@ -35,6 +35,7 @@ export function Desk({ sessionId }: { sessionId: string }) {
   useEffect(() => {
     if (!desk) return;
     window.localStorage.setItem("permit:desk", desk.sessionId);
+    window.dispatchEvent(new Event("permit:preference"));
     if (!saved.current) {
       saved.current = desk.draft;
       latest.current = desk.draft.reason;
