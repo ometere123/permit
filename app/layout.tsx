@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 import { Signboard } from "./_ui/chrome";
 
 export const metadata: Metadata = {
-  title: { default: "PERMIT — switching off one light bulb, properly", template: "%s — PERMIT" },
+  title: { default: "PERMIT: switching off one light bulb, properly", template: "%s · PERMIT" },
   description:
     "A fictional government department that switches off one virtual light bulb through twelve genuine Inngest procedures.",
 };
