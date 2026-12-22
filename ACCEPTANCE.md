@@ -11,7 +11,7 @@ December 2026.
 **Count:** 43 verified, 1 the owner's (P-44). Limits on what each check shows
 are in the last column.
 
-**Revision:** the deployed site is `2dadfc9` (`d6221fb` with new page titles), the ledger `7d3e215`. The scenario
+**Revision:** the deployed site is `fdd4acd` (`d6221fb` with new page titles and a fresh desk message), the ledger `7d3e215`. The scenario
 suite (16 of 16) and the Cloud records were taken on `0991fff`, a guest's
 application and the browser tests on `d6221fb`. P-13's race and P-28's address
 limit were measured on `efab56a`/`151f14f`. The full table is in

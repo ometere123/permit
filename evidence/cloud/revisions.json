@@ -1,20 +1,20 @@
 {
- "checkedAt": "2026-12-22T17:45:42Z",
+ "checkedAt": "2026-12-22T17:58:28Z",
  "github": {
   "repository": "https://github.com/ometere123/permit",
   "branch": "main",
-  "commitDeployedToTheSite": "2dadfc94de86125cc6b97f215b940a510fc3ee5c",
+  "commitDeployedToTheSite": "fdd4acdb3b7eccf3e8dd7777b03ff43ffdb0325d",
   "commitDeployedToTheLedger": "7d3e215ac92f8db2657349b28ab049eeb6860a94",
-  "ci": "success on d6221fb (GitHub Actions); 2dadfc9 changes the page titles only",
+  "ci": "success on d6221fb (GitHub Actions); later commits change page titles and add a fresh desk message",
   "how": "GitHub REST API. Commits after these add records and documents; see git log."
  },
  "vercel": {
-  "deployment": "dpl_3uc9WbSKCvnnPvt6KnwLGrR1T9bN",
+  "deployment": "dpl_GNzbTyK2SDJGwvPqiHffxP4nU5GB",
   "state": "READY",
   "target": "production",
-  "gitCommit": "2dadfc94de86125cc6b97f215b940a510fc3ee5c",
+  "gitCommit": "fdd4acdb3b7eccf3e8dd7777b03ff43ffdb0325d",
   "alias": "permit-illumination.vercel.app",
-  "siteReports": "2dadfc94de86125cc6b97f215b940a510fc3ee5c",
+  "siteReports": "fdd4acdb3b7eccf3e8dd7777b03ff43ffdb0325d",
   "how": "Vercel's API for the deployment and its commit; GET /api/status for what is served. Pushes made no deployment of their own."
  },
  "cloudflare": {

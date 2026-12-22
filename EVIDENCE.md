@@ -6,7 +6,7 @@ What has been observed, where, and what has not. Updated 22 December 2026.
 
 | Piece | Revision |
 |---|---|
-| Site and `/api/inngest` (Vercel) | `2dadfc9` (differs from `d6221fb` only in the page titles) |
+| Site and `/api/inngest` (Vercel) | `fdd4acd` (differs from `d6221fb` only in the page titles and a fresh desk message) |
 | Ledger Worker and D1 (Cloudflare) | `7d3e215` |
 
 [revisions.json](evidence/cloud/revisions.json) records how each was checked
