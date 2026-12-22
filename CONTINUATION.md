@@ -17,7 +17,7 @@ For whoever picks this up next. Deadline: **23 December, 11:59 p.m. ET**
 
 Add `INNGEST_EVENT_KEY` and `INNGEST_SIGNING_KEY` to the Vercel project for
 **Production**:
-https://vercel.com/delealufejoel-4184s-projects/permit-illumination/settings/environment-variables
+Vercel dashboard → project `permit-illumination` → Settings → Environment Variables.
 
 Until then `/api/inngest` returns 500 and filing a case cannot start a run.
 

@@ -1,3 +1,5 @@
+import { execFileSync } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
@@ -56,7 +58,19 @@ test("a guest switches the lamp off and checks the receipt @phone", async ({ pag
   await expect(page.getByText("Signature and contents verified.")).toBeVisible({ timeout: 60_000 });
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download receipt" }).click();
-  expect((await download).suggestedFilename()).toMatch(/^permit-DI-[0-9A-F]{6}\.json$/);
+  const file = await download;
+  expect(file.suggestedFilename()).toMatch(/^permit-DI-[0-9A-F]{6}\.json$/);
+
+  // The offline verifier, given this ledger's published key.
+  const saved = test.info().outputPath("receipt.json");
+  await file.saveAs(saved);
+  const key = test.info().outputPath("key.json");
+  writeFileSync(key, JSON.stringify(await (await page.request.get("/api/receipt-key")).json()));
+  const verify = (path: string) => execFileSync("npx", ["tsx", "scripts/verify.ts", path, "--key", key], { encoding: "utf8" });
+  expect(verify(saved)).toContain("VALID:");
+  const forged = test.info().outputPath("forged.json");
+  writeFileSync(forged, readFileSync(saved, "utf8").replace("I would like to sleep", "I would like to party"));
+  expect(() => verify(forged)).toThrow();
   await page.getByRole("button", { name: "Claim a second switch-off" }).click();
   await expect(page.getByText(/Claim a second switch-off: rejected/)).toBeVisible();
   await noSideScroll(page);
@@ -103,6 +117,19 @@ test("another visitor cannot open someone else's case", async ({ page, browser }
   const stranger = await (await browser.newContext()).newPage();
   await stranger.goto(page.url());
   await expect(stranger.getByRole("heading", { name: "This case file is not available." })).toBeVisible();
+});
+
+test("the guide says where the workflow runs, and the desks survive a refresh @phone", async ({ page }) => {
+  await page.goto("/guide");
+  await expect(page.locator(".connection")).toContainText(process.env.PERMIT_BASE_URL ? "connected to Inngest Cloud" : "local Inngest dev server");
+  await openDesk(page);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Your lamp is on." })).toBeVisible();
+  await page.goto(page.url().replace("/desk/", "/control/"));
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "The stress desk" })).toBeVisible();
+  await noSideScroll(page);
+  await audit(page);
 });
 
 test("guide, exhibits and unknown pages are sound @phone", async ({ page }) => {

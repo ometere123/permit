@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ApplyButton } from "@/app/_ui/apply-button";
+import { ConnectionLine } from "@/app/_ui/connection";
 import { DEPARTMENT_NAMES, DEPARTMENTS, TIMINGS } from "@/shared/domain";
 import { PRIMITIVES, type PrimitiveId } from "@/shared/primitives";
 
@@ -31,6 +32,7 @@ export default function Guide() {
         PERMIT switches one virtual light bulb from ON to OFF. An ordinary switch needs one database write. This one
         needs the same write, and will not perform it until twelve genuine Inngest procedures have had their say.
       </p>
+      <ConnectionLine />
 
       <section aria-labelledby="quick">
         <h2 id="quick">Ninety seconds, for a judge</h2>

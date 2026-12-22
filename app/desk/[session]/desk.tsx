@@ -7,6 +7,7 @@ import { ApplyButton } from "@/app/_ui/apply-button";
 import { api, useRecord } from "@/app/_ui/api";
 import { Bulb } from "@/app/_ui/bulb";
 import { STATUS_WORDS } from "@/app/_ui/status";
+import { ConnectionLine } from "@/app/_ui/connection";
 import type { DeskView, DraftView } from "@/shared/contract";
 import { caseNumber, REASON_MAX } from "@/shared/domain";
 
@@ -117,6 +118,7 @@ export function Desk({ sessionId }: { sessionId: string }) {
     <div className="desk room" data-lamp={desk.lamp.state}>
       <section className="desk-lamp" aria-labelledby="lamp-title">
         <h1 id="lamp-title">Your lamp is {on ? "on" : "off"}.</h1>
+        <ConnectionLine onlyFaults />
         <div className="desk-bulb">
           <Bulb on={on} />
         </div>

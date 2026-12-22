@@ -6,6 +6,7 @@ import { useState } from "react";
 import { api, useRecord } from "@/app/_ui/api";
 import { ApplyButton } from "@/app/_ui/apply-button";
 import { STATUS_WORDS } from "@/app/_ui/status";
+import { ConnectionLine } from "@/app/_ui/connection";
 import { DrillResult } from "./drill-result";
 import type { CaseView, DeskView, DraftView, DrillView } from "@/shared/contract";
 import { caseNumber, type DrillKind, type Fixture, TERMINAL_STATUSES } from "@/shared/domain";
@@ -86,6 +87,7 @@ export function ControlDesk({ sessionId }: { sessionId: string }) {
       <header>
         <h1>The stress desk</h1>
         <p className="lede">Sanctioned ways to make the Department struggle. Each drill runs the real workflow on your own desk.</p>
+        <ConnectionLine onlyFaults />
         <p className="mono">
           {casesLeft} case filings and {drillsLeft} drills left on this desk · lamp {lamp.state} v{lamp.version}
         </p>

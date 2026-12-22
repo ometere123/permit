@@ -929,3 +929,14 @@ tr[data-failed="true"] td {
     transition: none !important;
   }
 }
+
+.connection {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  border-left: 4px solid currentColor;
+  padding-left: 0.6rem;
+}
+.connection[data-connection="not-configured"],
+.connection[data-connection="unreachable"] {
+  color: #a3291c;
+}
