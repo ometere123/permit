@@ -22,7 +22,7 @@ export function procedure(view: CaseView): Stage[] {
       "Case file stamped",
       Boolean(ok("press-stamp-ledger")),
       jams ? `The stamp press jammed${jams > 1 ? ` ${jams} times` : ""}. Retrying.` : "Two stamps are required.",
-      jams ? "The press jammed, then recovered. The first stamp was not repeated." : "Stamped twice.",
+      jams ? `The press jammed on try ${jams} and recovered on try ${jams + 1}. The first stamp was not repeated.` : "Stamped twice.",
     ],
     ["audited", "Photonic audit", Boolean(ok("measure-the-glow")), "One photometer serves the whole Department.", "The bulb was found to be glowing."],
     [

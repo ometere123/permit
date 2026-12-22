@@ -12,7 +12,7 @@ For whoever picks this up next. Deadline: **23 December, 11:59 p.m. ET**
 | Site | https://permit-illumination.vercel.app serves `98ef72d` |
 | Evidence | Captured from production: [EVIDENCE.md](EVIDENCE.md), [ACCEPTANCE.md](ACCEPTANCE.md) |
 | Tests | Unit, ledger, fault-injection, browser, accessibility and API refusal tests; CI in `.github/workflows/ci.yml` |
-| Submission | Submitted by the owner, as the owner reports; the form cannot be edited: [docs/SUBMISSION.md](docs/SUBMISSION.md) |
+| Submission | Submitted; the form cannot be edited: [docs/SUBMISSION.md](docs/SUBMISSION.md) |
 
 Keep the deployed address, the repository, `/demo/permit-demo.mp4` (2 min 32 s)
 and every claim in the pitch true until judging ends.

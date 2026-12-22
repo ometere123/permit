@@ -14,7 +14,8 @@ export const processCase = inngest.createFunction(
   {
     id: "process-case",
     triggers: [caseRequested],
-    // A replayed or duplicated filing can never open a second run.
+    // A repeated filing opens no second run for 24 hours. After that the
+    // ledger still refuses a case that has already ended.
     idempotency: "event.data.requestId",
     // Withdrawal stops the run wherever it is waiting.
     cancelOn: [{ event: caseCancelled, match: "data.requestId" }],

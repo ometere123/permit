@@ -788,6 +788,16 @@ tr[data-failed="true"] td {
 .drills li p {
   flex: 1;
 }
+.drills.headline li {
+  border: 2px solid var(--ink, currentColor);
+}
+.drills li p.todo {
+  flex: 0;
+  font-weight: 700;
+}
+.verdict {
+  display: block;
+}
 .drill-result {
   margin-bottom: 1rem;
 }

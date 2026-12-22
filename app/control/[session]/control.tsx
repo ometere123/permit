@@ -11,12 +11,28 @@ import { DrillResult } from "./drill-result";
 import type { CaseView, DeskView, DraftView, DrillView } from "@/shared/contract";
 import { caseNumber, type DrillKind, type Fixture, TERMINAL_STATUSES } from "@/shared/domain";
 
-const CASE_DRILLS: Array<{ fixture: Fixture; title: string; shows: string; expect: string }> = [
-  { fixture: "stamp-outage", title: "Jam the stamp press", shows: "Durable steps", expect: "The second stamp fails once and is retried. The first is not repeated." },
+type CaseDrill = { fixture: Fixture; title: string; shows: string; expect: string; todo?: string };
+
+/** The three worth watching first. */
+const JAM: CaseDrill = {
+  fixture: "stamp-outage",
+  title: "Jam the stamp press",
+  shows: "Durable steps",
+  todo: "File it, then countersign.",
+  expect: "The second stamp fails and is retried. The first is never repeated, and the case still ends in darkness.",
+};
+const SECOND_THOUGHTS: CaseDrill = {
+  fixture: "long-cooling",
+  title: "Change your mind",
+  shows: "Sleep and cancel",
+  todo: "File it, countersign, then withdraw during the 90-second pause.",
+  expect: "The lever is never pulled. The lamp stays on.",
+};
+
+const CASE_DRILLS: CaseDrill[] = [
   { fixture: "invalid-form", title: "Submit a blank form", shows: "Fail fast", expect: "Refused once, permanently. No retries." },
   { fixture: "already-off", title: "Switch off a lamp that is already off", shows: "Fail fast", expect: "The broom cupboard lamp is already dark. Refused." },
   { fixture: "short-window", title: "Let the window shut", shows: "Wait for event", expect: "Do not countersign. After 20 seconds the case expires." },
-  { fixture: "long-cooling", title: "Change your mind", shows: "Sleep and cancel", expect: "Countersign, then withdraw during the 90-second cooling-off." },
   { fixture: "lost-department", title: "Lose a department’s file", shows: "Fan-out recovery", expect: "Paper goes missing, is recalled once, and the case completes." },
   { fixture: "absent-department", title: "A department never answers", shows: "Fan-out barrier", expect: "The case blocks. The lamp stays on." },
 ];
@@ -35,7 +51,6 @@ export function ControlDesk({ sessionId }: { sessionId: string }) {
   const [watch, setWatch] = useState(() => Date.now());
   const [busy, setBusy] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
-  const [pair, setPair] = useState<string[]>([]);
   const desk = useRecord<DeskView>(`/api/session/${sessionId}?w=${watch}`, (d) => d.cases.every((c) => (TERMINAL_STATUSES as readonly string[]).includes(c.status)) || Date.now() - watch > 120_000, 2500);
   const drills = useRecord<DrillView[]>(`/api/stress?desk=${sessionId}&w=${watch}`, (all) => all.length === 0 || Date.now() - watch > 45_000, 2000);
 
@@ -62,7 +77,7 @@ export function ControlDesk({ sessionId }: { sessionId: string }) {
     return filed.requestId;
   };
 
-  const countersignBoth = async () => {
+  const countersignBoth = async (pair: string[]) => {
     for (const requestId of pair) {
       const view = await api<CaseView>(`/api/requests/${requestId}?desk=${sessionId}`);
       if (!view.approval.nonce) throw new Error("Both cases must be waiting for a countersignature. Give them a few seconds.");
@@ -81,6 +96,44 @@ export function ControlDesk({ sessionId }: { sessionId: string }) {
   }
   if (!desk.data) return <p className="loading" role="status">Unlocking the stress desk…</p>;
   const { casesLeft, drillsLeft, cases, lamp } = desk.data;
+  // Read from the desk's own record, so it survives a look at either case file.
+  const rivals = cases.filter((c) => c.fixtures.includes("slow-lever")).slice(0, 2).reverse();
+  const winner = rivals.find((c) => c.status === "COMPLETED");
+  const loser = rivals.find((c) => c.status === "SUPERSEDED");
+  const settled = rivals.length === 2 && rivals.every((c) => (TERMINAL_STATUSES as readonly string[]).includes(c.status));
+  const atWindow = rivals.length === 2 && rivals.every((c) => c.status === "WAITING_APPROVAL");
+  const file = (id: string) => (
+    <Link href={`/case/${id}?desk=${sessionId}`} className="mono">
+      {caseNumber(id)}
+    </Link>
+  );
+
+  /** A drill that needs a lit lamp, or more filings than are left, offers a new desk instead. */
+  const needs = (filings: number, litLamp: boolean) =>
+    casesLeft < filings || (litLamp && lamp.state === "OFF") ? (
+      <ApplyButton fresh quiet to="control">
+        Needs a fresh desk
+      </ApplyButton>
+    ) : null;
+
+  const caseTile = (d: CaseDrill) => (
+    <li key={d.fixture} className="paper">
+      <span className="mono">{d.shows}</span>
+      <h3>{d.title}</h3>
+      {d.todo ? <p className="todo">{d.todo}</p> : null}
+      <p>{d.expect}</p>
+      {needs(1, d.fixture !== "invalid-form" && d.fixture !== "already-off") ?? (
+        <button
+          type="button"
+          className="button"
+          disabled={busy !== null}
+          onClick={() => run(d.fixture, async () => router.push(`/case/${await fileCase(d.fixture)}?desk=${sessionId}`))}
+        >
+          {busy === d.fixture ? "Filing…" : "File it"}
+        </button>
+      )}
+    </li>
+  );
 
   return (
     <div className="control">
@@ -91,58 +144,72 @@ export function ControlDesk({ sessionId }: { sessionId: string }) {
         <p className="mono">
           {casesLeft} case filings and {drillsLeft} drills left on this desk · lamp {lamp.state} v{lamp.version}
         </p>
-        <ApplyButton fresh>Open a fresh desk</ApplyButton>
+        <ApplyButton fresh to="control">
+          Open a fresh desk
+        </ApplyButton>
         {problem ? <p role="alert" className="problem">{problem}</p> : null}
       </header>
 
-      <section aria-labelledby="cases-drills">
-        <h2 id="cases-drills">Difficult cases</h2>
-        {lamp.state === "OFF" ? <p>This desk’s lamp is already off, so most cases would be refused. Open a fresh desk for them.</p> : null}
-        <ul className="drills">
-          {CASE_DRILLS.map((d) => (
-            <li key={d.fixture} className="paper">
-              <span className="mono">{d.shows}</span>
-              <h3>{d.title}</h3>
-              <p>{d.expect}</p>
-              <button
-                type="button"
-                className="button"
-                disabled={busy !== null || casesLeft < 1 || (lamp.state === "OFF" && d.fixture !== "invalid-form" && d.fixture !== "already-off")}
-                onClick={() => run(d.fixture, async () => router.push(`/case/${await fileCase(d.fixture)}?desk=${sessionId}`))}
-              >
-                {busy === d.fixture ? "Filing…" : "File it"}
-              </button>
-            </li>
-          ))}
+      <section aria-labelledby="headline-drills">
+        <h2 id="headline-drills">Three ways to upset the Department</h2>
+        <ul className="drills headline">
+          {caseTile(JAM)}
           <li className="paper">
             <span className="mono">Concurrency keys</span>
             <h3>Two applications, one lamp</h3>
-            <p>Both are valid. The lever takes one at a time, and only one can win.</p>
-            {pair.length === 2 ? (
+            <p className="todo">File both, then countersign both.</p>
+            <p>The lever takes one at a time. One switches the lamp off; the other is told it was too late.</p>
+            {rivals.length === 2 ? (
               <>
-                <button type="button" className="button button-primary" disabled={busy !== null} onClick={() => run("both", countersignBoth)}>
-                  {busy === "both" ? "Signing…" : "Countersign both"}
-                </button>
-                <p>
-                  {pair.map((id) => (
-                    <Link key={id} href={`/case/${id}?desk=${sessionId}`} className="mono">
-                      {caseNumber(id)}{" "}
-                    </Link>
-                  ))}
+                {settled ? null : (
+                  <button
+                    type="button"
+                    className="button button-primary"
+                    disabled={busy !== null || !atWindow}
+                    onClick={() => run("both", () => countersignBoth(rivals.map((c) => c.id)))}
+                  >
+                    {busy === "both" ? "Signing…" : "Countersign both"}
+                  </button>
+                )}
+                <p role="status">
+                  {winner && loser ? (
+                    <strong className="verdict">
+                      {file(winner.id)} switched it off. {file(loser.id)} was superseded. Two valid applications, one switch-off.
+                    </strong>
+                  ) : (
+                    <>
+                      {rivals.map((c) => (
+                        <span key={c.id}>
+                          {file(c.id)} {STATUS_WORDS[c.status].label}.{" "}
+                        </span>
+                      ))}
+                    </>
+                  )}
                 </p>
               </>
             ) : (
-              <button
-                type="button"
-                className="button"
-                disabled={busy !== null || casesLeft < 2 || lamp.state === "OFF"}
-                onClick={() => run("pair", async () => setPair([await fileCase("slow-lever"), await fileCase("slow-lever")]))}
-              >
-                {busy === "pair" ? "Filing both…" : "File both"}
-              </button>
+              (needs(2, true) ?? (
+                <button
+                  type="button"
+                  className="button"
+                  disabled={busy !== null}
+                  onClick={() => run("pair", async () => {
+                    await fileCase("slow-lever");
+                    await fileCase("slow-lever");
+                  })}
+                >
+                  {busy === "pair" ? "Filing both…" : "File both"}
+                </button>
+              ))
             )}
           </li>
+          {caseTile(SECOND_THOUGHTS)}
         </ul>
+      </section>
+
+      <section aria-labelledby="cases-drills">
+        <h2 id="cases-drills">Other difficult cases</h2>
+        <ul className="drills">{CASE_DRILLS.map(caseTile)}</ul>
       </section>
 
       <section aria-labelledby="lab-drills">

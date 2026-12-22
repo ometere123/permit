@@ -56,8 +56,24 @@ const Summary = ({ drill }: { drill: DrillView }) => {
       </>
     );
   }
+  const writers = ["gazette", "telegram"].map((name) => {
+    const own = marks.filter((m) => m.detail.variant === name);
+    return {
+      name,
+      total: own.length,
+      exact: own.filter((m) => m.detail.accuracy === 1).length,
+      fits: own.filter((m) => m.detail.fitsLedger === 1).length,
+    };
+  });
   return (
     <div className="scroll">
+      <ul>
+        {writers.map((w) => (
+          <li key={w.name}>
+            <strong>{w.name}</strong>: every check passed on {w.exact} of {w.total}; fits the ledger’s line on {w.fits} of {w.total}.
+          </li>
+        ))}
+      </ul>
       <table>
         <thead>
           <tr>

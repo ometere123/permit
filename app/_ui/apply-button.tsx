@@ -6,7 +6,17 @@ import { useState } from "react";
 import { api } from "./api";
 
 /** Opens a new desk: a guest session with its own lamp, switched on. */
-export function ApplyButton({ children = "Apply to switch it off", fresh = false }: { children?: string; fresh?: boolean }) {
+export function ApplyButton({
+  children = "Apply to switch it off",
+  fresh = false,
+  to = "desk",
+  quiet = false,
+}: {
+  children?: string;
+  fresh?: boolean;
+  to?: "desk" | "control";
+  quiet?: boolean;
+}) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -23,7 +33,9 @@ export function ApplyButton({ children = "Apply to switch it off", fresh = false
       const session = await api<{ sessionId: string }>("/api/session", {});
       window.localStorage.setItem("permit:desk", session.sessionId);
       window.dispatchEvent(new Event("permit:preference"));
-      router.push(`/desk/${session.sessionId}`);
+      router.push(`/${to}/${session.sessionId}`);
+      // Same page, new desk: the button stays mounted on the way there.
+      setBusy(false);
     } catch (e) {
       setProblem((e as Error).message);
       setBusy(false);
@@ -32,7 +44,7 @@ export function ApplyButton({ children = "Apply to switch it off", fresh = false
 
   return (
     <span className="apply">
-      <button type="button" className="button button-primary" onClick={open} disabled={busy}>
+      <button type="button" className={quiet ? "button" : "button button-primary"} onClick={open} disabled={busy}>
         {busy ? "Fetching you a desk…" : children}
       </button>
       {problem ? (

@@ -138,6 +138,25 @@ test("withdrawing during the cooling-off keeps the lamp on", async ({ page }) =>
   await expect(page.getByRole("img", { name: "The light bulb is on" })).toBeVisible();
 });
 
+test("two applications for one lamp end in one switch-off, and the desk says so", async ({ page }) => {
+  await openDesk(page);
+  await page.goto(page.url().replace("/desk/", "/control/"));
+  await expect(page.getByRole("heading", { name: "Three ways to upset the Department" })).toBeVisible();
+  const tile = page.locator("li", { hasText: "Two applications, one lamp" });
+  await tile.getByRole("button", { name: "File both" }).click();
+  await tile.getByRole("button", { name: "Countersign both" }).click({ timeout: 90_000 });
+  await expect(tile.getByText("Two valid applications, one switch-off.")).toBeVisible({ timeout: 120_000 });
+  await expect(tile.getByRole("button", { name: "Countersign both" })).toHaveCount(0);
+  await audit(page);
+
+  // The lamp is spent: a drill that needs it lit offers a new desk, at the stress desk.
+  const spent = page.url();
+  await page.locator("li", { hasText: "Jam the stamp press" }).getByRole("button", { name: "Needs a fresh desk" }).click();
+  await expect(page).not.toHaveURL(spent);
+  await expect(page.getByRole("heading", { name: "The stress desk" })).toBeVisible();
+  await expect(page.locator("li", { hasText: "Jam the stamp press" }).getByRole("button", { name: "File it" })).toBeEnabled();
+});
+
 test("the whole counter works from a keyboard", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");

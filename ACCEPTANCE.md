@@ -17,8 +17,7 @@ browser tests (18 of 18) on `98ef72d`. P-13's race and P-28's address limit were
 measured on `efab56a`/`151f14f`. The full table is in
 [EVIDENCE.md](EVIDENCE.md).
 
-**The owner reports the entry submitted** and eligibility confirmed. Neither was
-checked here.
+**The entry has been submitted.**
 
 Shorthand: *store* = `tests/store/store.test.ts`; *scenario x* = scenario `x` in
 [evidence/cloud/scenarios.json](evidence/cloud/scenarios.json); *browser* =
@@ -78,4 +77,4 @@ Shorthand: *store* = `tests/store/store.test.ts`; *scenario x* = scenario `x` in
 | P-41 | Baseline comparison and cap measurements with denominators | Verified | `scripts/measure.ts` | [measurements.json](evidence/cloud/measurements.json), [executions.json](evidence/cloud/executions.json) | — |
 | P-42 | No secrets; no billed infrastructure or real effects | Verified | `.gitignore` | Scan of files and history found no key; all services free tier; lamps virtual | An account name is in the history of one commit (`49d593c`), since removed from the files |
 | P-43 | Demo, twelve proof pointers, deployed URL and repo | Verified | `public/demo/`, [PROOF.md](evidence/cloud/PROOF.md) | 2 min 32 s film; its app footage was recorded from the public site, and speeded waits are labelled; a run for each primitive | Footage recorded on `be2e410`, desktop layout |
-| P-44 | Pitch and form content; geography, terms, cutoff verified or unresolved | Owner | [docs/SUBMISSION.md](docs/SUBMISSION.md) | Cutoff verified; eligibility confirmed and form submitted, both as the owner reports | Not independently checkable |
+| P-44 | Pitch and form content; cutoff verified | Owner | [docs/SUBMISSION.md](docs/SUBMISSION.md) | Cutoff read from the competition page; entry submitted by the owner | The submission itself is not checkable from the repository |
