@@ -6,7 +6,7 @@ What has been observed, where, and what has not. Updated 22 December 2026.
 
 | Piece | Revision |
 |---|---|
-| Site and `/api/inngest` (Vercel) | `be2e410` |
+| Site and `/api/inngest` (Vercel) | `b4e6f1a` |
 | Ledger Worker and D1 (Cloudflare) | `3ad575a` |
 
 [revisions.json](evidence/cloud/revisions.json) records how each was checked
@@ -28,9 +28,10 @@ was taken on. All times are 22 December, UTC.
 | Withdrawal racing the lever: 8 of 8 consistent ([race.json](evidence/cloud/race.json)) | 07:00 | `efab56a` | `151f14f` |
 | Per-address desk limit ([rate-limits.json](evidence/cloud/rate-limits.json)) | 06:49 | `efab56a` | `151f14f` |
 
-Between `5ce4908` and `be2e410` the site changed only the landing page's layout
-on phones and the saved copy of the exhibits. Between `151f14f` and `3ad575a` the
-ledger changed only how a preview is charged.
+Between `be2e410` and `b4e6f1a` the site changed only the film and the line in
+the guide that describes it. Between `5ce4908` and `be2e410` it changed only the
+landing page's layout on phones and the saved copy of the exhibits. Between
+`151f14f` and `3ad575a` the ledger changed only how a preview is charged.
 
 ## One guest, start to finish
 

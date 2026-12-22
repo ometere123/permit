@@ -11,9 +11,10 @@ December 2026.
 **Count:** 43 verified, 1 with the owner (P-44). Limits on what each check shows
 are in the last column.
 
-**Revision:** the deployed site is `be2e410`, the ledger `3ad575a`. The scenario
+**Revision:** the deployed site is `b4e6f1a`, the ledger `3ad575a`. The scenario
 suite ran on `5ce4908`/`151f14f`; the browser tests, a guest's application and
-the fail-fast and debounce scenarios ran on the deployed pair. P-13's race and
+the fail-fast and debounce scenarios ran on `be2e410`/`3ad575a`; since then the
+site changed only the film and the guide's line about it. P-13's race and
 P-28's address limit were measured on `efab56a`/`151f14f`. The full table is in
 [EVIDENCE.md](EVIDENCE.md).
 

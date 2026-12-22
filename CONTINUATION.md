@@ -9,7 +9,7 @@ For whoever picks this up next. Deadline: **23 December, 11:59 p.m. ET**
 |---|---|
 | Workflow (8 functions, 12 primitives) | Running in Inngest Cloud through the deployed app |
 | Ledger Worker and D1 | Deployed from `3ad575a` |
-| Site | https://permit-illumination.vercel.app serves `be2e410` |
+| Site | https://permit-illumination.vercel.app serves `b4e6f1a` |
 | Evidence | Captured from production: [EVIDENCE.md](EVIDENCE.md), [ACCEPTANCE.md](ACCEPTANCE.md) |
 | Tests | Unit, ledger, browser, accessibility and API refusal tests; CI in `.github/workflows/ci.yml` |
 | Submission | **Not submitted.** The owner does that: [docs/SUBMISSION.md](docs/SUBMISSION.md) |
