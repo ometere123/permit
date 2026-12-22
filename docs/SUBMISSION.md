@@ -57,7 +57,7 @@ The page marks no field as required or optional.
 
 | What | Where |
 |---|---|
-| Recorded walkthrough, 2 min 34 s, captioned | https://permit-illumination.vercel.app/demo/permit-demo.mp4 |
+| The film, 2 min 32 s, sound and captions | https://permit-illumination.vercel.app/demo/permit-demo.mp4 |
 | Public exhibits with receipts | https://permit-illumination.vercel.app/exhibits |
 | Judge and developer guide | https://permit-illumination.vercel.app/guide |
 | Evidence, and a run for each primitive | https://github.com/ometere123/permit/blob/main/EVIDENCE.md and https://github.com/ometere123/permit/blob/main/evidence/cloud/PROOF.md |
@@ -97,7 +97,7 @@ if asked.
 5. Open the receipt, then try one of the forgery buttons.
 6. On the stress desk, jam the stamp press or run **File both**.
 
-No allowance or no time: the [recording](../public/demo/permit-demo.mp4) and the
+No allowance or no time: the [film](../public/demo/permit-demo.mp4) and the
 [public exhibits](https://permit-illumination.vercel.app/exhibits).
 
 ## Before pressing submit

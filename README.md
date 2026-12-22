@@ -16,7 +16,7 @@ from the stress desk.
 | | |
 |---|---|
 | Public site | https://permit-illumination.vercel.app |
-| Recorded walkthrough | [public/demo/permit-demo.mp4](public/demo/permit-demo.mp4), about two and a half minutes, captions on screen |
+| The film | [public/demo/permit-demo.mp4](public/demo/permit-demo.mp4), about two and a half minutes, with sound and captions. Every app screen is footage of the live site; the rest is clearly cartoon. Made by [film/](film/README.md), voices by [elevenlabs.io](https://elevenlabs.io) |
 | Live workflow | Runs in Inngest Cloud. [EVIDENCE.md](EVIDENCE.md) says what was observed there; [PROOF.md](evidence/cloud/PROOF.md) points at a run for each primitive |
 | Licence | [MIT](LICENSE) |
 
@@ -119,7 +119,7 @@ http://localhost:8288.
 | `npm run test:e2e` | Browser journeys, accessibility, phone layout and API refusals against the local stack |
 | `npm run scenarios` | Sixteen end-to-end scenarios against a running site (`--base`, `--only`, `--out`) |
 | `npm run evidence` | Publish a run's cases as exhibits and save their public bundles and proof matrix |
-| `npm run demo` | Record the walkthrough and screenshots from a live site |
+| `npm run demo` | Record a plain silent walkthrough (into `.local/demo`) and the screenshots from a live site |
 | `npm run journey` | One application on a live site as an ordinary guest, with its run references and receipt saved |
 | `npm run verify -- receipt.json` | Check a downloaded receipt offline |
 | `npm run lint`, `npm run typecheck`, `npm run build` | The usual gates |

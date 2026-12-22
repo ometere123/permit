@@ -3,9 +3,9 @@
  * the screenshots. Nothing is staged: every screen is what the browser showed.
  * The captions along the bottom are added by this script.
  *
- *   npm run demo -- --base https://… [--video public/demo] [--shots docs/screenshots]
+ *   npm run demo -- --base https://… [--video .local/demo] [--shots docs/screenshots]
  *
- * Writes <video>/permit-demo.mp4 (needs ffmpeg) and PNG screenshots.
+ * Writes <video>/walkthrough.mp4 (needs ffmpeg) and PNG screenshots.
  */
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
@@ -17,7 +17,7 @@ import { chromium, devices, type Page } from "@playwright/test";
 const { values } = parseArgs({
   options: {
     base: { type: "string", default: "http://localhost:3000" },
-    video: { type: "string", default: "public/demo" },
+    video: { type: "string", default: ".local/demo" },
     shots: { type: "string", default: "docs/screenshots" },
   },
 });
@@ -171,7 +171,7 @@ if (finished) {
 }
 await browser.close();
 
-const out = join(values.video!, "permit-demo.mp4");
+const out = join(values.video!, "walkthrough.mp4");
 execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", webm, "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", out]);
 rmSync(raw, { recursive: true, force: true });
 console.log(`recorded ${out} from ${base}; case ${caseUrl.split("/case/")[1]!.split("?")[0]}`);

@@ -149,5 +149,7 @@ inside the step, so delivery jitter moves single gaps either side of 3 s.
   itself prove the listed runs happened in Inngest Cloud.
 * Priority was observed once per drill run; it only reorders runs that are waiting.
 * The status line's "unreachable" state is tested in code, not seen in production.
-* The recording was made on `efab56a` and shows the desktop layout.
+* The film’s app footage was recorded on `be2e410` by ordinary guests, in the desktop layout.
+  Speeded waits are labelled on screen. The jam, the race, the lost file and the blank form
+  are stress desk drills. The cartoon scenes are illustration, not evidence.
 * No tests with people, and no physical phone.

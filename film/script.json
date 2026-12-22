@@ -1,0 +1,71 @@
+{
+  "length": 152,
+  "voices": {
+    "N": {
+      "id": "onwK4e9ZLuTAKqWW03F9",
+      "stability": 0.5
+    },
+    "Q": {
+      "id": "Xb7hH8MSUJpSbSDYk0k2",
+      "stability": 0.5
+    },
+    "P": {
+      "id": "cgSgspJ2msm6clMCkdW9",
+      "stability": 0.5
+    },
+    "R": {
+      "id": "N2lVS1w4EtoT3dr4eOWO",
+      "stability": 0.5
+    },
+    "W": {
+      "id": "SOYHLrjzK2X1ezoPC6cr",
+      "stability": 0.5
+    },
+    "S": {
+      "id": "pqHfZKP75CvOlQylNhV4",
+      "stability": 0.5
+    },
+    "I": {
+      "id": "XrExE9yKIg1WjnnlVkGX",
+      "stability": 0.5
+    },
+    "C": {
+      "id": "JBFqnCBsd6RMkjVDRZzb",
+      "stability": 0.5
+    }
+  },
+  "lines": [
+    {"id": "stop", "who": "Q", "tag": "[flat, official]", "text": "Stop.", "at": 0.4, "shown": true, "skip": 1.2},
+    {"id": "permit", "who": "Q", "tag": "[flat, official]", "text": "Do you have a permit?", "at": 3.15, "shown": true},
+    {"id": "click", "who": "N", "tag": "[deadpan]", "text": "Switching off a light used to take one click.", "at": 4.6, "shown": true},
+    {"id": "fixed", "who": "N", "tag": "[quietly proud]", "text": "We fixed that.", "at": 7.75, "shown": true},
+    {"id": "name", "who": "N", "tag": "[deadpan]", "text": "This is Permit. One bulb. Twelve procedures. No shortcuts.", "at": 9.3, "shown": true},
+    {"id": "reason", "who": "N", "tag": "[deadpan]", "text": "First, state your reason for wanting darkness.", "at": 15.3},
+    {"id": "typed", "who": "P", "tag": "[sleepy, polite]", "text": "I am the bulb. I would like to sleep, please.", "at": 18.9},
+    {"id": "clerk", "who": "N", "tag": "[deadpan]", "text": "Our clerk reads nothing until you stop typing. He has been hurt by drafts.", "at": 22.9},
+    {"id": "tray", "who": "N", "tag": "[deadpan]", "text": "Then choose a tray. Routine, or urgent. Urgent means there is a moth.", "at": 28.5},
+    {"id": "file", "who": "N", "tag": "[deadpan]", "text": "File it, and a real workflow begins.", "at": 35.1},
+    {"id": "glow", "who": "N", "tag": "[deadpan]", "text": "An inspector confirms the bulb is glowing. We have one inspector, so there is a queue.", "at": 39.6},
+    {"id": "waits", "who": "N", "tag": "[deadpan]", "text": "Then everything stops, and waits for you. You have five minutes. Nobody will hum.", "at": 46.2},
+    {"id": "pause", "who": "N", "tag": "[deadpan]", "text": "Signed. Now a mandatory pause, in case you have feelings about this.", "at": 53.1},
+    {"id": "feeling", "who": "P", "tag": "[sleepy]", "text": "I have one. It's sleep.", "at": 59.4},
+    {"id": "already", "who": "N", "tag": "[deadpan]", "text": "To be fair, a lot has already happened. Take our stamp press.", "at": 64.9},
+    {"id": "fine", "who": "R", "tag": "[strained, pretending]", "text": "I'm fine.", "at": 71.9, "shown": true},
+    {"id": "notfine", "who": "N", "tag": "[deadpan]", "text": "He is not fine. So only the jammed stamp is tried again. The first stamp stays stamped.", "at": 74.4},
+    {"id": "four", "who": "N", "tag": "[deadpan]", "text": "Then four departments inspect one bulb. At the same time. Separately.", "at": 84.9},
+    {"id": "watts", "who": "W", "tag": "[grave]", "text": "It's on.", "at": 90.95, "shown": true},
+    {"id": "seal", "who": "S", "tag": "[grave]", "text": "Same form.", "at": 91.95, "shown": true},
+    {"id": "paper", "who": "I", "tag": "[grave]", "text": "Ten words.", "at": 93.15, "shown": true},
+    {"id": "counter", "who": "C", "tag": "[grave]", "text": "Signed. With a signature.", "at": 94.5, "shown": true},
+    {"id": "sleepnow", "who": "P", "tag": "[sleepy, hopeful]", "text": "Can I sleep now?", "at": 98.4},
+    {"id": "batch", "who": "N", "tag": "[deadpan]", "text": "Four opinions, filed as one batch. We are not made of paper.", "at": 100.3},
+    {"id": "off", "who": "N", "tag": "[softly]", "text": "And then, once, the lamp goes off.", "at": 105.9, "shown": true},
+    {"id": "exam", "who": "N", "tag": "[softly, deadpan]", "text": "Its official notice sat an exam first. Full marks.", "at": 112.7},
+    {"id": "receipt", "who": "N", "tag": "[deadpan]", "text": "You also get a signed receipt. Change the reason, and it knows.", "at": 117.7},
+    {"id": "stress", "who": "N", "tag": "[deadpan]", "text": "Want to watch us suffer? There is a desk for that.", "at": 125.1},
+    {"id": "race", "who": "N", "tag": "[deadpan]", "text": "Two files race for one lamp. One wins. The other is told, politely.", "at": 128.8},
+    {"id": "lost", "who": "N", "tag": "[deadpan]", "text": "A lost file is asked for again. A blank one is refused, once.", "at": 135.4},
+    {"id": "apply", "who": "N", "tag": "[deadpan]", "text": "Permit. Apply for darkness.", "at": 142.0, "shown": true},
+    {"id": "form", "who": "N", "tag": "[deadpan, slow]", "text": "Now. Who has the form to switch it back on?", "at": 147.8, "shown": true}
+  ]
+}
